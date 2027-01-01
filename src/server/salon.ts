@@ -415,7 +415,7 @@ export class Salon {
   /** Les robots votent, posent, parient et jouent comme tout le monde. */
   private robots(dt: number) {
     this.robotT += dt; if (this.robotT < 220) return; this.robotT = 0; const rob = this.joueurs.filter(p => p.robot); if (!rob.length) return; const r = this.rng;
-    for (const p of rob) switch (this.phase) {
+    for (const p of r.shuffle(rob)) switch (this.phase) {
       case 'vote': if (!this.votes[p.id] && r.b(0.15)) { this.votes[p.id] = r.pick(this.props); if (p === this.traitre && this.mission === 6) this.etoile = this.votes[p.id]; } break;
       case 'pose': this.poses.add(p.id); break;
       case 'podium': if (p.joker && this.manche >= 2 && this.manche < this.opts.manches && r.b(0.006)) { const c = this.joueurs.filter(q => q !== p && q.vole < 2).sort((a, b) => b.pts - a.pts)[0]; if (c) this.joker(p, c.id); } break;

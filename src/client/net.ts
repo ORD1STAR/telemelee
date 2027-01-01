@@ -12,7 +12,17 @@ export class Net {
       const op = { ecran: o.ecran, jeton: o.jeton, nom: o.nom, c: o.c, langue: o.langue, code: o.code };
       let r: Room;
       if (o.cree) r = await this.c.create('salon', op);
-      else { try { r = await this.c.joinById(o.code!, op); } catch (e: any) { if (/plein/.test(e?.message ?? '')) { this.statut = 'plein'; return false; } const q = await fetch(`${this.url}/api/salon/${o.code}`).then(x => x.json()).catch(() => null); if (!q?.ok || q.ouvert) { this.statut = q ? 'absent' : 'coupe'; return false; } r = await this.c.create('salon', op); } }
+      else {
+        // Salon déjà ouvert : on entre. Sinon on le rouvre, et si quelqu'un vient de le faire, on entre chez lui.
+        let q: any = null, x: Room | null = null;
+        for (let k = 0; k < 5 && !x; k++) {
+          try { x = await this.c.joinById(o.code!, op); break; } catch (e: any) { if (/plein/.test(e?.message ?? '')) { this.statut = 'plein'; return false; } }
+          q = await fetch(`${this.url}/api/salon/${o.code}`).then(y => y.json()).catch(() => null); if (!q?.ok) { this.statut = q ? 'absent' : 'coupe'; return false; }
+          if (!q.ouvert) try { x = await this.c.create('salon', op); break; } catch { /* un autre a été plus rapide */ }
+          await new Promise(f => setTimeout(f, 150 + k * 200));
+        }
+        if (!x) { this.statut = 'coupe'; return false; } r = x;
+      }
       this.branche(r); return true;
     } catch (e: any) { this.statut = /plein/.test(e?.message ?? '') ? 'plein' : 'coupe'; return false; }
   }
