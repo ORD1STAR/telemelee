@@ -1,0 +1,14 @@
+// Les photos prêtées : envoi, refus, effacement, et le rendu dans Puzzle éclaté. À lancer après npm run build.
+import { spawn } from 'node:child_process';
+import { Client } from '@colyseus/sdk';
+import { createCanvas, loadImage, planche, TAILLES } from './appareil.ts';
+import { Banc } from './banc.ts';
+const PORT = 2791, U = `http://localhost:${PORT}`, sv = spawn('node', ['dist/server.mjs'], { env: { ...process.env, PORT: String(PORT), DATA_DIR: '/tmp/photos-essai' }, stdio: 'ignore' }); let ko = 0; const ok = (n: string, v: boolean) => { if (!v) ko++; console.log(v ? 'ok   ' : 'ÉCHEC', n); };
+const cv = createCanvas(900, 600), q = cv.getContext('2d'); q.fillStyle = '#6ac0e8'; q.fillRect(0, 0, 900, 600); q.fillStyle = '#f0c8a0'; for (let i = 0; i < 4; i++) { q.beginPath(); q.arc(150 + i * 200, 300, 80, 0, 7); q.fill(); } q.fillStyle = '#222'; for (let i = 0; i < 4; i++) { q.fillRect(115 + i * 200, 270, 18, 18); q.fillRect(165 + i * 200, 270, 18, 18); q.fillRect(120 + i * 200, 330, 60, 10); } const jpg = cv.toBuffer('image/jpeg');
+try {
+  for (let i = 0; i < 50; i++) { if (await fetch(U + '/sante').then(r => r.ok).catch(() => false)) break; await new Promise(r => setTimeout(r, 100)); }
+  const S: any = {}, c = new Client(`ws://localhost:${PORT}`), r = await c.create('salon', { jeton: 'jeton-a', nom: 'Adam' }); r.onMessage('s', (p: any) => Object.assign(S, p)); r.onMessage('h', () => {}); const P = (jeton: string, body: any) => fetch(`${U}/api/photo/${r.roomId}`, { method: 'PUT', headers: { 'Content-Type': 'image/jpeg', 'X-Jeton': jeton }, body }).then(x => x.json()).then(x => x.ok).catch(() => false), dors = (m: number) => new Promise(f => setTimeout(f, m));
+  ok('une photo part', await P('jeton-a', jpg)); await dors(200); ok('le téléphone le sait', S.maph === 1); ok('un inconnu est refusé', !await P('autre', jpg)); ok('un faux JPEG est refusé', !await P('jeton-a', Buffer.from('<svg onload=1>'))); ok('une image énorme est refusée', !await P('jeton-a', Buffer.alloc(300000, 255))); ok('une adresse devinée ne donne rien', (await fetch(`${U}/api/photo/${r.roomId}/p0000`)).status === 404); ok('on peut la retirer', await P('jeton-a', new Uint8Array())); await dors(200); ok('elle est retirée', S.maph === 0); await r.leave();
+} finally { sv.kill(); }
+const b = new Banc(4, { seed: 'ph', robots: false, tailles: [TAILLES.normal] }); await b.charge(); const s: any = b.s, im = await loadImage(jpg); b.t.forEach(a => { (a.a as any).photo = () => im; }); s.photo(s.joueurs[0].jeton, new Uint8Array(jpg)); const avant = s.photos.size; b.jeu('puzzle'); ok('le puzzle la prend', typeof s.jeu.im[1] === 'string'); s.jeu.k = 1; s.jeu.image(); s.jeu.perm = [0, 1, 2, 3]; b.avance(600, 2); planche('tests/out/puzzle-photo.png', b.t, 500);
+s.photo(s.joueurs[0].jeton, new Uint8Array(jpg)); s.vaFin?.(); ok('elle est effacée à la fin', avant === 1 && s.photos.size === 0); console.log(ko, 'échecs'); process.exit(ko ? 1 : 0);

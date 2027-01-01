@@ -1,5 +1,6 @@
 // Le salon : une soirée complète, du QR code à la revanche. Aucune dépendance au réseau,
 // ce qui permet de simuler des soirées entières dans les tests.
+import { randomBytes } from 'node:crypto';
 import type { Evt, Fx, Joueur, Pad, T3 } from '../shared/types.ts';
 import { CATALOGUE, META } from '../shared/catalog.ts';
 import { plan as faitPlan, type Ecart, type Plan, type Dir, local, OPP } from '../shared/layout.ts';
@@ -73,7 +74,14 @@ export class Salon {
     if (this.hote === p.id) this.changeHote();
   }
   private changeHote() { const h = this.joueurs.find(x => x.co && !x.robot && !x.virt); if (h) this.hote = h.id; }
+  /** Les photos du groupe, avec l'accord de chacun : une par personne, effacées à la fin de la soirée. */
+  photos = new Map<string, { de: string; d: Uint8Array }>();
+  photo(jeton: string, d: Uint8Array | null) {
+    const p = jeton && this.joueurs.find(x => x.jeton === jeton && !x.robot); if (!p || this.phase === 'fin') return false; for (const [k, v] of this.photos) if (v.de === p.id) this.photos.delete(k);
+    if (!d) return true; if (d.length > 200_000 || d[0] !== 0xff || d[1] !== 0xd8 || d[2] !== 0xff) return false; this.photos.set('p' + randomBytes(12).toString('hex'), { de: p.id, d }); return true;
+  }
   retire(p: P) {
+    for (const [k, v] of this.photos) if (v.de === p.id) this.photos.delete(k);
     if (this.jeu) { const s = this.sieges.indexOf(p); if (s >= 0) this.jeu.parti(s); }
     if (this.phase === 'salon') { this.joueurs = this.joueurs.filter(x => x !== p); this.renum(); }
     if (this.pause?.par === p.id) this.pause = null;
@@ -168,7 +176,7 @@ export class Salon {
     const tr = this.traitre ? sg.indexOf(this.traitre) : -1;
     this.jeu = cree(this.jeuId, {
       joueurs: js, plan: this.plan && this.plan.n === sg.length ? this.plan : faitPlan(sg.length, this.opts.ecart), traitre: tr >= 0 ? tr : undefined, solo: !!this.solo,
-      rng: new Rng(this.solo?.type === 'defi' ? `${this.solo.jour}-${this.solo.etape}` : this.rng.i(2 ** 30)), difficile: this.opts.difficile, pouvoirs: this.groupe.the > 0, un: this.solo?.type === 'un', dessins: this.groupe.dessins, niveau: this.solo?.niveau, deja: this.solo?.type === 'defi' ? undefined : (this.groupe.deja ??= {}),
+      rng: new Rng(this.solo?.type === 'defi' ? `${this.solo.jour}-${this.solo.etape}` : this.rng.i(2 ** 30)), difficile: this.opts.difficile, pouvoirs: this.groupe.the > 0, un: this.solo?.type === 'un', dessins: this.groupe.dessins, photos: [...this.photos.keys()], niveau: this.solo?.niveau, deja: this.solo?.type === 'defi' ? undefined : (this.groupe.deja ??= {}),
     } as any);
     this.chute = 0; for (const c of this.clients.values()) delete (c as any).img; this.phaseA('jeu'); this.joueurs.forEach(p => { p.dernierGeste = this.temps; }); this.jeu.debut();
     sg.forEach((p, i) => { if (!p.co) this.jeu!.parti(i); });
@@ -289,7 +297,7 @@ export class Salon {
     };
     g.soirees.push(so); g.soirees = g.soirees.slice(-60); g.vu = so.date; this.store?.garde(g).catch(e => console.error('album', e.message));
     this.res = { titres: gagnes, vainqueur: v?.id };
-    this.phaseA('fin'); this.dit('fin', { a: noms }); this.tous({ s: 'generique' });
+    this.photos.clear(); this.phaseA('fin'); this.dit('fin', { a: noms }); this.tous({ s: 'generique' });
   }
 
   // ───────────── solo ─────────────
@@ -442,6 +450,8 @@ export class Salon {
       cible: this.manche >= 2 && ph !== 'fin' ? this.meneur()?.id ?? '' : '', piment: this.piment && { id: this.piment.id, txt: this.piment.txt, par: this.piment.par },
     };
     if (ph === 'salon' || ph === 'fin') { o.niv = p ? this.groupe.stats[p.nom]?.soirees ?? 0 : 0; o.nsoir = this.groupe.soirees.length; o.titres = this.groupe.titres; }
+    if (p) o.maph = [...this.photos.values()].some(x => x.de === p.id) ? 1 : 0;
+    if (this.jeuId === 'puzzle' && (ph === 'regle' || ph === 'pose')) o.phs = [...this.photos.keys()];
     if (ph === 'salon' || j) o.dess = this.groupe.dessins;
     if (ph === 'vote') { o.props = this.props; o.nv = Object.keys(this.votes).length; o.qv = Object.keys(this.votes); o.vote = p ? this.votes[p.id] ?? '' : ''; }
     if (['pose', 'regle', 'mission', 'jeu'].includes(ph)) { o.jid = this.jeuId; o.sg = this.sieges.map(x => x.id); if (META[this.jeuId]?.mode === 'table') { o.plan = this.plan; } }

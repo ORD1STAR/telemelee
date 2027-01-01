@@ -11,6 +11,8 @@ export interface Env {
   difficile?: boolean; pouvoirs?: boolean; secs?: number;
   /** Ce que le groupe a déjà vu : questions, mots, images. Le jeu pioche ailleurs tant qu'il peut. */
   deja?: Record<string, string[]>;
+  /** Photos que le groupe a prêtées pour la soirée. */
+  photos?: string[];
 }
 export type Dest = 'tous' | 'ecran' | number;
 export interface Envoi { to: Dest; fx: Fx }

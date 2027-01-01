@@ -22,6 +22,9 @@ app.get('/api/salon/:code', async (q, r) => {
   const s = ouverts.get(code); if (s) { r.json({ ok: true, ouvert: true, joueurs: s.s.joueurs.length }); return; }
   const g = await store.groupe(code).catch(() => null); r.json({ ok: !!g, ouvert: false, soirees: g?.soirees.length ?? 0 });
 });
+/** Photo pour Puzzle éclaté : gardée en mémoire le temps d'une soirée, jamais écrite sur le disque. */
+app.put('/api/photo/:code', express.raw({ type: 'image/jpeg', limit: '200kb' }), (q, r) => { const s = ouverts.get(String(q.params.code))?.s; r.json({ ok: !!s?.photo(String(q.headers['x-jeton'] ?? ''), Buffer.isBuffer(q.body) && q.body.length ? q.body : null) }); });
+app.get('/api/photo/:code/:id', (q, r) => { const d = ouverts.get(String(q.params.code))?.s.photos.get(String(q.params.id)); if (!d) { r.status(404).end(); return; } r.setHeader('Cache-Control', 'no-store'); r.type('image/jpeg').send(d.d); });
 app.get('/api/album/:code', async (q, r) => {
   const code = String(q.params.code).toUpperCase(); if (!/^[A-Z]{4}$/.test(code)) { r.status(404).json(null); return; }
   const g = ouverts.get(code)?.s.groupe ?? await store.groupe(code).catch(() => null);

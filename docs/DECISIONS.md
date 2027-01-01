@@ -24,14 +24,16 @@ Le GDD laisse des points ouverts. Voici ce qui a été décidé, et pourquoi.
 
 - **La Taupe** : la taupe dorée change de béret deux à trois fois par seconde, pour qu'on la dispute.
 - **La Taupe, suite** : un téléphone ne sait pas à qui est le doigt. Toucher la taupe d'un autre lui donne le point, sans retirer le tien. Les durées (1,6 s puis 1 s) comptent la montée et la descente.
-- **Puzzle éclaté** : six images dessinées, pas encore de photos du groupe. Les points d'une partie sont la moyenne des trois images.
+- **Puzzle éclaté** : six images dessinées, et jusqu'à deux photos du groupe par partie. Chacun prête la sienne dans Réglages. Elle est réduite sur le téléphone, reste en mémoire du serveur sans jamais toucher le disque, et disparaît à la fin de la soirée. Les points d'une partie sont la moyenne des trois images.
 - **Portrait-robot** : chacun règle une partie du visage avec deux flèches, au lieu de déplacer les téléphones. Même discussion, moins de risques pour les écrans.
 - **Patate chaude, Palet** : un lancer part vers le voisin le plus proche de la direction du doigt. En mode Précipice, un lancer trop mou tombe.
 - **Le mur** : on garde le doigt 0,4 seconde pour prendre une brique. Une tape courte la fait tomber plus vite, c'est le coup tordu.
 - **Le pacte** : à trois joueurs ou en nombre impair, un groupe de trois se forme. Une seule trahison y rafle tout.
 - **Le coffre** : le porteur du faux chiffre voit un doublon. Sa vraie place est la place manquante.
 - **Carambole** : deux étoiles pour gagner, trois pouvoirs au choix à chaque manche, le contrat se choisit en touchant sa cible.
-- **Thé Noir** : les règles du GDD 3. Les pouvoirs des personnages arrivent à la deuxième partie du groupe.
+- **Thé Noir** : comparé ligne à ligne au GDD 3 (points, poisons par service, pouvoirs, bulles, tics, tempo). Les pouvoirs arrivent à la deuxième partie du groupe. La table à l'écran remplace les gestes de glisser : échanger, flairer et garder sont trois boutons. L'énigme du jour et les douze tables en solo appartiennent au jeu Thé Noir seul, pas à Télémêlée.
+- **Souffler** : le GDD en fait un geste possible, jamais obligatoire. Aucun des 45 jeux ne l'utilise, donc le micro n'est jamais demandé.
+- **Chaque jeu a sa sortie** : un mot, un bruit et une image à lui pendant 1,7 seconde, avant le podium.
 - **Chat Perché** : toute la course tient sur un écran, sur trois étages de toits, pour que personne ne sorte de l'image. Quatre manches au lieu de cinq, les onze pièges du GDD 1, quinze emplacements. Un robot court le parcours avant d'accepter un piège : si c'est infaisable, le piège glisse à un autre emplacement. Chaque quartier a sa mécanique : cordes qui font rebondir, caisses qui tanguent, lianes, vent. L'arête va à la tête de celui qui piège le plus.
 - **Enchères aveugles** : pour chaque boîte, une personne a vu le contenu. Elle peut le dire, ou mentir.
 - **Sur le front** : à la fin de son tour, celui qui devinait cherche le menteur.

@@ -2,8 +2,8 @@ import { Jeu, type Env } from '../../server/jeu.ts';
 import type { Evt } from '../../shared/types.ts';
 /** Puzzle éclaté : une image, un morceau par téléphone. On déplace, puis on touche de gauche à droite. */
 export class PuzzleJeu extends Jeu {
-  k = 0; perm: number[] = []; touches: number[] = []; im: number[]; t0 = 0; ok = 0; pts: number[] = []; echange = 0; faute = 0; rob = 0;
-  constructor(e: Env) { super('puzzle', e); this.im = this.rng.sample([0, 1, 2, 3, 4, 5], 3); }
+  k = 0; perm: number[] = []; touches: number[] = []; im: (number | string)[]; t0 = 0; ok = 0; pts: number[] = []; echange = 0; faute = 0; rob = 0;
+  constructor(e: Env) { super('puzzle', e); this.im = this.rng.sample([0, 1, 2, 3, 4, 5], 3); this.rng.sample(e.photos ?? [], Math.min(2, e.photos?.length ?? 0)).forEach((p, i) => { this.im[1 - i] = p; }); }
   debut() { this.image(); }
   image() { let p = this.rng.shuffle([...Array(this.n).keys()]); if (p.every((x, i) => x === i) && this.n > 1) p = p.reverse(); this.perm = p; this.touches = []; this.t0 = this.gt; this.ok = 0; this.echange = this.k === 2 && this.n > 2 ? this.gt + 9000 : 0; this.rob = this.gt + this.rng.r(6000, 14000); this.fx('tous', { s: 'carte' }); }
   tick() {

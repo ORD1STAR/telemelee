@@ -93,6 +93,17 @@ export class App {
   private vide() { if (this.envoi.length) { this.act('t', { e: this.envoi }); this.envoi = []; } }
   pad(m: any) { this.act('pad', { m: { ...m, t: this.net.now } }); }
 
+  // ───────── photos du groupe ─────────
+  private phs = new Map<string, HTMLImageElement>();
+  /** L'image d'une photo prêtée, dès qu'elle est arrivée. */
+  photo(id: string): HTMLImageElement | null { let i = this.phs.get(id); if (!i) { i = new Image(); i.src = `${this.url}/api/photo/${this.S.code}/${id}`; this.phs.set(id, i); } return i.complete && i.width > 0 ? i : null; }
+  /** Choisir une photo : elle est réduite ici, avant de partir. */
+  prete() {
+    if (this.S.maph) { this.envoiePhoto(null); return; } const f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*'; f.style.display = 'none'; document.body.appendChild(f); f.addEventListener('cancel', () => f.remove());
+    f.onchange = () => { const x = f.files?.[0]; f.remove(); if (!x) return; const u = URL.createObjectURL(x), i = new Image(); i.onload = () => { const k = Math.min(1, 720 / Math.max(i.width, i.height)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(i.width * k)); c.height = Math.max(1, Math.round(i.height * k)); c.getContext('2d')!.drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob(b => { if (b) this.envoiePhoto(b); }, 'image/jpeg', 0.8); }; i.onerror = () => { URL.revokeObjectURL(u); this.dis(['Cette image ne s’ouvre pas.', 'That image won’t open.', 'تعذر فتح هذه الصورة.']); }; i.src = u; }; f.click();
+  }
+  private envoiePhoto(b: Blob | null) { fetch(`${this.url}/api/photo/${this.S.code}`, { method: 'PUT', headers: { 'Content-Type': 'image/jpeg', 'X-Jeton': this.prefs.jeton }, body: b ?? new Blob([], { type: 'image/jpeg' }) }).then(r => r.json()).then(r => this.dis(r?.ok ? (b ? ['Photo prêtée pour ce soir', 'Photo lent for tonight', 'أُعيرت الصورة لهذه الليلة'] : ['Photo retirée', 'Photo removed', 'أُزيلت الصورة']) : ['La photo n’est pas partie.', 'The photo didn’t go through.', 'لم تُرسل الصورة.'], r?.ok ? PAL.sarcelle : PAL.rideau)).catch(() => this.dis(['La photo n’est pas partie.', 'The photo didn’t go through.', 'لم تُرسل الصورة.'], PAL.rideau)); }
+
   // ───────── champ de texte ─────────
   /** Le texte est dessiné sur le canvas ; un vrai champ transparent par-dessus reçoit le clavier. */
   champ(id: string, x: number, y: number, w: number, h: number, val: string, o: { max?: number; ph?: T3; num?: boolean; code?: boolean; s?: number; cb?: (v: string) => void; ok?: () => void }) {
@@ -116,6 +127,7 @@ export class App {
     const S = this.S, ph = S.ph; if (ph !== this.phase) { const av = this.phase; this.phase = ph; this.local = {}; this.menu = ph === 'salon' && !this.grandEcran && !this.prefs.nom && !S.solo ? 'profil' : ''; this.defile = 0; this.rideauT = this.g.t; this.memo = {}; if (ph === 'fin') this.fx.confettis(this.g, 120); if (ph === 'podium') this.fx.confettis(this.g, 50); if (av === 'pose' && ph !== 'pose') this.son.bruitage('domino'); this.lecture(); }
     if (S.jid && !this.vues[S.jid] && this.enCharge !== S.jid && VUES[S.jid]) { const id = S.jid; this.enCharge = id; VUES[id]().then(m => { this.vues[id] = m; }).catch(() => { this.enCharge = ''; }); }
     const cle = ph === 'jeu' ? S.jid + S.pt : ''; if (cle !== this.cleJeu) { this.cleJeu = cle; this.memo = {}; this.bipS = -1; }
+    if (S.phs) for (const id of S.phs) this.photo(id); if (ph === 'fin' && this.phs.size) this.phs.clear();
     // musique
     if (ph === 'jeu' && S.g) { const n = S.sg?.length ?? 1, m = META[S.jid], i = S.d ?? 0, reste = S.g.secs * 1000 - this.net.gt, fin = reste < 10500 && S.g.secs > 20; const seul = m.mode === 'ecran' ? !(this.grandEcran || S.ecr === 0) : m.mode === 'table' && this.grandEcran; this.son.musique(S.jid, { parties: seul ? [] : m.mode === 'table' && !S.solo ? partiesDe(i, n) : null, tempo: (S.g.mus?.rate ?? 1) * (S.piment?.id === 'accelere' ? 1.15 : 1), arret: !S.g.mus?.on || !!S.pause || !!S.chute, fin }); const s = Math.ceil(reste / 1000); if (fin && s !== this.bipS && s >= 0 && s <= 10 && !S.pause) { this.bipS = s; if (!seul) this.son.bruitage('bip'); } }
     else if (ph === 'proces' || ph === 'declaration' || ph === 'revelation') this.son.musique('proces', { arret: this.S.ecr > 0 && !this.grandEcran }); else this.son.musique(ph === 'vote' ? 'vote' : 'salon', { arret: S.ecr > 0 && !this.grandEcran });
