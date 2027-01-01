@@ -121,10 +121,10 @@ export class Son {
       case 'crepe': b(t, 0.25, 0.2, { type: 'bandpass', f: 500, f1: 1700 }); o('sine', 260, t, 0.25, 0.2, { f1: 620 }); break;
       case 'carte': b(t, 0.07, 0.22, { type: 'bandpass', f: 2600 }); break;
       case 'domino': o('sine', 1250, t, 0.05, 0.35, { f1: 820 }); o('sine', 420, t, 0.07, 0.3); break;
-      case 'train': for (let i = 0; i < 4; i++) b(t + i * 0.1, 0.07, 0.16 * (i % 2 ? 0.6 : 1), { type: 'bandpass', f: 800 }); break;
+      case 'train': for (let i = 0; i < 4; i++) b(t + i * 0.1, 0.07, 0.34 * (i % 2 ? 0.6 : 1), { type: 'bandpass', f: 800 }); break;
       case 'sifflet': o('square', 740, t, 0.5, 0.08); o('square', 932, t, 0.5, 0.08); break;
       case 'marteau': for (const d of [0, 0.22]) { o('sine', 300, t + d, 0.1, 0.6, { f1: 110 }); b(t + d, 0.05, 0.3, { type: 'bandpass', f: 1500 }); } break;
-      case 'reveil': for (let i = 0; i < 6; i++) o('square', i % 2 ? 1568 : 1319, t + i * 0.06, 0.05, 0.035 * v); break;
+      case 'reveil': for (let i = 0; i < 6; i++) o('square', i % 2 ? 1568 : 1319, t + i * 0.06, 0.05, 0.06 * v); break;
       case 'choc': o('sine', 190, t, 0.16, 0.7, { f1: 60 }); b(t, 0.07, 0.3, { type: 'bandpass', f: 900 }); break;
       case 'avale': o('sine', 500, t, 0.7, 0.35, { f1: 40 }); break;
       case 'tir': b(t, 0.14, 0.5, { type: 'lowpass', f: 3500, f1: 300 }); o('square', 300, t, 0.09, 0.2, { f1: 60 }); break;
@@ -139,7 +139,7 @@ export class Son {
       case 'joker': [84, 80, 77, 72].forEach((m, i) => o('triangle', h(m), t + i * 0.08, 0.16, 0.3)); break;
       case 'rideau': b(t, 0.9, 0.14, { type: 'bandpass', f: 400, f1: 1600 }); break;
       case 'huees': for (let i = 0; i < 4; i++) o('sawtooth', 150 + i * 23, t, 0.8, 0.07, { f1: 110 + i * 15, lp: 800, a: 0.1 }); break;
-      case 'bravo': for (let i = 0; i < 22; i++) b(t + Math.random() * 0.9, 0.05, 0.12, { type: 'bandpass', f: 1000 + Math.random() * 1200 }); break;
+      case 'bravo': for (let i = 0; i < 22; i++) b(t + Math.random() * 0.9, 0.05, 0.3, { type: 'bandpass', f: 1000 + Math.random() * 1200 }); break;
       case 'pouf': b(t, 0.3, 0.2, { type: 'lowpass', f: 900, f1: 200 }); break;
       case 'trouve': [60, 64, 67, 72, 76].forEach((m, i) => o('triangle', h(m), t + i * 0.06, 0.3, 0.22)); break;
       default: o('square', 600, t, 0.05, 0.08);

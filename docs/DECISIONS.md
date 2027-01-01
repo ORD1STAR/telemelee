@@ -22,7 +22,7 @@ Le GDD laisse des points ouverts. Voici ce qui a été décidé, et pourquoi.
 
 ## Les jeux
 
-- **La Taupe** : la taupe dorée change de béret toutes les 900 millisecondes, pour qu'on la dispute.
+- **La Taupe** : la taupe dorée change de béret deux à trois fois par seconde, pour qu'on la dispute.
 - **Patate chaude, Palet** : un lancer part vers le voisin le plus proche de la direction du doigt. En mode Précipice, un lancer trop mou tombe.
 - **Le mur** : on garde le doigt 0,4 seconde pour prendre une brique. Une tape courte la fait tomber plus vite, c'est le coup tordu.
 - **Le pacte** : à trois joueurs ou en nombre impair, un groupe de trois se forme. Une seule trahison y rafle tout.
