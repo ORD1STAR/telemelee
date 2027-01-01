@@ -20,6 +20,8 @@ interface Ptr extends PtrE { z: Zone | null; px: number; py: number; h: { t: num
 export class App {
   g = new G(); net: Net; son = new Son(); fx = new Effets(); cap = new Capteurs(); page = 'accueil'; pageT = 0; grandEcran = false; w = 0; h = 0; dpr = 1;
   prefs: { nom: string; c: number; lang: Lang; jeton: string; aide: boolean } = { nom: '', c: -1, lang: 'fr', jeton: '', aide: false };
+  /** L'adresse à montrer aux autres. Sur un PC ouvert en localhost, c'est celle du réseau local. */
+  urlPub = '';
   ptrs = new Map<number, Ptr>(); vues: Record<string, any> = {}; enCharge = ''; memo: any = {}; cleJeu = ''; envoi: Evt[] = []; champs = new Map<string, { el: HTMLInputElement; vu: number }>(); defile = 0; defileMax = 0; menu = ''; local: any = {}; toast: { t: T3; at: number; c?: string } | null = null; phase = ''; veille: any = null; rideauT = -9999; bipS = -1; dernierPret = ''; private tEnvoi = 0; code0 = ''; anonce = '';
   constructor(public url: string, langue?: string) {
     this.net = new Net(url); this.son.horloge = () => this.net.now; const L = (langue ?? (typeof navigator !== 'undefined' ? navigator.language : 'fr')).slice(0, 2);
@@ -91,7 +93,7 @@ export class App {
   }
   private effet(f: any) { if (f.s) { if (f.s === 'fanfare' && !(this.S.solo || this.grandEcran || this.S.ecr === 0)) { /* la fanfare part du grand écran */ } this.son.bruitage(f.s, f.v); } if (f.note) { const [i, n, q] = f.note; this.son.instrument(i, n, q === 'faux'); } if (f.pop || f.eclat || f.flash || f.secousse) this.fx.ajoute(f, this.g.t); if (f.vib) { try { navigator.vibrate?.(f.vib); } catch { /* iPhone */ } if (!f.flash) this.fx.ajoute({ flash: '#ffffff' }, this.g.t); } }
   private suivi() {
-    const S = this.S, ph = S.ph; if (ph !== this.phase) { const av = this.phase; this.phase = ph; this.local = {}; this.menu = ''; this.defile = 0; this.rideauT = this.g.t; this.memo = {}; if (ph === 'fin') this.fx.confettis(this.g, 120); if (ph === 'podium') this.fx.confettis(this.g, 50); if (av === 'pose' && ph !== 'pose') this.son.bruitage('domino'); this.lecture(); }
+    const S = this.S, ph = S.ph; if (ph !== this.phase) { const av = this.phase; this.phase = ph; this.local = {}; this.menu = ph === 'salon' && !this.grandEcran && !this.prefs.nom && !S.solo ? 'profil' : ''; this.defile = 0; this.rideauT = this.g.t; this.memo = {}; if (ph === 'fin') this.fx.confettis(this.g, 120); if (ph === 'podium') this.fx.confettis(this.g, 50); if (av === 'pose' && ph !== 'pose') this.son.bruitage('domino'); this.lecture(); }
     if (S.jid && !this.vues[S.jid] && this.enCharge !== S.jid && VUES[S.jid]) { const id = S.jid; this.enCharge = id; VUES[id]().then(m => { this.vues[id] = m; }).catch(() => { this.enCharge = ''; }); }
     const cle = ph === 'jeu' ? S.jid + S.pt : ''; if (cle !== this.cleJeu) { this.cleJeu = cle; this.memo = {}; this.bipS = -1; }
     // musique

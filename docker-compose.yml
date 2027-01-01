@@ -1,0 +1,31 @@
+services:
+  jeu:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://telemelee:${DB_PASSWORD}@base:5432/telemelee
+    depends_on:
+      base: { condition: service_healthy }
+  base:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: telemelee
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Mettez DB_PASSWORD dans .env}
+      POSTGRES_DB: telemelee
+    volumes: ["albums:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U telemelee"]
+      interval: 5s
+      retries: 20
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAINE: ${DOMAINE:?Mettez DOMAINE dans .env}
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "certificats:/data"]
+    depends_on: [jeu]
+volumes:
+  albums:
+  certificats:

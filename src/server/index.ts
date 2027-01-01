@@ -1,5 +1,6 @@
 import { createServer } from 'node:http';
 import { existsSync } from 'node:fs';
+import { networkInterfaces } from 'node:os';
 import { resolve } from 'node:path';
 import express from 'express';
 import { Server } from '@colyseus/core';
@@ -21,6 +22,9 @@ app.get('/api/album/:code', async (q, r) => {
   r.json(g ? { code, soirees: g.soirees, titres: g.titres, stats: g.stats } : null);
 });
 app.get('/api/defi/:jour', async (q, r) => { const j = String(q.params.jour); if (!/^\d{4}-\d\d-\d\d$/.test(j)) { r.json([]); return; } r.json(await store.defis(j).catch(() => [])); });
+/** L'adresse du PC sur le réseau de la maison, pour que le QR code marche quand on ouvre localhost. */
+const ipLocale = () => { const L = Object.entries(networkInterfaces()).flatMap(([n, v]) => (v ?? []).filter(x => x.family === 'IPv4' && !x.internal).map(x => ({ n, ip: x.address }))); const note = (x: { n: string; ip: string }) => (/^(192\.168|10\.|172\.(1[6-9]|2\d|3[01]))/.test(x.ip) ? 0 : 2) + (/docker|veth|br-|vmnet|virtual|vethernet|wsl|tun|zt/i.test(x.n) ? 1 : 0); return L.sort((a, b) => note(a) - note(b))[0]?.ip ?? ''; };
+app.get('/api/reseau', (_q, r) => { r.json({ ip: process.env.NODE_ENV === 'production' && process.env.RESEAU !== '1' ? '' : ipLocale() }); });
 const pub = resolve(process.env.PUBLIC_DIR ?? 'dist/public');
 if (existsSync(pub)) {
   app.use(express.static(pub, { maxAge: '1h', setHeaders: (r, f) => { if (f.includes('/assets/')) r.setHeader('Cache-Control', 'public, max-age=31536000, immutable'); if (f.endsWith('.html')) r.setHeader('Cache-Control', 'no-cache'); } }));
@@ -30,6 +34,6 @@ const http = createServer(app);
 const jeu = new Server({ transport: new WebSocketTransport({ server: http, pingInterval: 4000, pingMaxRetries: 3 }), greet: false } as any);
 jeu.define('salon', SalonRoom);
 await jeu.listen(port);
-console.log(`Télémêlée est ouvert : http://localhost:${port}`);
+console.log(`Télémêlée est ouvert : http://localhost:${port}${ipLocale() ? `\nSur les téléphones du même Wi-Fi : http://${ipLocale()}:${port}` : ''}`);
 const fin = async () => { await store.fin().catch(() => {}); process.exit(0); };
 process.on('SIGTERM', fin); process.on('SIGINT', fin);

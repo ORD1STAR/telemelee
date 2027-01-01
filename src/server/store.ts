@@ -29,11 +29,11 @@ class Fichier implements Store {
 class Postgres implements Store {
   private p: pg.Pool; private pret: Promise<any>;
   constructor(url: string) {
-    this.p = new pg.Pool({ connectionString: url, max: 5 });
+    this.p = new pg.Pool({ connectionString: url, max: 5 }); this.p.on('error', e => console.error('base de données :', e.message));
     this.pret = this.p.query(`
       create table if not exists groupes (code text primary key, vu timestamptz not null default now(), donnees jsonb not null);
       create table if not exists defis (id bigserial primary key, jour date not null, nom text not null, pts int not null, le timestamptz not null default now());
-      create index if not exists defis_jour on defis (jour, pts desc);`);
+      create index if not exists defis_jour on defis (jour, pts desc);`); this.pret.catch(e => console.error('base de données injoignable, les albums ne seront pas gardés :', e.message));
   }
   async groupe(c: string) { await this.pret; const r = await this.p.query('select donnees from groupes where code=$1', [c]); return r.rows[0]?.donnees ?? null; }
   async garde(g: Groupe) { await this.pret; await this.p.query('insert into groupes(code,donnees) values($1,$2) on conflict(code) do update set donnees=$2, vu=now()', [g.code, JSON.stringify(g)]); }

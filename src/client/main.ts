@@ -16,6 +16,8 @@ const a = new App(location.origin), dpr = () => Math.min(3, window.devicePixelRa
 const taille = () => ({ w: Math.max(1, Math.round(window.innerWidth * dpr())), h: Math.max(1, Math.round(window.innerHeight * dpr())) });
 document.documentElement.lang = a.prefs.lang; document.documentElement.dir = a.prefs.lang === 'ar' ? 'rtl' : 'ltr';
 
+if (/^(localhost|127\.|\[::1)/.test(location.hostname)) fetch('/api/reseau').then(r => r.json()).then(r => { if (r.ip) a.urlPub = `${location.protocol}//${r.ip}${location.port ? ':' + location.port : ''}`; }).catch(() => {});
+
 class Scene extends Phaser.Scene {
   preload() { this.load.image('atlas', '/sprites/atlas.png'); this.load.json('atlas', '/sprites/atlas.json'); }
   create() {

@@ -16,7 +16,7 @@ export function dessine(g: G, v: any, q: Vue) {
       if (!m.k && m.or) g.anneau(x, y - 14, 62, PAL.or, 4, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(0, (m.t + m.dur - q.gt) / m.dur));
     } g.poly([...ovale(x, y + 30, 66, 22).slice(0, 34)], '#6e4428');
   }
-  if (v.ech) { const d = g.calme ? 0 : Math.sin(g.t / 60) * 3; g.boite(30, 74, 300, 56, PAL.encre, { trait: '#ffffff' }); g.pastille(76 + d, 102, 20, v.ech[0]); g.pastille(284 - d, 102, 20, v.ech[1]); g.titre(['Échange !', 'Swap!', 'تبديل!'], 180, 102, 32, { c: PAL.or }); } else if (v.pause) g.titre([`Vague ${v.v + 2}`, `Wave ${v.v + 2}`, `الموجة ${v.v + 2}`], 180, 96, 40); else g.txt([`${v.pts} taupes`, `${v.pts} moles`, `${v.pts} خُلد`], 180, 96, { f: 'titre', s: 26, c: '#ffffff', o: PAL.encre });
+  if (v.ech) { const d = g.calme ? 0 : Math.sin(g.t / 60) * 3; g.boite(30, 74, 300, 56, PAL.encre, { trait: '#ffffff' }); g.pastille(76 + d, 102, 20, v.ech[0]); g.pastille(284 - d, 102, 20, v.ech[1]); g.titre(['Échange !', 'Swap!', 'تبديل!'], 180, 102, 32, { c: PAL.or }); } else if (v.pause) g.titre([`Vague ${v.v + 2}`, `Wave ${v.v + 2}`, `الموجة ${v.v + 2}`], 180, 96, 40); else g.txt([`Taupes : ${v.pts}`, `Moles: ${v.pts}`, `الأخلاد: ${v.pts}`], 180, 96, { f: 'titre', s: 26, c: '#ffffff', o: PAL.encre });
 }
 const P: Record<string, string> = { '0': '#3a2014', f: '#a86c40', a: '#ff9ab0', e: '#ffffff', '1': '#e8c090' };
 const ovale = (x: number, y: number, a: number, b: number) => { const p: number[] = []; for (let i = 0; i <= 32; i++) p.push(x + Math.cos(i / 32 * Math.PI * 2) * a, y + Math.sin(i / 32 * Math.PI * 2) * b); return p; };

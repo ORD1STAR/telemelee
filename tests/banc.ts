@@ -16,5 +16,5 @@ export class Banc {
   avance(ms: number, rendu = 0) { for (let t = 0; t < ms; t += 50) { this.s.tick(50); this.envoie(); if (rendu && Math.round(this.s.temps / 50) % rendu === 0) this.rends(); } }
   rends() { for (const a of this.tous) a.image(this.s.temps + 1000); }
   jeu(id: string) { this.s.echauffement = true; this.s.choisit(id); this.s.sieges.forEach(p => this.s.poses.add(p.id)); let k = 0; while (this.s.phase !== 'jeu' && k++ < 1000) this.avance(50); }
-  async charge() { this.envoie(); this.rends(); for (let i = 0; i < 20; i++) await new Promise(r => setTimeout(r, 15)); }
+  async charge() { for (const [k, f] of Object.entries(VUES)) { const m = await f(); for (const a of this.tous) a.a.vues[k] = m; } this.envoie(); this.rends(); for (let i = 0; i < 20; i++) await new Promise(r => setTimeout(r, 15)); }
 }

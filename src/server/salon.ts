@@ -297,7 +297,8 @@ export class Salon {
     this.choisit(jeux[0]);
   }
   private finSolo(j: Jeu) {
-    const s = this.solo!; const pts = s.type === 'record' || s.type === 'defi' ? Math.max(0, Math.round(j.record())) : j.score[0];
+    const s = this.solo!; // au défi, les trois jeux pèsent pareil : 100 points pour une bonne partie
+    const bon: Record<string, number> = { balltrap: 60, court: 60, echo: 10, memory: 200, mur: 50, peinture: 480, photo: 14, taupe: 40 }, r = Math.max(0, j.record()), pts = s.type === 'defi' ? Math.min(200, Math.round(r / (bon[this.jeuId] ?? 50) * 100)) : s.type === 'record' ? Math.round(r) : j.score[0];
     s.pts.push(pts); const cl = j.points ? j.points : j.score;
     this.res = { jeu: this.jeuId, pts, tot: s.pts.reduce((a, b) => a + b, 0), liste: s.pts.slice(), jeux: s.jeux, type: s.type, suite: s.type === 'defi' && s.etape < 2, classement: this.sieges.map((p, i) => ({ nom: p.nom, c: p.c, s: Math.round(cl[i] * 10) / 10 })).sort((a, b) => b.s - a.s), rang: 1 + cl.filter(x => x > cl[0]).length };
     this.jeu = null; this.phaseA('solofin'); this.dit(pts > 0 ? 'bravo' : 'moquerie', { a: this.joueurs[0].nom, b: '' }); this.tous({ s: 'fanfare' });
@@ -308,7 +309,7 @@ export class Salon {
   act(cid: string, m: any) {
     const c = this.clients.get(cid); if (!c || !m || typeof m !== 'object') return; const p = c.p, k = m.k;
     const hote = !!p && p.id === this.hote || (c.kind === 'ecran' && !this.humains.length);
-    if (k === 'opts' && (hote || c.kind === 'ecran') && m.o) { for (const q of ['ecran', 'lent', 'rapides', 'ecart', 'traitre', 'mini', 'difficile', 'manches'] as const) if (q in m.o) { const v = m.o[q]; if (q === 'ecran' ? v === 'avec' || v === 'sans' : q === 'ecart' ? ['serre', 'normal', 'large'].includes(v) : q === 'manches' ? [3, 5, 7].includes(v) : typeof v === 'boolean') (this.opts as any)[q] = v; } return; }
+    if (k === 'opts' && (hote || c.kind === 'ecran') && m.o && typeof m.o === 'object') { for (const q of ['ecran', 'lent', 'rapides', 'ecart', 'traitre', 'mini', 'difficile', 'manches'] as const) if (q in m.o) { const v = m.o[q]; if (q === 'ecran' ? v === 'avec' || v === 'sans' : q === 'ecart' ? ['serre', 'normal', 'large'].includes(v) : q === 'manches' ? [3, 5, 7].includes(v) : typeof v === 'boolean') (this.opts as any)[q] = v; } return; }
     if (c.kind === 'ecran') { if (k === 'danse') return; if (k === 'pause' && this.pause) { this.pause = null; } return; }
     if (!p) return; p.dernierGeste = this.temps;
     switch (k) {
@@ -392,7 +393,7 @@ export class Salon {
     const hum = this.humains, tousPrets = hum.length > 0 && hum.every(p => this.prets.has(p.id)), fini = this.pe > 0 && this.temps >= this.pe;
     switch (this.phase) {
       case 'vote': { const v = this.presents.filter(p => !p.passe); if (fini || (v.length && v.every(p => this.votes[p.id]) && this.temps - this.pt > 2500)) this.depouille(); break; }
-      case 'pose': if (this.sieges.every(p => this.poses.has(p.id) || !p.co)) { this.sieges = this.sieges.filter(p => p.co || this.poses.has(p.id)); this.dit('posee'); this.apresPose(); } break;
+      case 'pose': if (this.sieges.every(p => this.poses.has(p.id) || !p.co) || this.temps - this.pt > 60000) { this.sieges = this.sieges.filter(p => p.co || this.poses.has(p.id)); this.dit('posee'); this.apresPose(); } break;
       case 'mission': if (fini || (tousPrets && this.temps - this.pt > 3000)) this.vaRegle(); break;
       case 'regle': if (fini || (tousPrets && this.temps - this.pt > 1500)) this.vaJeu(); break;
       case 'jeu': if (this.jeu) {

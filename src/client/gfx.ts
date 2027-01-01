@@ -206,7 +206,7 @@ export class Effets {
     if (f.pop) this.m.push({ x: f.pop.x, y: f.pop.y, t, s: f.pop.t, c: f.pop.c ?? '#ffffff' }); if (f.flash) this.fl = { c: f.flash, t }; if (f.secousse) { this.sec = f.secousse; this.secT = t; }
   }
   confettis(g: G, n = 60) { for (let i = 0; i < n; i++) this.p.push({ x: g.X0 + Math.random() * g.XW, y: g.Y0 - 20 - Math.random() * 200, vx: (Math.random() - 0.5) * 60, vy: 60 + Math.random() * 120, t: g.t, d: 2600 + Math.random() * 1500, c: ['#e5484d', '#f5b83d', '#1fa59a', '#ef5fa7', '#5fbf45', '#3f55c0', '#ffffff'][i % 7], s: 6 }); }
-  secousse(g: G) { const q = Math.max(0, 1 - (g.t - this.secT) / 300) * this.sec; if (q > 0 && !g.calme) g.ctx.translate((Math.random() - 0.5) * q, (Math.random() - 0.5) * q); }
+  secousse(g: G) { const q = Math.max(0, Math.min(1, 1 - (g.t - this.secT) / 300)) * this.sec; if (q > 0 && !g.calme) g.ctx.translate((Math.random() - 0.5) * q, (Math.random() - 0.5) * q); }
   dessine(g: G) {
     const dt = Math.min(50, g.dt) / 1000; this.p = this.p.filter(q => g.t < q.t + q.d); for (const q of this.p) { q.x += q.vx * dt; q.y += q.vy * dt; if (q.d < 1000) q.vy += 520 * dt; const a = Math.min(1, (q.t + q.d - g.t) / 200); g.rect(Math.round(q.x / 2) * 2 - q.s / 2, Math.round(q.y / 2) * 2 - q.s / 2, q.s, q.s, q.c, a); }
     this.m = this.m.filter(q => g.t < q.t + 950); for (const q of this.m) { const u = (g.t - q.t) / 950, e = 1 - (1 - u) ** 3; g.txt(q.s, Math.max(50, Math.min(g.W - 50, q.x)), q.y - e * 46, { f: 'titre', s: 34, c: q.c, o: PAL.encre, a: u > 0.7 ? (1 - u) / 0.3 : 1 }); }

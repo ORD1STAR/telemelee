@@ -1,0 +1,48 @@
+# Les choix faits en chemin
+
+Le GDD laisse des points ouverts. Voici ce qui a été décidé, et pourquoi.
+
+## La soirée
+
+- **Le traître n'existe qu'à partir de 3 joueurs.** À deux, on saurait tout de suite qui c'est.
+- **Une soirée sur cinq n'a pas de traître.** Voter « Personne » rapporte alors un point.
+- **Les missions que le jeu ne voit pas** (faire dire un mot, par exemple) sont déclarées par le traître après le procès. Le groupe peut dire « Objection ».
+- **Le joker** se joue de l'entracte à la finale, et une même personne ne peut pas être volée plus de deux fois.
+- **Passer un jeu rapporte un point.** S'absenter cinq minutes ne doit pas coûter la soirée.
+- **Égalité parfaite** : deux points chacun, pour éviter que tout le monde en gagne cinq en ne faisant rien.
+- **Le Monde à l'envers** échange les points du premier et du dernier, pas tout le classement.
+- **Si quelqu'un oublie d'appuyer sur « Posé »**, le jeu part quand même au bout d'une minute.
+- **Une coupure met le jeu en pause vingt secondes.** Ensuite il continue, et la personne reprend sa place dès qu'elle revient.
+
+## Les écrans
+
+- **Sans grand écran**, les jeux d'écran restent jouables si l'hôte l'active : l'image s'affiche en petit au-dessus de la manette.
+- **Chaque capteur a son équivalent au doigt** : sans HTTPS, ou si la personne refuse, le navigateur ne donne rien.
+- **Une septième manette**, « écrire », s'ajoute aux six du GDD pour Combien et Qui a dit ça.
+
+## Les jeux
+
+- **La Taupe** : la taupe dorée change de béret toutes les 900 millisecondes, pour qu'on la dispute.
+- **Patate chaude, Palet** : un lancer part vers le voisin le plus proche de la direction du doigt. En mode Précipice, un lancer trop mou tombe.
+- **Le mur** : on garde le doigt 0,4 seconde pour prendre une brique. Une tape courte la fait tomber plus vite, c'est le coup tordu.
+- **Le pacte** : à trois joueurs ou en nombre impair, un groupe de trois se forme. Une seule trahison y rafle tout.
+- **Le coffre** : le porteur du faux chiffre voit un doublon. Sa vraie place est la place manquante.
+- **Carambole** : deux étoiles pour gagner, trois pouvoirs au choix à chaque manche, le contrat se choisit en touchant sa cible.
+- **Thé Noir** : les règles du GDD 3. Les pouvoirs des personnages arrivent à la deuxième partie du groupe.
+- **Chat Perché** : toute la course tient sur un écran, sur trois étages de toits, pour que personne ne sorte de l'image. Quatre manches au lieu de cinq, les onze pièges du GDD 1, quinze emplacements. Un robot court le parcours avant d'accepter un piège : si c'est infaisable, le piège glisse à un autre emplacement.
+- **Enchères aveugles** : pour chaque boîte, une personne a vu le contenu. Elle peut le dire, ou mentir.
+- **Sur le front** : à la fin de son tour, celui qui devinait cherche le menteur.
+- **Cache-tél** : deux manches, et celui qui cache choisit quand son téléphone se tait.
+- **Le réveil** : retourner le mauvais téléphone coûte un point, mais le réveil continue de sonner.
+- **Le défi du jour** ramène chaque jeu à une note sur la même échelle, sinon la peinture écraserait les deux autres.
+
+## La technique
+
+- **Le serveur calcule tout, vingt fois par seconde**, et n'envoie que ce qui a changé.
+- **L'heure du geste compte, pas son heure d'arrivée**, avec 300 millisecondes de tolérance.
+- **Phaser tient la boucle et la toile, le dessin se fait en canvas 2D.** C'est plus léger sur les vieux téléphones, et les mêmes fonctions servent dans les tests.
+- **Sans PostgreSQL, l'album va dans un fichier.** Pratique à la maison.
+
+## Ce qui n'a pas pu être vérifié ici
+
+Les tests font tourner le vrai client et le vrai serveur, mais dans une page simulée. Il reste à essayer sur de vrais téléphones : la fluidité, les capteurs, le volume des sons, et l'alignement des écrans sur une vraie table.

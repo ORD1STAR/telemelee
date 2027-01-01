@@ -1,0 +1,4 @@
+{$DOMAINE} {
+	encode gzip
+	reverse_proxy jeu:2567
+}

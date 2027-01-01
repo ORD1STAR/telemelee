@@ -9,7 +9,11 @@
     "build": "vite build && node scripts/build-server.mjs",
     "start": "node dist/server.mjs",
     "check": "tsc --noEmit",
-    "test": "tsx tests/sim.ts",
+    "test": "npm run check && tsx tests/sim.ts && tsx tests/secrets.ts && tsx tests/robustesse.ts",
+    "test:jeux": "tsx tests/sim.ts",
+    "test:robustesse": "tsx tests/robustesse.ts",
+    "test:soiree": "tsx tests/soirees.ts",
+    "test:phaser": "npm run build && tsx tests/phaser.ts",
     "test:secrets": "tsx tests/secrets.ts",
     "test:ecrans": "tsx tests/ecrans.ts"
   },
