@@ -38,7 +38,7 @@ export interface Pad { titre?: T3; sous?: T3; fin?: number; blocs: Bloc[]; fond?
 /** Effet passager : son, éclat, texte qui s'envole. */
 export interface Fx {
   s?: string; pop?: { x: number; y: number; t: T3 | string; c?: string }; eclat?: { x: number; y: number; c?: string; n?: number };
-  flash?: string; secousse?: number; vib?: number; note?: [number, number, string?];
+  flash?: string; secousse?: number; vib?: number; note?: [number, number, string?]; /** Un message en haut de l'écran. */ dis?: T3;
 }
 export interface Evt { e: 'd' | 'u'; id: string; p: number; x: number; y: number; vx?: number; vy?: number; t: number }
 /** Le rythme des chronos : le Mode lent double le temps, le Mode Famille l'allonge de moitié. */

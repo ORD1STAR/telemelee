@@ -15,7 +15,8 @@ export type Phase = 'salon' | 'vote' | 'pose' | 'mission' | 'regle' | 'jeu' | 'p
 export interface P extends Joueur { jeton: string; pts: number; joker: boolean; vole: number; passe: boolean; absent: number; virt?: boolean; batterie?: number; petit?: boolean; dernierGeste: number; permis?: boolean; langue?: string }
 export interface Opts { ecran: 'avec' | 'sans'; lent: boolean; rapides: boolean; ecart: Ecart; manches: number; traitre: boolean; mini: boolean; difficile: boolean; famille: boolean }
 export interface SoloOpt { type: 'record' | 'robots' | 'defi' | 'un'; jeu?: string; niveau?: number; jour?: string; n?: number }
-interface Client { id: string; kind: 'joueur' | 'ecran'; p?: P; fx: Fx[]; der: Record<string, string>; derV: Record<string, string>; aV?: boolean }
+export interface Arrivee { kind: 'joueur' | 'ecran'; jeton?: string; nom?: string; c?: number; langue?: string }
+interface Client { id: string; kind: 'joueur' | 'ecran'; jeton: string; o: Arrivee; p?: P; fx: Fx[]; der: Record<string, string>; derV: Record<string, string>; aV?: boolean }
 
 /** Les jeux qui demandent de bien lire, d'écrire ou de bluffer : hors du vote en Mode Famille. */
 const GRANDS = new Set(['fil', 'coffre', 'pacte', 'the', 'dessin', 'quiz', 'combien', 'quiadit', 'encheres', 'tribunal', 'bombe', 'front']);
@@ -23,7 +24,7 @@ const D = { vote: 12000, mission: 9000, regle: 7000, podium: 10000, entracte: 16
 
 export class Salon {
   temps = 0; phase: Phase = 'salon'; pt = 0; pe = 0;
-  joueurs: P[] = []; clients = new Map<string, Client>(); hote = '';
+  joueurs: P[] = []; clients = new Map<string, Client>(); hote = ''; /** Le maître du jeu choisi. S'il se déconnecte, un autre tient le rôle jusqu'à son retour. */ titulaire = '';
   opts: Opts = { ecran: 'sans', lent: false, rapides: true, ecart: 'normal', manches: 5, traitre: true, mini: false, difficile: false, famille: false };
   manche = 0; joues: string[] = []; props: string[] = []; votes: Record<string, string> = {}; rng: Rng;
   jeu: Jeu | null = null; jeuId = ''; sieges: P[] = []; plan: Plan | null = null; posee = ''; poses = new Set<string>(); ponts: { i: number; bord: Dir; t: number }[] = [];
@@ -41,26 +42,56 @@ export class Salon {
   }
 
   // ───────────── connexions ─────────────
-  rejoint(cid: string, o: { kind: 'joueur' | 'ecran'; jeton?: string; nom?: string; c?: number; langue?: string }): { ok: boolean; err?: string; i?: number } {
-    if (o.kind === 'ecran') { this.clients.set(cid, { id: cid, kind: 'ecran', fx: [], der: {}, derV: {} }); if (this.phase === 'salon' && !this.solo) this.opts.ecran = 'avec'; return { ok: true }; }
-    let p = this.joueurs.find(x => x.jeton === o.jeton && !x.robot && !x.virt);
+  rejoint(cid: string, o: Arrivee): { ok: boolean; err?: string; i?: number } {
+    const jeton = o.jeton || 'x' + cid; if (!this.createur) this.createur = jeton; const c: Client = { id: cid, kind: o.kind, jeton, o, fx: [], der: {}, derV: {} };
+    if (o.kind === 'ecran') { this.clients.set(cid, c); if (this.phase === 'salon' && !this.solo) this.opts.ecran = 'avec'; return { ok: true }; }
+    let p = this.joueurs.find(x => x.jeton === jeton && !x.robot && !x.virt);
     if (!p) {
       if (this.joueurs.length >= 8) return { ok: false, err: 'plein' };
-      const libres = [...Array(8).keys()].filter(c => !this.joueurs.some(x => x.c === c));
-      const c = libres.includes(o.c as number) ? o.c! : libres[0];
-      p = { i: 0, id: 'j' + this.seq++, jeton: o.jeton || 'x' + this.seq, nom: this.nomLibre(o.nom), c, co: true, pts: 0, joker: true, vole: 0, passe: false, absent: 0, dernierGeste: this.temps, chapeau: 0, coque: 0, danse: 0, langue: o.langue };
-      this.joueurs.push(p); this.renum(); if (!this.hote) this.hote = p.id;
-      this.tous({ s: 'arrivee' + (this.joueurs.length - 1) });
+      p = this.entre(jeton, o); this.tous({ s: 'arrivee' + (this.joueurs.length - 1) });
       if (this.phase === 'salon') this.dit('arrivee', { a: p.nom });
     } else {
-      for (const [k, c] of this.clients) if (c.p === p && k !== cid) this.clients.delete(k);
+      for (const [k, x] of this.clients) if (x.p === p && k !== cid) this.clients.delete(k);
       const avant = p.co; p.co = true; p.absent = 0;
       if (!avant && this.jeu) { const s = this.sieges.indexOf(p); if (s >= 0) this.jeu.revenu(s); }
       if (this.pause?.raison === 'deco' && this.pause.par === p.id) this.pause = null;
     }
-    this.clients.set(cid, { id: cid, kind: 'joueur', p, fx: [], der: {}, derV: {} });
+    this.assure(p); c.p = p; this.clients.set(cid, c);
     return { ok: true, i: p.i };
   }
+  /** Un joueur de plus, ou un écran qui redevient le joueur qu'il était. */
+  private entre(jeton: string, o: Arrivee): P {
+    const av = this.coulisses.get(jeton), libres = [...Array(8).keys()].filter(c => !this.joueurs.some(x => x.c === c)), v = av?.p.c ?? o.c; this.coulisses.delete(jeton);
+    const c = libres.includes(v as number) ? v! : libres[0], nom = this.nomLibre(av?.p.nom ?? o.nom);
+    const p: P = av ? Object.assign(av.p, { c, nom, co: true, absent: 0, dernierGeste: this.temps }) : { i: 0, id: 'j' + this.seq++, jeton, nom, c, co: true, pts: 0, joker: true, vole: 0, passe: false, absent: 0, dernierGeste: this.temps, chapeau: 0, coque: 0, danse: 0, langue: o.langue };
+    this.joueurs.push(p); this.renum(); if (av?.tit) this.hote = this.titulaire = p.id; return p;
+  }
+  /** Il y a toujours un maître du jeu présent : le premier arrivé, ou celui qui tient le rôle en attendant son retour. */
+  private assure(p: P) {
+    if (!this.joueurs.some(x => x.id === this.titulaire)) this.titulaire = this.joueurs.some(x => x.id === this.hote) ? this.hote : '';
+    if (!this.titulaire) this.hote = this.titulaire = p.id; else if (p.id === this.titulaire) this.hote = p.id; else if (!this.joueurs.some(x => x.id === this.hote && x.co)) this.hote = p.id;
+  }
+
+  // ───────────── qui est l'écran ─────────────
+  /** Celui qui a ouvert le salon. Il choisit l'écran, même si un autre est le maître du jeu. */
+  createur = '';
+  /** Les joueurs dont l'appareil sert d'écran : ils retrouvent leur nom et leur couleur en revenant. */
+  coulisses = new Map<string, { p: P; tit: boolean }>();
+  /** Le créateur choisit l'écran. S'il est parti, c'est le maître du jeu. */
+  choisitEcran(c: Client) { return !this.solo && (c.jeton === this.createur || (!!c.p && c.p.id === this.hote && ![...this.clients.values()].some(x => x.jeton === this.createur))); }
+  /** L'appareil désigné devient l'écran et ne joue plus. L'ancien écran, s'il est au créateur ou à un joueur, se met à jouer. */
+  designe(c: Client) {
+    if (c.kind === 'ecran') return; const av = [...this.clients.values()].filter(x => x.kind === 'ecran' && (x.jeton === this.createur || this.coulisses.has(x.jeton)));
+    const p = c.p!; this.coulisses.set(c.jeton, { p, tit: this.titulaire === p.id }); this.sors(p); c.kind = 'ecran'; c.p = undefined; this.opts.ecran = 'avec';
+    c.fx.push({ s: 'rideau', dis: ['Cet appareil est l’écran. Pose-le bien en vue.', 'This device is the screen. Put it where everyone can see it.', 'هذا الجهاز هو الشاشة. ضعه حيث يراه الجميع.'] });
+    for (const x of av) this.faitJouer(x);
+  }
+  /** Un écran se remet à jouer. Refusé si les huit places sont prises. */
+  faitJouer(c: Client) {
+    if (c.kind !== 'ecran') return; if (this.joueurs.length >= 8) { c.fx.push({ dis: ['Les huit places sont prises : cet appareil reste l’écran.', 'All eight seats are taken: this device stays the screen.', 'المقاعد الثمانية مشغولة: يبقى هذا الجهاز هو الشاشة.'] }); return; }
+    const p = this.entre(c.jeton, c.o); c.kind = 'joueur'; c.p = p; this.assure(p); c.fx.push({ s: 'arrivee' + p.c, dis: ['Tu joues maintenant avec cet appareil.', 'You’re now playing on this device.', 'أنت تلعب الآن بهذا الجهاز.'] });
+  }
+  private sors(p: P) { for (const [k, v] of this.photos) if (v.de === p.id) this.photos.delete(k); this.joueurs = this.joueurs.filter(x => x !== p); this.renum(); if (this.hote === p.id) this.changeHote(); if (this.hote === p.id) this.hote = ''; if (this.titulaire === p.id) this.titulaire = this.hote; }
   private nomLibre(n?: string) {
     let b = (n || 'Joueur').replace(/[<>\u0000-\u001f]/g, '').trim().slice(0, 12) || 'Joueur', k = 2; if (b in {}) b = b.slice(0, 11) + '!'; let r = b;
     while (this.joueurs.some(x => x.nom.toLowerCase() === r.toLowerCase())) r = b.slice(0, 10) + ' ' + k++;
@@ -87,7 +118,7 @@ export class Salon {
     if (this.jeu) { const s = this.sieges.indexOf(p); if (s >= 0) this.jeu.parti(s); }
     if (this.phase === 'salon') { this.joueurs = this.joueurs.filter(x => x !== p); this.renum(); }
     if (this.pause?.par === p.id) this.pause = null;
-    if (this.hote === p.id) this.changeHote();
+    if (this.hote === p.id) this.changeHote(); if (this.titulaire === p.id) this.titulaire = this.hote === p.id ? '' : this.hote;
   }
   ajouteRobot(nom: string, c?: number) {
     const libres = [...Array(8).keys()].filter(k => !this.joueurs.some(x => x.c === k)); if (!libres.length) return null;
@@ -324,7 +355,9 @@ export class Salon {
   act(cid: string, m: any) {
     const c = this.clients.get(cid); if (!c || !m || typeof m !== 'object') return; const p = c.p, k = m.k;
     const hote = !!p && p.id === this.hote || (c.kind === 'ecran' && !this.humains.length);
-    if (k === 'opts' && (hote || c.kind === 'ecran') && m.o && typeof m.o === 'object') { for (const q of ['ecran', 'lent', 'rapides', 'ecart', 'traitre', 'mini', 'difficile', 'famille', 'manches'] as const) if (q in m.o) { const v = m.o[q]; if (q === 'ecran' ? v === 'avec' || v === 'sans' : q === 'ecart' ? ['serre', 'normal', 'large'].includes(v) : q === 'manches' ? [3, 5, 7].includes(v) : typeof v === 'boolean') { (this.opts as any)[q] = v; if (q === 'famille' && v) { this.opts.traitre = false; this.opts.difficile = false; } } } return; }
+    if (k === 'opts' && hote && m.o && typeof m.o === 'object') { for (const q of ['ecran', 'lent', 'rapides', 'ecart', 'traitre', 'mini', 'difficile', 'famille', 'manches'] as const) if (q in m.o) { const v = m.o[q]; if (q === 'ecran' ? v === 'avec' || v === 'sans' : q === 'ecart' ? ['serre', 'normal', 'large'].includes(v) : q === 'manches' ? [3, 5, 7].includes(v) : typeof v === 'boolean') { (this.opts as any)[q] = v; if (q === 'ecran' && v === 'sans' && this.phase === 'salon') for (const x of [...this.clients.values()]) if (x.kind === 'ecran' && this.coulisses.has(x.jeton)) this.faitJouer(x); if (q === 'famille' && v) { this.opts.traitre = false; this.opts.difficile = false; } } } return; }
+    if (k === 'ecranest' && this.phase === 'salon' && this.choisitEcran(c)) { const q = m.id === 'moi' ? c : [...this.clients.values()].find(x => x.p && x.p.id === m.id && !x.p.robot && !x.p.virt); if (q) this.designe(q); return; }
+    if (k === 'jouer' && this.phase === 'salon' && c.kind === 'ecran' && !this.solo && (this.coulisses.has(c.jeton) || c.jeton === this.createur)) { this.faitJouer(c); return; }
     if (c.kind === 'ecran') { if (k === 'danse') return; if (k === 'pause' && this.pause) { this.pause = null; } return; }
     if (!p) return; p.dernierGeste = this.temps;
     switch (k) {
@@ -340,7 +373,7 @@ export class Salon {
       case 'danse': { const q = this.joueurs.find(x => x.id === m.id) ?? p; if (this.temps - ((q as any).saute ?? -1e9) < 250) return; this.tous({ s: 'saut' }); (q as any).saute = this.temps; return; }
       case 'tonton': if (hote) { const nv = this.groupe.soirees.length; if (Number.isInteger(m.antenne)) this.groupe.tonton.antenne = Math.max(0, Math.min(3, nv, m.antenne)); if (Number.isInteger(m.moustache)) this.groupe.tonton.moustache = Math.max(0, Math.min(3, nv, m.moustache)); this.aGarder ||= this.temps + 1500; } return;
       case 'atelier': if (['taupe', 'crepe', 'mouton'].includes(m.q) && typeof m.px === 'string' && /^[0-9a-g.]{576}$/.test(m.px)) { this.groupe.dessins[m.q] = m.px; this.aGarder ||= this.temps + 1500; } else if (m.px === null && typeof m.q === 'string') { delete this.groupe.dessins[m.q]; this.aGarder ||= this.temps + 1500; } return;
-      case 'hote': if (hote && this.joueurs.some(x => x.id === m.id && !x.robot)) this.hote = m.id; return;
+      case 'hote': if (hote && this.joueurs.some(x => x.id === m.id && x.co && !x.robot && !x.virt)) this.hote = this.titulaire = m.id; return;
       case 'vire': if (hote && this.phase === 'salon') { const q = this.joueurs.find(x => x.id === m.id); if (q && q !== p) this.joueurs = this.joueurs.filter(x => x !== q); this.renum(); } return;
       case 'robot': if (hote && this.phase === 'salon') this.ajouteRobot(['Bzzt', 'Grille-pain', 'Minitel', 'Cafetière', 'Radiateur', 'Mixeur', 'Fer à friser'].find(n => !this.joueurs.some(x => x.nom === n)) ?? 'Robot'); return;
       case 'lance': if (hote && (this.phase === 'salon' || this.phase === 'fin')) this.lance(); return;
@@ -454,6 +487,7 @@ export class Salon {
       code: this.code, ph, pt: this.pt, pe: this.pe, hote: this.hote, opts: this.opts, ecr: this.nEcrans, tonton: this.tonton, antenne: this.groupe.tonton,
       manche: this.manche, pause: this.pause && { par: this.pause.par, raison: this.pause.raison }, moi: p?.id ?? '', solo: this.solo && { type: this.solo.type, etape: this.solo.etape }, chauffe: this.echauffement,
       js: this.joueurs.map(x => ({ id: x.id, nom: x.nom, c: x.c, co: x.co, r: x.robot ? 1 : 0, v: x.virt ? 1 : 0, pts: x.pts, jk: x.joker ? 1 : 0, vole: x.vole, passe: x.passe, ch: x.chapeau, cq: x.coque, da: x.danse, pe: x.petit && this.opts.famille ? 1 : 0, bat: x.batterie !== undefined && x.batterie < 0.15 ? 1 : 0, saute: (x as any).saute ?? 0 })),
+      role: c.kind, choix: ph === 'salon' && this.choisitEcran(c) ? 1 : 0, ecs: [...this.clients.values()].filter(x => x.kind === 'ecran').map(x => this.coulisses.get(x.jeton)?.p.nom ?? ''), rejoue: ph === 'salon' && c.kind === 'ecran' && this.coulisses.has(c.jeton) ? 1 : 0,
       cible: this.manche >= 2 && ph !== 'fin' ? this.meneur()?.id ?? '' : '', piment: this.piment && { id: this.piment.id, txt: this.piment.txt, par: this.piment.par },
     };
     if (ph === 'salon' || ph === 'fin') { o.niv = p ? this.groupe.stats[p.nom]?.soirees ?? 0 : 0; o.nsoir = this.groupe.soirees.length; o.titres = this.groupe.titres; }

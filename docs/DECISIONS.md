@@ -16,7 +16,7 @@ Le GDD laisse des points ouverts. Voici ce qui a été décidé, et pourquoi.
 
 ## Les écrans
 
-- **Sans grand écran**, les jeux d'écran restent jouables si l'hôte l'active : l'image s'affiche en petit au-dessus de la manette.
+- **Sans grand écran**, les jeux d'écran restent jouables si le maître du jeu l'active : l'image s'affiche en petit au-dessus de la manette.
 - **Chaque capteur a son équivalent au doigt** : sans HTTPS, ou si la personne refuse, le navigateur ne donne rien.
 - **Une septième manette**, « écrire », s'ajoute aux six du GDD pour Combien et Qui a dit ça.
 
@@ -77,4 +77,14 @@ Les tests font tourner le vrai client et le vrai serveur, mais dans une page sim
 
 ## Mode Famille
 
-Une des dix idées de la page 25, la moins chère et la plus utile. L'hôte l'allume dans les réglages : les jeux tournent à 70 % de leur vitesse, les chronos durent moitié plus, un doigt qui tombe à côté d'un bouton le touche quand même, et les douze jeux qui demandent de lire, d'écrire ou de bluffer sortent du vote. Le traître s'éteint. Chaque enfant coche « Je suis un enfant » et reçoit deux points de plus par jeu, quatre en finale, sauf dans les jeux coopératifs. Les neuf autres idées attendent, comme le demande le GDD. Les photos du Mode Fête existent déjà dans Puzzle éclaté.
+Une des dix idées de la page 25, la moins chère et la plus utile. Le maître du jeu l'allume dans les réglages : les jeux tournent à 70 % de leur vitesse, les chronos durent moitié plus, un doigt qui tombe à côté d'un bouton le touche quand même, et les douze jeux qui demandent de lire, d'écrire ou de bluffer sortent du vote. Le traître s'éteint. Chaque enfant coche « Je suis un enfant » et reçoit deux points de plus par jeu, quatre en finale, sauf dans les jeux coopératifs. Les neuf autres idées attendent, comme le demande le GDD. Les photos du Mode Fête existent déjà dans Puzzle éclaté.
+
+## Qui est l'écran, qui est le maître du jeu
+
+Demandé par l'auteur du GDD le 1er janvier 2027. Le GDD ne parlait que d'un « hôte ».
+
+- **Ouvrir un salon** sur un ordinateur, une télé ou une tablette couchée en fait l'écran, même dans une fenêtre étroite. Sur un téléphone, on reste joueur, parce que les jeux de table se jouent avec des téléphones seuls.
+- **Le maître du jeu** est le premier joueur arrivé. Il règle et lance. S'il se déconnecte, le joueur suivant tient le rôle et le lui rend à son retour. Il peut aussi passer la main : toucher un joueur, puis la couronne.
+- **Le créateur du salon** garde un droit à part : choisir l'écran. Lui-même, ou l'appareil d'un joueur. L'appareil désigné cesse de jouer. L'ancien écran se met à jouer, avec son nom et sa couleur d'avant s'il en avait. Si le créateur est parti, le maître du jeu choisit.
+- Si l'écran s'en va en pleine soirée, les jeux d'écran s'affichent en petit sur les téléphones. À huit joueurs, un écran ne peut redevenir joueur que par échange. Sous deux joueurs, on ne peut pas lancer.
+- Le choix se fait au salon, jamais pendant une soirée. `npx tsx tests/roles.ts` vérifie tous ces cas.

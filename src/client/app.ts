@@ -34,7 +34,9 @@ export class App {
   garde() { try { localStorage.setItem('tm-prefs', JSON.stringify(this.prefs)); } catch { /* mémoire fermée */ } }
   get S() { return this.net.S; }
   get moi(): Js | undefined { return this.S.js?.find((j: Js) => j.id === this.S.moi); }
-  get hote() { return this.S.hote === this.S.moi; }
+  /** Un ordinateur, une télé ou une tablette couchée : ouvrir un salon en fait l'écran, quelle que soit la taille de la fenêtre. Un téléphone couché reste un téléphone. */
+  get estEcran() { return (typeof matchMedia !== 'undefined' && !!matchMedia('(hover: hover) and (pointer: fine)')?.matches) || (this.w > this.h * 1.15 && this.h / this.dpr >= 500); }
+  get hote() { return !!this.S.moi && this.S.hote === this.S.moi; } private etaitHote = false;
   joueur(id: string): Js | undefined { return this.S.js?.find((j: Js) => j.id === id); }
   va(p: string) { this.page = p; this.pageT = this.g.t; this.defile = 0; this.menu = ''; this.local = {}; }
   dis(t: T3, c?: string) { this.toast = { t, at: this.g.t, c }; }
@@ -123,9 +125,10 @@ export class App {
     this.parDessus(ctx, w, h); this.zonesVues = g.zones; if (t - this.tEnvoi > 50) { this.tEnvoi = t; this.vide(); }
     for (const [k, c] of this.champs) if (c.vu !== t) { c.el.blur(); c.el.remove(); this.champs.delete(k); }
   }
-  private effet(f: any) { if (f.s) { if (f.s === 'fanfare' && !(this.S.solo || this.grandEcran || this.S.ecr === 0)) { /* la fanfare part du grand écran */ } this.son.bruitage(f.s.startsWith('fin_') ? bruitDeFin(f.s.slice(4)) : f.s, f.v); } if (f.note) { const [i, n, q] = f.note; this.son.instrument(i, n, q === 'faux'); } if (f.pop || f.eclat || f.flash || f.secousse) this.fx.ajoute(f, this.g.t); if (f.vib) { try { navigator.vibrate?.(f.vib); } catch { /* iPhone */ } if (!f.flash) this.fx.ajoute({ flash: '#ffffff' }, this.g.t); } }
+  private effet(f: any) { if (f.dis) this.dis(f.dis, PAL.plateauC); if (f.s) { if (f.s === 'fanfare' && !(this.S.solo || this.grandEcran || this.S.ecr === 0)) { /* la fanfare part du grand écran */ } this.son.bruitage(f.s.startsWith('fin_') ? bruitDeFin(f.s.slice(4)) : f.s, f.v); } if (f.note) { const [i, n, q] = f.note; this.son.instrument(i, n, q === 'faux'); } if (f.pop || f.eclat || f.flash || f.secousse) this.fx.ajoute(f, this.g.t); if (f.vib) { try { navigator.vibrate?.(f.vib); } catch { /* iPhone */ } if (!f.flash) this.fx.ajoute({ flash: '#ffffff' }, this.g.t); } }
   private suivi() {
-    const S = this.S, ph = S.ph; if (ph !== this.phase) { const av = this.phase; this.phase = ph; this.local = {}; this.menu = ph === 'salon' && !this.grandEcran && !this.prefs.nom && !S.solo ? 'profil' : ''; this.defile = 0; this.rideauT = this.g.t; this.memo = {}; if (ph === 'fin') this.fx.confettis(this.g, 120); if (ph === 'podium') this.fx.confettis(this.g, 50); if (av === 'pose' && ph !== 'pose') this.son.bruitage('domino'); this.lecture(); }
+    const S = this.S, ph = S.ph; if (S.role && (S.role === 'ecran') !== this.grandEcran) { this.grandEcran = S.role === 'ecran'; if (this.net.infos) this.net.infos.ecran = this.grandEcran; this.adresse(); this.local = {}; this.memo = {}; this.defile = 0; this.rideauT = this.g.t; this.menu = ph === 'salon' && !this.grandEcran && !this.prefs.nom ? 'profil' : ''; }
+    if (S.js && this.hote !== this.etaitHote) { this.etaitHote = this.hote; if (this.hote && !S.solo) { this.dis(['Tu es le maître du jeu : règle la soirée et lance-la.', 'You’re the game master: set up the evening and start it.', 'أنت مدير اللعبة: اضبط السهرة وابدأها.'], PAL.plateauC); this.son.bruitage('joker'); } } if (ph !== this.phase) { const av = this.phase; this.phase = ph; this.local = {}; this.menu = ph === 'salon' && !this.grandEcran && !this.prefs.nom && !S.solo ? 'profil' : ''; this.defile = 0; this.rideauT = this.g.t; this.memo = {}; if (ph === 'fin') this.fx.confettis(this.g, 120); if (ph === 'podium') this.fx.confettis(this.g, 50); if (av === 'pose' && ph !== 'pose') this.son.bruitage('domino'); this.lecture(); }
     if (S.jid && !this.vues[S.jid] && this.enCharge !== S.jid && VUES[S.jid]) { const id = S.jid; this.enCharge = id; VUES[id]().then(m => { this.vues[id] = m; }).catch(() => { this.enCharge = ''; }); }
     const cle = ph === 'jeu' ? S.jid + S.pt : ''; if (cle !== this.cleJeu) { this.cleJeu = cle; this.memo = {}; this.bipS = -1; }
     if (S.phs) for (const id of S.phs) this.photo(id); if (ph === 'fin' && this.phs.size) this.phs.clear();

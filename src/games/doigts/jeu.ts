@@ -14,7 +14,7 @@ export class DoigtsJeu extends Jeu {
   }
   pose(c: number) {
     const nb = (d: number) => this.L.filter(q => q.d === d).length, mes = (d: number) => this.L.filter(q => q.d === d && q.c === c).length; const D = this.rng.shuffle([...Array(this.n).keys()]).filter(d => nb(d) < (this.n < 3 ? 5 : 4)).sort((a, b) => mes(a) - mes(b) || nb(a) - nb(b)); if (!D.length) return;
-    for (let k = 0; k < 60; k++) { const d = D[Math.min(D.length - 1, Math.floor(k / 20))], x = this.rng.r(62, 298), y = this.rng.r(130, 560); if (this.L.filter(q => q.d === d).every(q => Math.hypot(q.x - x, q.y - y) > 100)) { this.L.push({ id: this.nid++, d, c, x: Math.round(x), y: Math.round(y), t: this.gt, p: -1, leve: 0 }); return; } }
+    for (let k = 0; k < 60; k++) { const d = D[Math.min(D.length - 1, Math.floor(k / 20))], x = this.rng.r(62, 298), y = this.rng.r(165, 560); if (this.L.filter(q => q.d === d).every(q => Math.hypot(q.x - x, q.y - y) > 100)) { this.L.push({ id: this.nid++, d, c, x: Math.round(x), y: Math.round(y), t: this.gt, p: -1, leve: 0 }); return; } }
   }
   touche(d: number, e: Evt) { if (e.id[0] !== 'q') return; const q = this.L.find(x => x.id === +e.id.slice(1) && x.d === d); if (!q) return; if (e.e === 'd') { q.p = e.p; q.leve = 0; this.fx(d, { s: 'bulle' }); } else if (q.p === e.p) { q.p = -1; q.leve = this.gt; } }
   vue(d: number) { return { hors: this.out.includes(d), nv: this.viv.length, mes: this.L.filter(q => q.c === d).length, L: this.L.filter(q => q.d === d).map(q => ({ id: q.id, c: this.j[q.c].c, x: q.x, y: q.y, t: Math.round(q.t), on: q.p >= 0 ? 1 : 0 })) }; }

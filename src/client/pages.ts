@@ -20,11 +20,12 @@ const fondChaud = (a: App) => { a.g.rayons(PAL.moutarde, PAL.clementine, 0.5, 0.
 export const retour = (a: App, f: () => void) => { const g = a.g, x = g.rtl ? g.W - 58 : 14; g.bouton('retour', x, g.Y0 + 28, 44, 38, g.rtl ? '›' : '‹', { c: PAL.encre, s: 30 }, f); };
 export function choixLangue(a: App, x: number, y: number, w: number) { const g = a.g, l = (w - 12) / 3; LANGUES.forEach(([k, n], i) => g.bouton('l-' + k, x + i * (l + 6), y, l, 34, n, { c: a.prefs.lang === k ? PAL.sarcelle : PAL.encre, s: 18, sel: a.prefs.lang === k }, () => a.langue(k))); }
 
+const ICI: T3 = ['Cet appareil devient l’écran', 'This device becomes the screen', 'يصبح هذا الجهاز هو الشاشة'];
 function accueil(a: App) {
   const g = a.g, H = g.H; fondChaud(a); const y = Math.max(0, (H - 640) / 2);
   g.logo('TÉLÉMÊLÉE', 180, 64 + y * 0.5, 32, { m: 340 }); g.titre(['Posez les téléphones. Trahisez.', 'Put the phones down. Betray.', 'ضعوا الهواتف. واخدعوا.'], 180, 102 + y * 0.5, 20, { m: 330, l: 1 });
   g.hote('tonton', 180, 262 + y, { s: 1.9, parle: (g.t - a.pageT) % 6000 < 1600 }); COULEURS.slice(0, 4).forEach((_, i) => g.perso([0, 1, 3, 4][i], 48 + i * 88, 322 + y, { s: 1.15, danse: true, da: i, face: ['content', 'joie', 'malin', 'content'][i] }));
-  const b = 338 + y * 1.3; g.bouton('creer', 24, b, 312, 60, ['Ouvrir un salon', 'Open a room', 'افتح صالونا'], { c: PAL.rideau, s: 30 }, () => a.cree(false));
+  const b = 338 + y * 1.3; g.bouton('creer', 24, b, 312, 60, ['Ouvrir un salon', 'Open a room', 'افتح صالونا'], { c: PAL.rideau, s: 30, sub: a.estEcran ? ICI : undefined }, () => a.cree(a.estEcran));
   g.bouton('rejoindre', 24, b + 72, 312, 50, ['Entrer avec un code', 'Join with a code', 'ادخل برمز'], { c: PAL.sarcelle, s: 24 }, () => a.va('entrer'));
   g.bouton('solo', 24, b + 133, 152, 46, ['Jouer seul', 'Play solo', 'العب وحدك'], { c: PAL.plateauC, s: 22 }, () => a.va('solo')); g.bouton('un', 184, b + 133, 152, 46, ['Un seul téléphone', 'Just one phone', 'هاتف واحد'], { c: PAL.bonbon, s: 22 }, () => a.va('un'));
   choixLangue(a, 24, b + 192, 312); g.txt(['Aucun compte, rien à installer.', 'No account, nothing to install.', 'بلا حساب ولا تثبيت.'], 180, b + 244, { s: 12, c: PAL.encre }); if (a.local.attend) attente(a);
@@ -32,8 +33,8 @@ function accueil(a: App) {
 function accueilLarge(a: App) {
   const g = a.g; g.rayons(PAL.moutarde, '#f5a93d', 0.5, 0.6, '#3f55c0,#2b3a8c'); g.rideau(); g.logo('TÉLÉMÊLÉE', 480, 84, 60, { m: 900 }); g.titre(['45 mini-jeux, une table, vos téléphones', '45 mini-games, one table, your phones', '45 لعبة صغيرة، طاولة واحدة، هواتفكم'], 480, 144, 28);
   g.hote('tonton', 480, 418, { s: 2.9, parle: (g.t - a.pageT) % 6000 < 1600 }); [0, 1, 2, 3, 4, 5, 6, 7].forEach(i => g.perso(i, [70, 170, 265, 352, 608, 695, 790, 890][i], 500 - Math.abs(i - 3.5) * -2, { s: 1.8, danse: true, da: i % 5 }));
-  g.bouton('grand', 40, 196, 290, 84, ['Grand écran', 'Big screen', 'شاشة كبيرة'], { c: PAL.rideau, s: 38, sub: ['Affiche le QR code ici', 'Shows the QR code here', 'يعرض الرمز هنا'] }, () => a.cree(true)); g.bouton('rejoindre', 40, 296, 290, 52, ['Entrer avec un code', 'Join with a code', 'ادخل برمز'], { c: PAL.sarcelle, s: 26 }, () => a.va('entrer'));
-  g.bouton('solo', 630, 196, 290, 52, ['Jouer seul', 'Play solo', 'العب وحدك'], { c: PAL.plateauC, s: 26 }, () => a.va('solo')); g.bouton('creer', 630, 260, 290, 52, ['Jouer sur cet appareil', 'Play on this device', 'العب على هذا الجهاز'], { c: PAL.bonbon, s: 26 }, () => a.cree(false)); choixLangue(a, 630, 326, 290); if (a.local.attend) attente(a);
+  g.bouton('creer', 40, 196, 290, 84, ['Ouvrir un salon', 'Open a room', 'افتح صالونا'], { c: PAL.rideau, s: 38, sub: a.estEcran ? ICI : undefined }, () => a.cree(a.estEcran)); g.bouton('rejoindre', 40, 296, 290, 52, ['Entrer avec un code', 'Join with a code', 'ادخل برمز'], { c: PAL.sarcelle, s: 26 }, () => a.va('entrer'));
+  g.bouton('solo', 630, 196, 290, 52, ['Jouer seul', 'Play solo', 'العب وحدك'], { c: PAL.plateauC, s: 26 }, () => a.va('solo')); choixLangue(a, 630, 264, 290); if (a.local.attend) attente(a);
 }
 function attente(a: App) { const g = a.g; g.plein(PAL.encre, 0.6); g.zone('attente', g.X0, g.Y0, g.XW, g.YH); g.titre(['Un instant…', 'One moment…', 'لحظة…'], g.W / 2, g.H / 2, 34); }
 

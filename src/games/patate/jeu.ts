@@ -19,10 +19,12 @@ export class PatateJeu extends Jeu {
     }
     for (const b of this.b.slice()) {
       if (!this.vivant(b.d)) { b.d = this.rng.pick(V); b.arr = this.gt; }
-      if (this.gt >= b.fin && this.gt > b.arr + 250) this.explose(b);
+      if (this.gt >= b.fin && this.gt > b.arr + 250) { if (this.sursis(b.d)) b.fin = this.gt + this.rng.r(900, 2200); else this.explose(b); }
     }
     this.boum = this.boum.filter(x => this.gt - x.t < 900);
   }
+  /** Un téléphone entouré reçoit plus de bombes : la mèche lui laisse plus souvent un petit sursis, sans rien dire. */
+  sursis(d: number) { const N = this.viv.map(i => voisinsVivants(this.plan, i, this.vivant).length), k = voisinsVivants(this.plan, d, this.vivant).length; return this.rng.f() < 0.8 * (1 - Math.min(...N) / Math.max(1, k)); }
   explose(b: Bombe) {
     this.b = this.b.filter(x => x !== b); this.coeurs[b.d]--; this.stat(b.d, 'bombes'); this.boum.push({ d: b.d, t: this.gt }); this.prochaine = this.gt + 1300;
     this.fx('tous', { s: 'boum' }); this.fx(b.d, { eclat: { x: 180, y: 330, c: '#ffa23c', n: 40 }, secousse: 18, flash: '#ffffff', vib: 400 });

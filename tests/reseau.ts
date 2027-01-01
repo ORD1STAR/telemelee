@@ -20,6 +20,8 @@ const C = [...Array(N)].map(() => new Net(U)), J = C.map((_, i) => ({ code, jeto
 const res = await Promise.all([...C.map((c, i) => c.entre(J[i])), E.entre({ code, ecran: true })]); await dors(600);
 ok('tous entrent', res.every(Boolean)); ok('dans le même salon', new Set([...C, E].map(c => c.room?.roomId)).size === 1, code); ok('tous visibles', C[0].S.js?.length === N, `${C[0].S.js?.length}`);
 
+// Le premier entré désigne un autre appareil comme écran, puis reprend : les rôles suivent, même après une coupure.
+{ const cr = C.find(c => c.S.choix) ?? E, v = C.find(c => c !== cr)!, moi = v.S.moi; cr.act('ecranest', { id: moi }); await dors(400); ok('un téléphone désigné devient l’écran', v.S.role === 'ecran' && C[0].S.js.length >= N - 1 && !v.S.moi); v.infos.ecran = true; (v.room as any)?.connection?.close?.(4001); await dors(1500); ok('coupé, il revient en écran', v.S.role === 'ecran'); v.act('jouer'); await dors(400); v.infos.ecran = false; ok('il se remet à jouer', v.S.role === 'joueur' && v.S.js.length === N, v.S.js?.length); }
 // 2. Une soirée de trois jeux, tout le monde tape n'importe où.
 let octets = 0, paquets = 0, coupes = 0, reprises = 0; const vus = new Set<string>(), jeux = new Set<string>(), erreurs: string[] = [];
 for (const c of C) { const f = c.recoit.bind(c); c.recoit = (p: any) => { octets += JSON.stringify(p).length; paquets++; f(p); }; } C.forEach(c => { const b = (c as any).branche.bind(c); (c as any).branche = (x: any) => { reprises++; b(x); }; });

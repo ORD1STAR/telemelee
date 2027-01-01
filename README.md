@@ -35,7 +35,9 @@ Si les téléphones n'arrivent pas à ouvrir la page, le pare-feu du PC bloque s
 
 ### Les capteurs demandent HTTPS
 
-Avec des enfants, l'hôte allume le **Mode Famille** dans les réglages, et chaque enfant coche « Je suis un enfant ».
+L'ordinateur, la télé ou la tablette couchée qui ouvre le salon en devient l'écran et ne joue pas. Un téléphone qui ouvre le salon reste un joueur. Le premier joueur arrivé est le **maître du jeu** : il règle la soirée et la lance. Celui qui a ouvert le salon peut toucher **Choisir l'écran** pour être l'écran lui-même ou désigner l'appareil d'un joueur.
+
+Avec des enfants, le maître du jeu allume le **Mode Famille** dans les réglages, et chaque enfant coche « Je suis un enfant ».
 
 Les navigateurs ne donnent l'inclinaison et les secousses qu'aux sites en HTTPS. Sur le Wi-Fi de la maison, en simple `http://`, le jeu s'en passe : chaque geste a un équivalent au doigt. Si un téléphone s'endort pendant la partie, allongez sa mise en veille dans ses réglages. 
 
@@ -67,7 +69,7 @@ Sans Docker, derrière un serveur web déjà en place : `npm ci && npm run build
 ## Les façons de jouer
 
 - **La soirée** : 3, 5 ou 7 mini-jeux, vote, entracte, carte piment, joker, finale qui compte double, procès du traître, revanche.
-- **Sans écran** : les jeux de table et de main en main. Dans les réglages, l'hôte peut ajouter les jeux d'écran, affichés en petit sur chaque téléphone.
+- **Sans écran** : les jeux de table et de main en main. Dans les réglages, le maître du jeu peut ajouter les jeux d'écran, affichés en petit sur chaque téléphone.
 - **Seul** : neuf jeux à record, le défi du jour, et des robots pour Carambole, Chat Perché, Thé Noir et le Quiz.
 - **Un seul téléphone pour tout le monde** : Bombe à mots et Sur le front.
 - **Vos photos** : dans Réglages, chacun peut prêter une photo. Elle entre dans Puzzle éclaté, reste en mémoire du serveur sans être écrite sur le disque, et disparaît à la fin de la soirée.
