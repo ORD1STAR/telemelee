@@ -31,7 +31,7 @@ const SUP: Partie[][] = [['mains'], ['cloche'], ['choeur'], ['melodie']];
 export const partiesDe = (i: number, n: number): Partie[] => (n <= 4 ? PARTIES[Math.max(1, n)][i] : i < 4 ? [PARTIES[4][i][0]] : SUP[i - 4]) ?? ['batterie'];
 
 /** Volume de chaque bruit, réglé à la mesure pour un haut-parleur de téléphone (voir tests/son.ts petit). */
-const NIVEAUX: Record<string, number> = { boum: 0.66, meche: 2.26, fax: 4.27, rideau: 3.05, pouf: 3.13, reveil: 2.19, carte: 2.24, train: 2.40, tic: 1.53, the: 1.66, eau: 1.82, fanfare: 2.66, clic: 1.17, huees: 2.09, rate: 1.64, gorgee: 1.64, pose: 1.50, crepe: 1.46, faux: 1.68, bip: 1.50, renverse: 1.45, mouton: 1.45, generique: 1.70, bravo: 1.68, coupe: 1.26, choc: 1.32, juste: 1.26, victoire: 1.41, alarme: 1.23, gong: 1.24, avale: 0.64, arrivee7: 0.65 };
+const NIVEAUX: Record<string, number> = { boum: 0.66, meche: 2.26, fax: 4.27, rideau: 3.05, pouf: 3.13, reveil: 2.19, carte: 2.24, train: 2.40, tic: 1.53, the: 1.66, eau: 1.82, fanfare: 2.66, clic: 1.17, huees: 2.09, rate: 1.64, gorgee: 1.64, pose: 1.50, crepe: 1.46, faux: 1.68, bip: 1.50, renverse: 1.45, mouton: 1.45, generique: 1.70, bravo: 1.68, coupe: 1.26, choc: 1.2, juste: 1.26, victoire: 1.41, alarme: 1.23, gong: 1.24, avale: 0.64, arrivee7: 0.65 };
 /** Seule sur un téléphone, une partie discrète doit quand même s'entendre. */
 const SEULE: Partial<Record<Partie, number>> = { batterie: 1.25, guitare: 2, cuivres: 1.9, mains: 2, melodie: 1.15 };
 

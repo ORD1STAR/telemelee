@@ -41,4 +41,6 @@ export interface Fx {
   flash?: string; secousse?: number; vib?: number; note?: [number, number, string?];
 }
 export interface Evt { e: 'd' | 'u'; id: string; p: number; x: number; y: number; vx?: number; vy?: number; t: number }
+/** Le rythme des chronos : le Mode lent double le temps, le Mode Famille l'allonge de moitié. */
+export const temporise = (o: { lent?: boolean; famille?: boolean }) => (o?.lent ? 2 : o?.famille ? 1.5 : 1);
 export const V = (s: string): T3 => [s, s, s];

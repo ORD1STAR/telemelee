@@ -13,7 +13,7 @@ import { telephone } from './telephone.ts';
 import { grand } from './grand.ts';
 import { dessinePad } from './manettes.ts';
 
-export interface Js { id: string; nom: string; c: number; co: boolean; r: number; v: number; pts: number; jk: number; vole: number; passe: boolean; ch: number; cq: number; da: number; bat: number; saute: number }
+export interface Js { id: string; nom: string; c: number; co: boolean; r: number; v: number; pts: number; jk: number; vole: number; passe: boolean; ch: number; cq: number; da: number; pe: number; bat: number; saute: number }
 /** Ce que reçoit la vue d'un mini-jeu. */
 export interface Vue { d: number; gt: number; secs: number; reste: number; js: Js[]; S: any; app: App; m: any; lisse: (id: string, x: number, y: number, k?: number) => { x: number; y: number }; moi: Js | undefined; plan: any }
 interface Ptr extends PtrE { z: Zone | null; px: number; py: number; h: { t: number; x: number; y: number }[] }
@@ -77,6 +77,7 @@ export class App {
   private versLog(z: Zone | null, px: number, py: number) { const m = z?.m; if (!m) return { x: px, y: py }; const d = m.a * m.d - m.b * m.c; const X = px - m.e, Y = py - m.f; return { x: (m.d * X - m.c * Y) / d, y: (m.a * Y - m.b * X) / d }; }
   bas(id: number, px: number, py: number) {
     px *= this.dpr; py *= this.dpr; this.son.reveille(); let z: Zone | null = null; const L = this.zonesVues; for (let i = L.length - 1; i >= 0; i--) { const q = L[i]; if (px >= q.x && px <= q.x + q.w && py >= q.y && py <= q.y + q.h) { z = q; break; } }
+    if ((!z || (z.id === 'fond' && !this.defileMax)) && this.S.opts?.famille) { let m = 30 * this.g.k; for (const q of L) { if (q.id === 'fond' || !(q.cb || q.jeu)) continue; const d = Math.hypot(Math.max(q.x - px, 0, px - q.x - q.w), Math.max(q.y - py, 0, py - q.y - q.h)); if (d < m) { m = d; z = q; } } }   // les petits doigts visent à côté
     if (!z) { let b = 26 * this.dpr; for (const q of L) if (q.jeu) { const dx = Math.max(q.x - px, 0, px - q.x - q.w), dy = Math.max(q.y - py, 0, py - q.y - q.h), e = Math.hypot(dx, dy); if (e < b) { b = e; z = q; } } }   // un doigt un peu à côté compte quand même
     const l = this.versLog(z, px, py), t = performance.now(), p: Ptr = { p: id, z, px, py, x: l.x, y: l.y, x0: l.x, y0: l.y, t0: t, t, vx: 0, vy: 0, h: [{ t, x: l.x, y: l.y }] }; this.ptrs.set(id, p);
     if (!z) return; this.g.enfonce.add(z.id); if (z.jeu) this.emet('d', p); else { z.glisse?.(p); if (z.cb) this.son.bruitage('clic'); }
@@ -86,7 +87,7 @@ export class App {
   haut(id: number, annule = false) { if (!this.capT && this.net.room && !this.grandEcran) { this.capT = true; if (!('wakeLock' in navigator)) this.filme(); if (!this.cap.actif && !this.cap.refuse) void this.cap.demande(); }
     const p = this.ptrs.get(id); if (!p) return; this.ptrs.delete(id); const z = p.z; if (!z) return; if (![...this.ptrs.values()].some(q => q.z?.id === z.id)) this.g.enfonce.delete(z.id);
     const a = p.h.find(q => performance.now() - q.t < 130) ?? p.h[0], dt = Math.max(16, performance.now() - a.t) / 1000; p.vx = (p.x - a.x) / dt; p.vy = (p.y - a.y) / dt;
-    if (z.jeu) { this.emet('u', p); this.vide(); return; } const f = this.zonesVues.find(q => q.id === z.id) ?? z; f.fin?.(p); const mg = 14 * this.dpr; if (!annule && f.cb && p.px >= f.x - mg && p.px <= f.x + f.w + mg && p.py >= f.y - mg && p.py <= f.y + f.h + mg) f.cb(p);
+    if (z.jeu) { this.emet('u', p); this.vide(); return; } const f = this.zonesVues.find(q => q.id === z.id) ?? z; f.fin?.(p); const mg = (this.S.opts?.famille ? 34 : 14) * this.dpr; if (!annule && f.cb && p.px >= f.x - mg && p.px <= f.x + f.w + mg && p.py >= f.y - mg && p.py <= f.y + f.h + mg) f.cb(p);
   }
   zonesVues: Zone[] = [];
   private emet(e: 'd' | 'u', p: Ptr) { this.envoi.push({ e, id: p.z!.id, p: p.p, x: Math.round(p.x), y: Math.round(p.y), vx: Math.round(p.vx), vy: Math.round(p.vy), t: this.net.now }); if (e === 'd') this.vide(); }

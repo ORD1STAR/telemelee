@@ -74,3 +74,7 @@ Les tests font tourner le vrai client et le vrai serveur, mais dans une page sim
 - Les photos sont de vrais JPEG, 200 Ko et 1024 points de côté au plus, gardés en mémoire et effacés à la fin.
 - Les dessins de l'atelier s'écrivent au plus une fois par seconde et demie.
 - Le verdict du procès part cinq secondes avant que le nom s'affiche. Un curieux qui lit le réseau le saurait donc un peu avant tout le monde, une fois les votes clos.
+
+## Mode Famille
+
+Une des dix idées de la page 25, la moins chère et la plus utile. L'hôte l'allume dans les réglages : les jeux tournent à 70 % de leur vitesse, les chronos durent moitié plus, un doigt qui tombe à côté d'un bouton le touche quand même, et les douze jeux qui demandent de lire, d'écrire ou de bluffer sortent du vote. Le traître s'éteint. Chaque enfant coche « Je suis un enfant » et reçoit deux points de plus par jeu, quatre en finale, sauf dans les jeux coopératifs. Les neuf autres idées attendent, comme le demande le GDD. Les photos du Mode Fête existent déjà dans Puzzle éclaté.
