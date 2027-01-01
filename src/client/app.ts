@@ -47,6 +47,8 @@ export class App {
     this.dis(this.net.statut === 'plein' ? ['Le salon est plein : huit joueurs, pas un de plus.', 'The room is full: eight players, no more.', 'الصالون ممتلئ: ثمانية لاعبين فقط.'] : this.net.statut === 'absent' ? ['Aucun salon avec ce code.', 'No room with that code.', 'لا يوجد صالون بهذا الرمز.'] : ['Pas de connexion. Réessaie.', 'No connection. Try again.', 'لا يوجد اتصال. حاول مجددا.'], PAL.rideau); return false;
   }
   private adresse() { try { history.replaceState(null, '', '/' + this.net.infos.code + (this.grandEcran ? '?ecran=1' : '')); if (!this.garde0) { this.garde0 = true; history.pushState({ tm: 1 }, ''); } sessionStorage.setItem('tm-salon', this.net.infos.code); } catch { /* rien */ } this.reste(); }
+  /** Les capteurs ne se demandent qu'une fois, au premier doigt levé dans le salon. */
+  private capT = false;
   private garde0 = false; private tRetour = -9999;
   /** Le geste « retour » du téléphone ferme le menu ouvert. Il faut le faire deux fois pour quitter le salon. */
   retourTel() {
@@ -58,7 +60,7 @@ export class App {
   sort() { this.net.quitte(); this.grandEcran = false; this.va('accueil'); this.son.musique('theme'); try { history.replaceState(null, '', '/'); sessionStorage.removeItem('tm-salon'); } catch { /* rien */ } }
   /** Bloque la mise en veille pendant la partie. */
   async reste() { try { this.veille = await (navigator as any).wakeLock?.request('screen'); } catch { /* refusé */ } try { const b = await (navigator as any).getBattery?.(); if (b) { const f = () => this.act('moi', { batterie: b.charging ? 1 : b.level }); f(); b.addEventListener('levelchange', f); } } catch { /* absent */ } }
-  pleinEcran() { const e: any = document.documentElement; try { if (!document.fullscreenElement) (e.requestFullscreen ?? e.webkitRequestFullscreen)?.call(e)?.catch?.(() => {}); } catch { /* refusé */ } }
+  pleinEcran() { const e: any = document.documentElement; try { if (!document.fullscreenElement) (e.requestFullscreen ?? e.webkitRequestFullscreen)?.call(e)?.then?.(() => { if (!this.grandEcran) (screen as any).orientation?.lock?.('portrait')?.catch?.(() => {}); }).catch(() => {}); } catch { /* refusé */ } }
   cache(oui: boolean) { if (!this.net.room) return; if (oui) { if (this.S.ph === 'jeu' && !this.grandEcran && !this.S.pause) this.act('pause', { cache: true }); } else { this.reste(); this.son.reveille(); if (this.S.pause?.raison === 'cache' && this.S.pause.par === this.S.moi) this.act('pause'); } }
 
   // ───────── doigts ─────────
@@ -71,7 +73,7 @@ export class App {
   }
   bouge(id: number, px: number, py: number) { const p = this.ptrs.get(id); if (!p) return; px *= this.dpr; py *= this.dpr; const l = this.versLog(p.z, px, py), t = performance.now(); p.px = px; p.py = py; p.x = l.x; p.y = l.y; p.t = t; p.h.push({ t, x: l.x, y: l.y }); if (p.h.length > 8) p.h.shift();
     if (p.z?.jeu && p.z.gl) { const n = this.zonesVues.find(q => q.gl && px >= q.x && px <= q.x + q.w && py >= q.y && py <= q.y + q.h); if (n && n.id !== p.z.id) { this.emet('u', p); this.g.enfonce.delete(p.z.id); p.z = n; this.g.enfonce.add(n.id); this.emet('d', p); } return; } const z = p.z && this.zonesVues.find(q => q.id === p.z!.id); if (z) { p.z = z; z.glisse?.(p); } if (!p.z || p.z.id === 'fond') { if (this.defileMax > 0) this.defile = Math.max(0, Math.min(this.defileMax, this.defile - (p.y - (p.h.at(-2)?.y ?? p.y)))); } }
-  haut(id: number, annule = false) {
+  haut(id: number, annule = false) { if (!this.capT && this.net.room && !this.grandEcran) { this.capT = true; if (!this.cap.actif && !this.cap.refuse) void this.cap.demande(); }
     const p = this.ptrs.get(id); if (!p) return; this.ptrs.delete(id); const z = p.z; if (!z) return; if (![...this.ptrs.values()].some(q => q.z?.id === z.id)) this.g.enfonce.delete(z.id);
     const a = p.h.find(q => performance.now() - q.t < 130) ?? p.h[0], dt = Math.max(16, performance.now() - a.t) / 1000; p.vx = (p.x - a.x) / dt; p.vy = (p.y - a.y) / dt;
     if (z.jeu) { this.emet('u', p); this.vide(); return; } const f = this.zonesVues.find(q => q.id === z.id) ?? z; f.fin?.(p); const mg = 14 * this.dpr; if (!annule && f.cb && p.px >= f.x - mg && p.px <= f.x + f.w + mg && p.py >= f.y - mg && p.py <= f.y + f.h + mg) f.cb(p);
