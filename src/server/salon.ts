@@ -26,7 +26,7 @@ export class Salon {
   jeu: Jeu | null = null; jeuId = ''; sieges: P[] = []; plan: Plan | null = null; posee = ''; poses = new Set<string>(); ponts: { i: number; bord: Dir; t: number }[] = [];
   piment: { id: string; reste: number; txt?: string; par?: string } | null = null; pimentRefuse = false; valid: Record<string, boolean> = {};
   traitre: P | null = null; mission = -1; etoile = ''; derniers: string[] = []; suivi = { dernierGagne: false, traitreDernier: false, voteReussi: false, jokerAutre: false, trahi: false };
-  soupcons: Record<string, string> = {}; declare: boolean | null = null; private annonce = false; objections: Record<string, boolean> = {}; verdict: any = null;
+  soupcons: Record<string, string> = {}; declare: boolean | null = null; private annonce = false; private chute = 0; objections: Record<string, boolean> = {}; verdict: any = null;
   res: any = null; denonce: Record<string, string> = {}; tonton: { h: Hote; t: T3; at: number } = { h: 'tonton', t: ['', '', ''], at: 0 };
   pause: { par: string; raison: 'bouton' | 'deco' | 'cache'; t: number } | null = null; prets = new Set<string>();
   echauffement = false; stats: Record<string, Record<string, number>> = {}; depuisRepos = 0; entracteDernier = ''; memo: { k: string; a: string; b: string }[] = []; souvenirs: { k: string; d: any }[] = [];
@@ -170,13 +170,14 @@ export class Salon {
       joueurs: js, plan: this.plan && this.plan.n === sg.length ? this.plan : faitPlan(sg.length, this.opts.ecart), traitre: tr >= 0 ? tr : undefined, solo: !!this.solo,
       rng: new Rng(this.solo?.type === 'defi' ? `${this.solo.jour}-${this.solo.etape}` : this.rng.i(2 ** 30)), difficile: this.opts.difficile, pouvoirs: this.groupe.the > 0, un: this.solo?.type === 'un', dessins: this.groupe.dessins, niveau: this.solo?.niveau, deja: this.solo?.type === 'defi' ? undefined : (this.groupe.deja ??= {}),
     } as any);
-    this.phaseA('jeu'); this.joueurs.forEach(p => { p.dernierGeste = this.temps; }); this.jeu.debut();
+    this.chute = 0; for (const c of this.clients.values()) delete (c as any).img; this.phaseA('jeu'); this.joueurs.forEach(p => { p.dernierGeste = this.temps; }); this.jeu.debut();
     sg.forEach((p, i) => { if (!p.co) this.jeu!.parti(i); });
   }
   occ: P[] = [];
   get vitesse() { return (this.opts.lent ? 0.5 : 1) * (this.piment?.id === 'accelere' && !this.echauffement ? 1.5 : 1); }
 
   private finJeu() {
+    this.chute = 0;
     const j = this.jeu!; const m = j.meta;
     for (const s of j.stats) this.compte(this.occ[s.i], s.k, s.v);
     if (j.album) this.souvenirs.push(j.album);
@@ -356,8 +357,8 @@ export class Salon {
       case 'objection': if (this.phase === 'declaration' && p !== this.traitre) this.objections[p.id] = !!m.v; return;
       case 'pause': if (this.pause) this.pause = null; else if (this.phase === 'jeu') this.pause = { par: p.id, raison: m.cache ? 'cache' : 'bouton', t: this.temps }; return;
       case 'stop': if (hote && this.jeu) { this.pause = null; this.jeu.fin(); } return;
-      case 't': { if (!this.jeu || this.pause || !Array.isArray(m.e)) return; const s = this.sieges.indexOf(p); if (s < 0) return; for (const e of m.e.slice(0, 20)) this.touche(s, e); return; }
-      case 'pad': { if (!this.jeu || this.pause) return; const s = this.occ.indexOf(p); if (s >= 0 && m.m && typeof m.m === 'object') this.jeu.manette(s, { ...m.m, t: this.versJeu(m.m.t) }); return; }
+      case 't': { if (!this.jeu || this.pause || this.chute || !Array.isArray(m.e)) return; const s = this.sieges.indexOf(p); if (s < 0) return; for (const e of m.e.slice(0, 20)) this.touche(s, e); return; }
+      case 'pad': { if (!this.jeu || this.pause || this.chute) return; const s = this.occ.indexOf(p); if (s >= 0 && m.m && typeof m.m === 'object') this.jeu.manette(s, { ...m.m, t: this.versJeu(m.m.t) }); return; }
       case 'quitte': this.retire(p); return;
     }
   }
@@ -399,13 +400,13 @@ export class Salon {
       case 'pose': if (this.sieges.every(p => this.poses.has(p.id) || !p.co) || this.temps - this.pt > 60000) { this.sieges = this.sieges.filter(p => p.co || this.poses.has(p.id)); this.dit('posee'); this.apresPose(); } break;
       case 'mission': if (fini || (tousPrets && this.temps - this.pt > 3000)) this.vaRegle(); break;
       case 'regle': if (fini || (tousPrets && this.temps - this.pt > 1500)) this.vaJeu(); break;
-      case 'jeu': if (this.jeu) {
+      case 'jeu': if (this.jeu && this.chute) { if (this.temps - this.chute > 1700) this.finJeu(); } else if (this.jeu) {
         const g = dt * this.vitesse, avant = this.jeu.gt; this.jeu.avance(g);
         for (const e of this.jeu.envois) { if (e.to === 'tous') this.tous(e.fx); else if (e.to === 'ecran') { this.ecrans(e.fx); if (this.mini) for (const c of this.clients.values()) if (c.p) c.fx.push(e.fx); } else this.vers(this.jeu.meta.mode === 'ecran' ? this.occ[e.to] : this.sieges[e.to], e.fx); }
         this.jeu.envois = [];
         const r = this.jeu.reste, ra = this.jeu.secs * 1000 - avant; if (r < 10000 && ra >= 10000 && this.jeu.secs > 20) this.dit('bip10');
         for (const p of this.sieges) if (!p.robot && this.temps - p.dernierGeste > 10000 && this.jeu.meta.mode === 'ecran' && this.jeu.meta.genre === 'rapidite') { this.compte(p, 'sieste'); p.dernierGeste = this.temps; }
-        if (this.jeu.fini || this.jeu.gt > this.jeu.secs * 1000 + 90000 || this.sieges.filter((p, i) => !this.jeu!.hors[i]).length === 0) this.finJeu();
+        if (this.jeu.fini || this.jeu.gt > this.jeu.secs * 1000 + 90000 || this.sieges.filter((p, i) => !this.jeu!.hors[i]).length === 0) { this.chute = this.temps; this.tous({ s: 'fin_' + this.jeuId }); }
       } break;
       case 'podium': if (fini || (tousPrets && this.temps - this.pt > 2500)) this.apresPodium(); break;
       case 'entracte': if (fini || (tousPrets && this.temps - this.pt > 4000 && this.piment?.id !== 'blanche')) { if (this.piment?.id === 'blanche') { const non = Object.values(this.valid).filter(v => !v).length; if (!this.piment.txt || non > this.humains.length / 2) this.piment = null; } this.vaVote(); } break;
@@ -424,7 +425,7 @@ export class Salon {
       case 'podium': if (p.joker && this.manche >= 2 && this.manche < this.opts.manches && r.b(0.006)) { const c = this.joueurs.filter(q => q !== p && q.vole < 2).sort((a, b) => b.pts - a.pts)[0]; if (c) this.joker(p, c.id); } break;
       case 'proces': if (!this.soupcons[p.id] && r.b(0.05)) this.soupcons[p.id] = r.b(0.2) ? 'personne' : r.pick(this.joueurs.filter(q => q !== p)).id; break;
       case 'declaration': if (p === this.traitre && this.declare === null) { this.declare = r.b(0.6); this.pe = this.temps + 3000; } else if (p !== this.traitre && !(p.id in this.objections)) this.objections[p.id] = r.b(0.4); break;
-      case 'jeu': { const s = this.occ.indexOf(p); if (this.jeu && s >= 0 && !this.jeu.fini && !this.jeu.hors[s]) this.jeu.robot(s); break; }
+      case 'jeu': { const s = this.occ.indexOf(p); if (this.jeu && !this.chute && s >= 0 && !this.jeu.fini && !this.jeu.hors[s]) this.jeu.robot(s); break; }
     }
   }
   /** Sans grand écran, chaque téléphone affiche l'écran en petit au-dessus de sa manette. */
@@ -457,10 +458,13 @@ export class Salon {
     if (ph === 'revelation' || ph === 'fin') o.verdict = this.verdict;
     if (ph === 'fin') { o.res = this.res; o.jeux = this.joues; }
     if (ph === 'jeu' && j) {
-      o.g = { gt: Math.round(j.gt), rate: this.pause ? 0 : this.vitesse, secs: j.secs, mus: j.mus }; const mode = j.meta.mode;
-      if (c.kind === 'ecran') { if (mode === 'ecran') o.v = j.ecran(); else o.v = {}; }
+      o.g = { gt: Math.round(j.gt), rate: this.pause || this.chute ? 0 : this.vitesse, secs: j.secs, mus: j.mus }; if (this.chute) o.chute = this.chute; const mode = j.meta.mode;
+      // Un jeu fini garde sa dernière image : son état peut déjà pointer après la dernière manche.
+      if (this.chute) { const x = (c as any).img ?? {}; for (const k of Object.keys(x)) o[k] = x[k]; }
+      else { if (c.kind === 'ecran') { if (mode === 'ecran') o.v = j.ecran(); else o.v = {}; }
       else if (mode === 'ecran') { const s = this.occ.indexOf(p!); o.pad = s >= 0 ? j.pad(s) : null; o.sgc = s >= 0 ? this.sieges[s].id : ''; if (this.mini) o.v = j.ecran(); }
       else { const s = this.sieges.indexOf(p!); if (s >= 0) { o.d = s; o.v = j.vue(s); } }
+        (c as any).img = { v: o.v, pad: o.pad, sgc: o.sgc, d: o.d }; for (const k of ['v', 'pad', 'sgc', 'd']) if (o[k] === undefined) delete (c as any).img[k]; }
     }
     return o;
   }

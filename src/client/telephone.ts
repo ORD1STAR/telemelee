@@ -156,4 +156,4 @@ function atelier(a: App) {
 }
 
 /** Le classement de cette partie-là, marche par marche. */
-export function estrade(a: App) { const S = a.S, R = S.res; return rangs(S.js.filter((j: Js) => (R.gains[j.id] ?? 0) > 0 || R.gagnants.includes(j.id)) as Js[], j => (R.gagnants.includes(j.id) ? 1e6 : R.gains[j.id])).filter(q => q.rang < 4).map(({ q, rang }) => ({ c: q.c, ch: q.ch, cq: q.cq, da: q.da, nom: q.nom, rang })); }
+export function estrade(a: App) { const S = a.S, R = S.res; return rangs(S.js.filter((j: Js) => (R.gains[j.id] ?? 0) > 0 || R.gagnants.includes(j.id)) as Js[], j => R.gains[j.id] ?? 0).filter(q => q.rang < 4).map(({ q, rang }) => ({ c: q.c, ch: q.ch, cq: q.cq, da: q.da, nom: q.nom, rang })); }

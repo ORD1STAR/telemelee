@@ -5,6 +5,7 @@ import { META } from '../shared/catalog.ts';
 import { Effets, G, type PtrE, type TxtO, type Zone } from './gfx.ts';
 import { Net } from './net.ts';
 import { partiesDe, Son } from './audio.ts';
+import { bruitDeFin, clap } from './clap.ts';
 import { Capteurs } from './capteurs.ts';
 import { VUES } from './registre.ts';
 import { pages } from './pages.ts';
@@ -110,13 +111,13 @@ export class App {
     this.parDessus(ctx, w, h); this.zonesVues = g.zones; if (t - this.tEnvoi > 50) { this.tEnvoi = t; this.vide(); }
     for (const [k, c] of this.champs) if (c.vu !== t) { c.el.blur(); c.el.remove(); this.champs.delete(k); }
   }
-  private effet(f: any) { if (f.s) { if (f.s === 'fanfare' && !(this.S.solo || this.grandEcran || this.S.ecr === 0)) { /* la fanfare part du grand écran */ } this.son.bruitage(f.s, f.v); } if (f.note) { const [i, n, q] = f.note; this.son.instrument(i, n, q === 'faux'); } if (f.pop || f.eclat || f.flash || f.secousse) this.fx.ajoute(f, this.g.t); if (f.vib) { try { navigator.vibrate?.(f.vib); } catch { /* iPhone */ } if (!f.flash) this.fx.ajoute({ flash: '#ffffff' }, this.g.t); } }
+  private effet(f: any) { if (f.s) { if (f.s === 'fanfare' && !(this.S.solo || this.grandEcran || this.S.ecr === 0)) { /* la fanfare part du grand écran */ } this.son.bruitage(f.s.startsWith('fin_') ? bruitDeFin(f.s.slice(4)) : f.s, f.v); } if (f.note) { const [i, n, q] = f.note; this.son.instrument(i, n, q === 'faux'); } if (f.pop || f.eclat || f.flash || f.secousse) this.fx.ajoute(f, this.g.t); if (f.vib) { try { navigator.vibrate?.(f.vib); } catch { /* iPhone */ } if (!f.flash) this.fx.ajoute({ flash: '#ffffff' }, this.g.t); } }
   private suivi() {
     const S = this.S, ph = S.ph; if (ph !== this.phase) { const av = this.phase; this.phase = ph; this.local = {}; this.menu = ph === 'salon' && !this.grandEcran && !this.prefs.nom && !S.solo ? 'profil' : ''; this.defile = 0; this.rideauT = this.g.t; this.memo = {}; if (ph === 'fin') this.fx.confettis(this.g, 120); if (ph === 'podium') this.fx.confettis(this.g, 50); if (av === 'pose' && ph !== 'pose') this.son.bruitage('domino'); this.lecture(); }
     if (S.jid && !this.vues[S.jid] && this.enCharge !== S.jid && VUES[S.jid]) { const id = S.jid; this.enCharge = id; VUES[id]().then(m => { this.vues[id] = m; }).catch(() => { this.enCharge = ''; }); }
     const cle = ph === 'jeu' ? S.jid + S.pt : ''; if (cle !== this.cleJeu) { this.cleJeu = cle; this.memo = {}; this.bipS = -1; }
     // musique
-    if (ph === 'jeu' && S.g) { const n = S.sg?.length ?? 1, m = META[S.jid], i = S.d ?? 0, reste = S.g.secs * 1000 - this.net.gt, fin = reste < 10500 && S.g.secs > 20; const seul = m.mode === 'ecran' ? !(this.grandEcran || S.ecr === 0) : m.mode === 'table' && this.grandEcran; this.son.musique(S.jid, { parties: seul ? [] : m.mode === 'table' && !S.solo ? partiesDe(i, n) : null, tempo: (S.g.mus?.rate ?? 1) * (S.piment?.id === 'accelere' ? 1.15 : 1), arret: !S.g.mus?.on || !!S.pause, fin }); const s = Math.ceil(reste / 1000); if (fin && s !== this.bipS && s >= 0 && s <= 10 && !S.pause) { this.bipS = s; if (!seul) this.son.bruitage('bip'); } }
+    if (ph === 'jeu' && S.g) { const n = S.sg?.length ?? 1, m = META[S.jid], i = S.d ?? 0, reste = S.g.secs * 1000 - this.net.gt, fin = reste < 10500 && S.g.secs > 20; const seul = m.mode === 'ecran' ? !(this.grandEcran || S.ecr === 0) : m.mode === 'table' && this.grandEcran; this.son.musique(S.jid, { parties: seul ? [] : m.mode === 'table' && !S.solo ? partiesDe(i, n) : null, tempo: (S.g.mus?.rate ?? 1) * (S.piment?.id === 'accelere' ? 1.15 : 1), arret: !S.g.mus?.on || !!S.pause || !!S.chute, fin }); const s = Math.ceil(reste / 1000); if (fin && s !== this.bipS && s >= 0 && s <= 10 && !S.pause) { this.bipS = s; if (!seul) this.son.bruitage('bip'); } }
     else if (ph === 'proces' || ph === 'declaration' || ph === 'revelation') this.son.musique('proces', { arret: this.S.ecr > 0 && !this.grandEcran }); else this.son.musique(ph === 'vote' ? 'vote' : 'salon', { arret: S.ecr > 0 && !this.grandEcran });
   }
   private lecture() { const e = typeof document !== 'undefined' && document.getElementById('lecture'); if (!e) return; const g = this.g, S = this.S, m = META[S.jid]; const t = S.ph === 'regle' && m ? g.L(m.nom) + '. ' + g.L(m.regle) : S.tonton ? g.L(S.tonton.t) : ''; if (t && t !== this.anonce) { this.anonce = t; e.textContent = t; } }
@@ -131,6 +132,7 @@ export class App {
     const g = this.g, S = this.S; const pc = this.grandEcran || (w > h && !this.net.room); if (pc) g.cadre(ctx, 0, 0, w, h, 960, 540); else g.cadre(ctx, 0, 0, w, h, 360, 600, true);
     if (this.net.statut === 'coupe' && this.net.room === null && S.code) { g.plein(PAL.encre, 0.75); g.zone('coupe', g.X0, g.Y0, g.XW, g.YH); g.sp('ic_court', g.W / 2, g.H / 2 - 70, { s: 3 }); g.titre(['Connexion perdue', 'Connection lost', 'انقطع الاتصال'], g.W / 2, g.H / 2, 30, { m: g.W - 40, l: 1 }); g.txt(['On te rebranche tout seul…', 'Reconnecting you…', 'نعيد توصيلك…'], g.W / 2, g.H / 2 + 34, { c: PAL.creme, s: 16 }); }
     else if (S.pause && this.net.room) this.pauseUi();
+    if (S.ph === 'jeu' && S.chute) clap(this);
     if (this.toast) { const u = g.t - this.toast.at; if (u > 3200) this.toast = null; else { const y = g.Y0 + (u < 200 ? -50 + u / 200 * 84 : 34), m = Math.min(g.W - 30, 420); const t = g.L(this.toast.t), tw = Math.min(m - 20, g.mesure(t, { s: 15 })); g.boite(g.W / 2 - tw / 2 - 12, y - 20, tw + 24, 40, this.toast.c ?? PAL.encre, { trait: PAL.encre }); g.txt(t, g.W / 2, y, { s: 15, c: '#ffffff', m: m - 20, l: 2, lh: 1.1 }); } }
   }
   private pauseUi() {
