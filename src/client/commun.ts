@@ -50,3 +50,9 @@ export function podiumFin(a: App, x: number, y: number, s: number, yNom: number,
   g.logo(V.map(v => v.nom).join(' & '), x, yNom, sNom, { m }); return V.length;
 }
 export const titreFin = (n: number): [string, string, string] => (n > 1 ? ['Vainqueurs à égalité', 'It’s a tie at the top', 'تعادل في الصدارة'] : ['Vainqueur de la soirée', 'Winner of the evening', 'الفائز بالسهرة']);
+/** Partage du téléphone, sinon copie. Sans HTTPS, le navigateur n'a ni l'un ni l'autre : on passe par l'ancienne méthode. */
+export function partage(a: App, d: { url?: string; text?: string }, copie: string, ok: T3) {
+  const n: any = navigator, dit = () => a.dis(ok, PAL.sarcelle);
+  const vieux = () => { const t = document.createElement('textarea'); t.value = copie; t.style.cssText = 'position:fixed;left:0;top:0;opacity:0;font-size:16px'; document.body.appendChild(t); t.focus(); t.select(); let fait = false; try { fait = !!document.execCommand?.('copy'); } catch { /* refusé */ } t.remove(); if (fait) dit(); else a.dis([copie, copie, copie], PAL.encre); };
+  if (n.share) n.share({ title: 'Télémêlée', ...d }).catch((e: any) => { if (e?.name !== 'AbortError') vieux(); }); else if (n.clipboard?.writeText) n.clipboard.writeText(copie).then(dit).catch(vieux); else vieux();
+}

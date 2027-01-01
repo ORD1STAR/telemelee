@@ -20,6 +20,7 @@
     "test:ecrans": "tsx tests/ecrans.ts",
     "test:reseau": "npm run build && tsx tests/reseau.ts 8",
     "test:capteurs": "tsx tests/capteurs.ts",
+    "test:boutons": "tsx tests/boutons.ts",
     "test:doigts": "tsx tests/doigts.ts",
     "test:vitesse": "tsx tests/vitesse.ts"
   },

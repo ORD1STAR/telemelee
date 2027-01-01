@@ -25,7 +25,7 @@ Si les téléphones n'arrivent pas à ouvrir la page, le pare-feu du PC bloque s
 
 ### Les capteurs demandent HTTPS
 
-Les navigateurs ne donnent l'inclinaison et les secousses qu'aux sites en HTTPS. Sur le Wi-Fi de la maison, en simple `http://`, le jeu s'en passe : chaque geste a un équivalent au doigt. 
+Les navigateurs ne donnent l'inclinaison et les secousses qu'aux sites en HTTPS. Sur le Wi-Fi de la maison, en simple `http://`, le jeu s'en passe : chaque geste a un équivalent au doigt. Si un téléphone s'endort pendant la partie, allongez sa mise en veille dans ses réglages. 
 
 Pour essayer les capteurs à la maison, lancez `npm run capteurs` à la place de `npm start`. Le jeu s'ouvre alors en `https://` avec un certificat fait maison. Chaque téléphone affiche un avertissement la première fois : touchez **Avancé**, puis **Continuer**. Chrome sur Android l'accepte. Un iPhone peut refuser la connexion au salon : revenez alors à `npm start`, ou passez par un serveur avec un nom de domaine.
 

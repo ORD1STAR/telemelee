@@ -59,7 +59,16 @@ export class App {
   }
   sort() { this.net.quitte(); this.grandEcran = false; this.va('accueil'); this.son.musique('theme'); try { history.replaceState(null, '', '/'); sessionStorage.removeItem('tm-salon'); } catch { /* rien */ } }
   /** Bloque la mise en veille pendant la partie. */
-  async reste() { try { this.veille = await (navigator as any).wakeLock?.request('screen'); } catch { /* refusé */ } try { const b = await (navigator as any).getBattery?.(); if (b) { const f = () => this.act('moi', { batterie: b.charging ? 1 : b.level }); f(); b.addEventListener('levelchange', f); } } catch { /* absent */ } }
+  private film: HTMLVideoElement | null = null;
+  /** Sans HTTPS, pas de verrou de veille. Une petite vidéo muette, cachée derrière le jeu, garde l'écran allumé. */
+  private filme() {
+    try {
+      if (this.film) { void this.film.play()?.catch?.(() => {}); return; } const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = 16; if (!x || !(c as any).captureStream) return;
+      const v = document.createElement('video'); v.muted = true; (v as any).playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none'; v.srcObject = (c as any).captureStream(2); document.body.prepend(v);
+      let k = 0; setInterval(() => { x.fillStyle = k++ % 2 ? '#1b1030' : '#1b1031'; x.fillRect(0, 0, 16, 16); }, 500); this.film = v; void v.play()?.catch?.(() => {});
+    } catch { /* tant pis, l'écran s'éteindra */ }
+  }
+  async reste() { if (!('wakeLock' in navigator)) this.filme(); try { this.veille = await (navigator as any).wakeLock?.request('screen'); } catch { /* refusé */ } try { const b = await (navigator as any).getBattery?.(); if (b) { const f = () => this.act('moi', { batterie: b.charging ? 1 : b.level }); f(); b.addEventListener('levelchange', f); } } catch { /* absent */ } }
   pleinEcran() { const e: any = document.documentElement; try { if (!document.fullscreenElement) (e.requestFullscreen ?? e.webkitRequestFullscreen)?.call(e)?.then?.(() => { if (!this.grandEcran) (screen as any).orientation?.lock?.('portrait')?.catch?.(() => {}); }).catch(() => {}); } catch { /* refusé */ } }
   cache(oui: boolean) { if (!this.net.room) return; if (oui) { if (this.S.ph === 'jeu' && !this.grandEcran && !this.S.pause) this.act('pause', { cache: true }); } else { this.reste(); this.son.reveille(); if (this.S.pause?.raison === 'cache' && this.S.pause.par === this.S.moi) this.act('pause'); } }
 
@@ -73,7 +82,7 @@ export class App {
   }
   bouge(id: number, px: number, py: number) { const p = this.ptrs.get(id); if (!p) return; px *= this.dpr; py *= this.dpr; const l = this.versLog(p.z, px, py), t = performance.now(); p.px = px; p.py = py; p.x = l.x; p.y = l.y; p.t = t; p.h.push({ t, x: l.x, y: l.y }); if (p.h.length > 8) p.h.shift();
     if (p.z?.jeu && p.z.gl) { const n = this.zonesVues.find(q => q.gl && px >= q.x && px <= q.x + q.w && py >= q.y && py <= q.y + q.h); if (n && n.id !== p.z.id) { this.emet('u', p); this.g.enfonce.delete(p.z.id); p.z = n; this.g.enfonce.add(n.id); this.emet('d', p); } return; } const z = p.z && this.zonesVues.find(q => q.id === p.z!.id); if (z) { p.z = z; z.glisse?.(p); } if (!p.z || p.z.id === 'fond') { if (this.defileMax > 0) this.defile = Math.max(0, Math.min(this.defileMax, this.defile - (p.y - (p.h.at(-2)?.y ?? p.y)))); } }
-  haut(id: number, annule = false) { if (!this.capT && this.net.room && !this.grandEcran) { this.capT = true; if (!this.cap.actif && !this.cap.refuse) void this.cap.demande(); }
+  haut(id: number, annule = false) { if (!this.capT && this.net.room && !this.grandEcran) { this.capT = true; if (!('wakeLock' in navigator)) this.filme(); if (!this.cap.actif && !this.cap.refuse) void this.cap.demande(); }
     const p = this.ptrs.get(id); if (!p) return; this.ptrs.delete(id); const z = p.z; if (!z) return; if (![...this.ptrs.values()].some(q => q.z?.id === z.id)) this.g.enfonce.delete(z.id);
     const a = p.h.find(q => performance.now() - q.t < 130) ?? p.h[0], dt = Math.max(16, performance.now() - a.t) / 1000; p.vx = (p.x - a.x) / dt; p.vy = (p.y - a.y) / dt;
     if (z.jeu) { this.emet('u', p); this.vide(); return; } const f = this.zonesVues.find(q => q.id === z.id) ?? z; f.fin?.(p); const mg = 14 * this.dpr; if (!annule && f.cb && p.px >= f.x - mg && p.px <= f.x + f.w + mg && p.py >= f.y - mg && p.py <= f.y + f.h + mg) f.cb(p);
