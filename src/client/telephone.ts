@@ -48,7 +48,8 @@ function pose(a: App, ctx: CanvasRenderingContext2D, w: number, h: number) {
 }
 export function planTable(a: App, P: any, cx: number, cy: number, w: number, h: number, moi = -1) {
   const g = a.g, xs = P.places.map((p: any) => p.x), ys = P.places.map((p: any) => p.y), x0 = Math.min(...xs) - 200, x1 = Math.max(...xs) + 200, y0 = Math.min(...ys) - 340, y1 = Math.max(...ys) + 340, k = Math.min(w / (x1 - x0), h / (y1 - y0)), X = (x: number) => cx + (x - (x0 + x1) / 2) * k, Y = (y: number) => cy + (y - (y0 + y1) / 2) * k; g.boite(cx - w / 2 - 8, cy - h / 2 - 6, w + 16, h + 12, '#8a5230', { ombre: '#6a3820' });
-  P.places.forEach((p: any, i: number) => { const j = a.joueur(a.S.sg[i]); if (!j) return; const W = 320 * k, H = 590 * k, x = X(p.x), y = Y(p.y), on = a.S.poses?.includes(j.id); g.boite(x - W / 2, y - H / 2, W, H, COULEURS[j.c].mid, { trait: i === moi ? '#ffffff' : PAL.encre, n: 2 }); if (!on && a.S.ph === 'pose') g.rect(x - W / 2, y - H / 2, W, H, PAL.encre, 0.35); g.fleche(x, y, p.rot ? Math.PI / 2 : -Math.PI / 2, W * 0.24, '#ffffff'); });
+  P.places.forEach((p: any, i: number) => { const j = a.joueur(a.S.sg[i]); if (!j) return; const W = 320 * k, H = 590 * k, x = X(p.x), y = Y(p.y), on = a.S.poses?.includes(j.id); g.boite(x - W / 2, y - H / 2, W, H, COULEURS[j.c].mid, { trait: i === moi ? '#ffffff' : PAL.encre, n: 2 }); if (!on && a.S.ph === 'pose') g.rect(x - W / 2, y - H / 2, W, H, PAL.encre, 0.35); g.fleche(x, y, p.rot ? Math.PI / 2 : -Math.PI / 2, W * 0.24, '#ffffff'); if (w > 300) { g.logo(String(i + 1), x, y - H * 0.3, Math.min(30, W * 0.3)); g.txt(j.nom, x, y + H * 0.34, { f: 'titre', s: Math.min(20, W * 0.2), c: '#ffffff', o: PAL.encre, m: W - 6, l: 1 }); } });
+  if (w > 300) for (const q of P.sym ?? []) { const A = P.places[q.a], B = P.places[q.b]; if (A && B) symbole(g, q.s, (X(A.x) + X(B.x)) / 2, (Y(A.y) + Y(B.y)) / 2, Math.min(14, 90 * k)); }
 }
 
 // ───────── les autres phases ─────────
