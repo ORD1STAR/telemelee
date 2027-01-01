@@ -12,6 +12,10 @@ import { ouverts, SalonRoom, store } from './room.ts';
 const port = Number(process.env.PORT ?? 2567), app = express();
 app.disable('x-powered-by');
 app.use((_q, r, n) => { r.setHeader('X-Content-Type-Options', 'nosniff'); r.setHeader('Referrer-Policy', 'no-referrer'); r.setHeader('Permissions-Policy', 'accelerometer=(self), gyroscope=(self), microphone=(self), screen-wake-lock=(self), fullscreen=(self)'); n(); });
+app.set('trust proxy', 'loopback, uniquelocal');
+/** Les codes n'ont que quatre lettres : on empêche de les essayer tous. */
+const appels = new Map<string, number>(); setInterval(() => appels.clear(), 60000).unref();
+app.use('/api', (q, r, n) => { const ip = q.ip ?? '', k = (appels.get(ip) ?? 0) + 1; appels.set(ip, k); if (k > 120) { r.status(429).json(null); return; } n(); });
 app.get('/sante', (_q, r) => { r.json({ ok: true, salons: ouverts.size }); });
 app.get('/api/salon/:code', async (q, r) => {
   const code = String(q.params.code).toUpperCase(); if (!/^[A-Z]{4}$/.test(code)) { r.status(404).json({ ok: false }); return; }

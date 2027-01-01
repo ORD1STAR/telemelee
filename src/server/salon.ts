@@ -265,27 +265,27 @@ export class Salon {
     this.phaseA('revelation', D.revelation); this.dit(t ? (demasque ? 'demasque' : 'impuni') : 'aucun', { a: t?.nom ?? '' }); this.tous({ s: 'fax' });
   }
   vaFin() {
-    const s = this.joueurs.slice().sort((a, b) => b.pts - a.pts), v = s[0];
+    const s = this.joueurs.slice().sort((a, b) => b.pts - a.pts), v = s[0], V = s.filter(p => p.pts === v.pts), noms = V.map(p => p.nom).join(' & ');
     const gagnes: { nom: string; t: number }[] = [], g = this.groupe;
     for (const p of this.joueurs) {
       const st = this.stats[p.nom] ?? {}, cu = (g.stats[p.nom] ??= {}), av = (k: string) => cu[k] ?? 0;
       const avant = { vols: av('volsok'), colle: av('colle'), trahis: av('trahis'), cond: av('condamnes') };
       for (const [k, x] of Object.entries(st)) cu[k] = k.startsWith('max:') ? Math.max(av(k), x) : av(k) + x;
-      cu.soirees = av('soirees') + 1; if (p === v) cu.victoires = av('victoires') + 1; if (p === this.traitre) cu.traitre = av('traitre') + 1;
+      cu.soirees = av('soirees') + 1; if (V.includes(p)) cu.victoires = av('victoires') + 1; if (p === this.traitre) cu.traitre = av('traitre') + 1;
       const T = (t: number, ok: boolean) => { const l = (g.titres[p.nom] ??= []); if (ok && !l.includes(t)) { l.push(t); gagnes.push({ nom: p.nom, t }); } };
       T(0, av('volsok') >= 20); T(1, av('colle') >= 3); T(3, av('trahis') >= 5); T(4, (st.bombes ?? 0) >= 5); T(5, av('dessins') >= 3 && !av('reconnu')); T(6, av('condamnes') >= 3);
-      T(7, (st.sieste ?? 0) > 0); T(8, p === v && this.entracteDernier === p.nom && this.joueurs.length > 2); T(9, av('max:crepes') >= 10); void avant;
+      T(7, (st.sieste ?? 0) > 0); T(8, V.includes(p) && this.entracteDernier === p.nom && this.joueurs.length > 2); T(9, av('max:crepes') >= 10); void avant;
     }
     const ail = this.joueurs.map(p => [p, this.stats[p.nom]?.ailleurs ?? 0] as const).sort((a, b) => b[1] - a[1])[0];
     if (ail && ail[1] >= 15) { const l = (g.titres[ail[0].nom] ??= []); if (!l.includes(2)) { l.push(2); gagnes.push({ nom: ail[0].nom, t: 2 }); } }
     const so: Soiree = {
-      date: new Date().toISOString(), vainqueur: v?.nom ?? '', c: v?.c ?? 0, scores: s.map(p => ({ nom: p.nom, c: p.c, pts: p.pts })), jeux: this.joues.slice(),
+      date: new Date().toISOString(), vainqueur: noms, c: v?.c ?? 0, scores: s.map(p => ({ nom: p.nom, c: p.c, pts: p.pts })), jeux: this.joues.slice(),
       traitre: this.traitre ? { nom: this.traitre.nom, mission: this.mission, reussie: !!this.verdict?.reussie, demasque: !!this.verdict?.demasque } : null,
       trahison: this.memo.length ? JSON.stringify(this.memo.at(-1)) : undefined, dessin: this.souvenirs.find(x => x.k === 'dessin')?.d, titres: gagnes,
     };
     g.soirees.push(so); g.soirees = g.soirees.slice(-60); g.vu = so.date; this.store?.garde(g).catch(e => console.error('album', e.message));
     this.res = { titres: gagnes, vainqueur: v?.id };
-    this.phaseA('fin'); this.dit('fin', { a: v?.nom ?? '' }); this.tous({ s: 'generique' });
+    this.phaseA('fin'); this.dit('fin', { a: noms }); this.tous({ s: 'generique' });
   }
 
   // ───────────── solo ─────────────

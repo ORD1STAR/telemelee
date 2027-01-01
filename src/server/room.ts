@@ -7,6 +7,7 @@ export const ouverts = new Map<string, SalonRoom>();
 /** Codes en train de s'ouvrir : si deux téléphones rouvrent le même lien au même instant, un seul salon naît. */
 const reserves = new Set<string>();
 const LETTRES = 'ABCDEFGHJKLMNPRSTUVWXYZ';
+const MAX = Number(process.env.MAX_SALONS ?? 300);
 const PAS = 50;     // 20 images d'état par seconde
 
 export function codeLibre(): string { for (;;) { let c = ''; for (let i = 0; i < 4; i++) c += LETTRES[Math.floor(Math.random() * LETTRES.length)]; if (!ouverts.has(c) && !reserves.has(c)) return c; } }
@@ -14,6 +15,7 @@ export function codeLibre(): string { for (;;) { let c = ''; for (let i = 0; i <
 export class SalonRoom extends Room {
   s!: Salon; private der = 0; maxClients = 24; private vide = 0;
   async onCreate(o: any) {
+    if (ouverts.size >= MAX) throw new Error('complet');
     const veut = typeof o?.code === 'string' && /^[A-Z]{4}$/.test(o.code) ? o.code : null; if (veut && (ouverts.has(veut) || reserves.has(veut))) throw new Error('ouvert');
     let code = veut ?? codeLibre(); reserves.add(code); let g = await store.groupe(code).catch(() => null);
     if (!veut) for (let i = 0; i < 20 && g; i++) { reserves.delete(code); code = codeLibre(); reserves.add(code); g = await store.groupe(code).catch(() => null); }

@@ -34,6 +34,9 @@ Le GDD laisse des points ouverts. Voici ce qui a été décidé, et pourquoi.
 - **Sur le front** : à la fin de son tour, celui qui devinait cherche le menteur.
 - **Cache-tél** : deux manches, et celui qui cache choisit quand son téléphone se tait.
 - **Le réveil** : retourner le mauvais téléphone coûte un point, mais le réveil continue de sonner.
+- **Dessin menteur** : l'intrus attrapé qui retrouve le mot sauve un point, comme dans le GDD.
+- **Objection** : dans Chaises musicales, Le réveil, Bombe à mots et Cache-tél, le groupe peut contester le nom touché. La question est reposée.
+- **Questions et mots** : le groupe garde en mémoire les 120 derniers de chaque jeu, pour ne pas retomber dessus d'une soirée à l'autre.
 - **Le défi du jour** ramène chaque jeu à une note sur la même échelle, sinon la peinture écraserait les deux autres.
 
 ## La technique
@@ -41,6 +44,9 @@ Le GDD laisse des points ouverts. Voici ce qui a été décidé, et pourquoi.
 - **Le serveur calcule tout, vingt fois par seconde**, et n'envoie que ce qui a changé.
 - **L'heure du geste compte, pas son heure d'arrivée**, avec 300 millisecondes de tolérance.
 - **Phaser tient la boucle et la toile, le dessin se fait en canvas 2D.** C'est plus léger sur les vieux téléphones, et les mêmes fonctions servent dans les tests.
+- **La finesse du dessin s'adapte** : si un téléphone peine, il dessine avec moins de points, jamais moins vite.
+- **HTTPS à la maison** : `npm run capteurs` fabrique un certificat, sinon les navigateurs refusent l'inclinaison.
+- **Les dix idées pour la suite** (Mode Classe, Mode Café, saisons…) ne sont pas commencées. Le GDD demande d'attendre que les premiers jeux fassent rire une vraie table.
 - **Sans PostgreSQL, l'album va dans un fichier.** Pratique à la maison.
 
 ## Ce qui n'a pas pu être vérifié ici

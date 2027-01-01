@@ -3,6 +3,7 @@ import type { Geste, T3 } from '../shared/types.ts';
 import { META } from '../shared/catalog.ts';
 import { PAL } from '../shared/colors.ts';
 import type { G } from './gfx.ts';
+import type { App, Js } from './app.ts';
 export const MODE_C = { table: PAL.sarcelle, ecran: PAL.plateauC, main: PAL.rideau } as const;
 export const MODE_T: Record<string, T3> = { table: ['Table', 'Table', 'الطاولة'], ecran: ['Écran', 'Screen', 'الشاشة'], main: ['De main en main', 'Hand to hand', 'من يد إلى يد'] };
 export const GENRE_T: Record<string, T3> = { rapidite: ['Rapidité', 'Speed', 'سرعة'], cooperation: ['Coopération', 'Teamwork', 'تعاون'], adresse: ['Adresse', 'Skill', 'مهارة'], intelligence: ['Intelligence', 'Brains', 'ذكاء'], trahison: ['Trahison', 'Betrayal', 'خيانة'], memoire: ['Mémoire', 'Memory', 'ذاكرة'], attention: ['Attention', 'Focus', 'انتباه'], rythme: ['Rythme', 'Rhythm', 'إيقاع'], revanche: ['Revanche', 'Rematch', 'ثأر'] };
@@ -36,3 +37,11 @@ export function etiquettes(g: G, id: string, x: number, y: number) { const m = M
 export function symbole(g: G, s: number, x: number, y: number, r: number) {
   const c = [PAL.or, '#ff7aa8', PAL.creme, '#8ff0d4', '#c4f58a', '#ffc890', '#a6ecff', '#c49cf0', '#ffffff', '#ffb8dc'][s % 10]; switch (s % 10) { case 0: g.etoile(x, y, r, c); break; case 1: g.coeur(x, y, r / 3.2, c); break; case 2: g.rond(x, y, r * 0.85, c, PAL.encre); g.rond(x + r * 0.4, y - r * 0.2, r * 0.65, PAL.encre); break; case 3: g.poly([x, y - r, x + r, y + r * 0.75, x - r, y + r * 0.75], c, PAL.encre); break; case 4: g.rect(x - r * 0.8 - 2, y - r * 0.8 - 2, r * 1.6 + 4, r * 1.6 + 4, PAL.encre); g.rect(x - r * 0.8, y - r * 0.8, r * 1.6, r * 1.6, c); break; case 5: g.poly([x, y - r, x + r, y, x, y + r, x - r, y], c, PAL.encre); break; case 6: g.rond(x, y, r * 0.85, c, PAL.encre); break; case 7: g.rect(x - r * 0.3 - 2, y - r - 2, r * 0.6 + 4, r * 2 + 4, PAL.encre); g.rect(x - r - 2, y - r * 0.3 - 2, r * 2 + 4, r * 0.6 + 4, PAL.encre); g.rect(x - r * 0.3, y - r, r * 0.6, r * 2, c); g.rect(x - r, y - r * 0.3, r * 2, r * 0.6, c); break; case 8: g.etoile(x, y, r, c, PAL.encre, 4); break; default: g.etoile(x, y, r, c, PAL.encre, 8); }
 }
+
+/** Les vainqueurs de la soirée, côte à côte quand ils sont à égalité. */
+export function podiumFin(a: App, x: number, y: number, s: number, yNom: number, sNom: number, m: number) {
+  const g = a.g, J = a.S.js as Js[], mx = Math.max(...J.map(j => j.pts)), V = J.filter(j => j.pts === mx), n = Math.min(4, V.length), k = s * [1, 1, 0.72, 0.55, 0.42][n], w = 74 * k;
+  for (let i = 0; i < n; i++) { const v = V[i]; g.perso(v.c, x + (i - (n - 1) / 2) * w, y, { s: k, face: 'joie', danse: true, da: v.da, ch: v.ch || 3, cq: v.cq }); }
+  g.logo(V.map(v => v.nom).join(' & '), x, yNom, sNom, { m }); return V.length;
+}
+export const titreFin = (n: number): [string, string, string] => (n > 1 ? ['Vainqueurs à égalité', 'It’s a tie at the top', 'تعادل في الصدارة'] : ['Vainqueur de la soirée', 'Winner of the evening', 'الفائز بالسهرة']);
