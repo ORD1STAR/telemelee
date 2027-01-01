@@ -1,0 +1,15 @@
+import type { G } from '../../client/gfx.ts';
+import { COULEURS, PAL } from '../../shared/colors.ts';
+export const PLANETES = ['pn_menthe', 'pn_braise', 'pn_miel', 'pn_menthe', 'pn_guimauve', 'pn_bleue', 'pn_braise', 'pn_givre'];
+/** L'arène, en grand ou en petit sur la manette. R : unités d'écran par unité de jeu. */
+export function ecranCarambole(g: G, v: any, cx: number, cy: number, R: number, o: { moi?: number; vise?: { x: number; y: number }; app?: any; lisse?: any } = {}) {
+  const A = 100 * R, t = g.t / 1000, trous = v.trous ?? [[0, 0, v.trou ?? 12]];
+  g.rond(cx, cy, A, 'rgba(13,6,36,0.72)', null); for (let i = 0; i < 48; i++) { const q = i / 48 * Math.PI * 2; if (i % 2) g.rect(cx + Math.cos(q + t * 0.05) * A * 0.7 - 1, cy + Math.sin(q + t * 0.05) * A * 0.7 - 1, 2, 2, '#5a3a9a'); } g.anneau(cx, cy, A, '#a6ecff', 3); g.anneau(cx, cy, A + 4, '#4a7ac0', 2);
+  for (const [x, y, r] of trous) { const X = cx + x * R, Y = cy + y * R, rr = r * R, p = 1 + Math.sin(t * 3) * 0.04; g.rond(X, Y, rr * 1.75 * p, 'rgba(192,42,114,0.45)'); g.rond(X, Y, rr * 1.48 * p, '#c02a72'); g.rond(X, Y, rr * 1.3 * p, '#f0522c'); g.rond(X, Y, rr * 1.17, '#ffa23c'); g.rond(X, Y, rr * 1.07, '#ffe066'); g.rond(X, Y, rr, v.inv ? '#1a5a4a' : '#05030c'); }
+  for (const [x, y, r, k] of v.obst ?? []) { const X = cx + x * R, Y = cy + y * R; if (k === 1) { g.rond(X, Y, r * R, '#7a7690', PAL.encre); g.rond(X - r * R * 0.3, Y - r * R * 0.2, r * R * 0.25, '#5a5678'); } else if (k === 2) { g.anneau(X, Y, r * R, ['#8ff0d4', '#ffb8dc'][(x > 0 ? 1 : 0)], 4); g.anneau(X, Y, r * R * (0.3 + (t % 1) * 0.6), '#ffffff', 1); } else g.rond(X, Y, r * R, 'rgba(95,191,69,0.28)'); }
+  for (const p of v.pl ?? []) {
+    const q = o.lisse ? o.lisse('p' + p.i, p.x, p.y, 22) : p, X = cx + q.x * R, Y = cy + q.y * R; if (p.m) { if (p.caillou) g.rond(X, Y, 3.4 * R, '#8a86a8', PAL.encre); continue; } const n = PLANETES[p.c], s = 16 * R / 38 * (p.lourd ? 1.25 : 1);
+    if (p.ancre) g.anneau(X, Y, 10.5 * R, '#ffd24a', 2); if (p.bouclier) g.anneau(X, Y, 10.5 * R, '#6ac0ff', 3); g.rond(X, Y + 1, 9.2 * R, COULEURS[p.c].mid, PAL.encre, 1.5); g.sp(n, X, Y, { s, a: p.fantome ? 0.5 : 1, r: p.v ? Math.sin(t * 20) * 0.1 : 0 }); if (p.leurre) g.alpha(0.5, () => g.rond(X, Y, 8 * R, '#8a86a8')); const nm = p.nom ?? ''; if (nm && R > 1.6) { const w = g.mesure(nm, { f: 'titre', s: 20 }) + 14; g.boite(X - w / 2, Y - 12 * R - 20, w, 20, COULEURS[p.c].dark, { n: 2 }); g.txt(nm, X, Y - 12 * R - 10, { f: 'titre', s: 20, c: '#ffffff' }); } if (o.moi === p.i) { const b = Math.abs(Math.sin(t * 4)) * 3; g.fleche(X, Y - 13 * R - b, Math.PI / 2, 8, '#ffffff'); }
+  }
+  if (o.vise && o.moi !== undefined) { const p = (v.pl ?? []).find((q: any) => q.i === o.moi); const f = Math.hypot(o.vise.x, o.vise.y); if (p && f > 0.05) { const X = cx + p.x * R, Y = cy + p.y * R, a = Math.atan2(o.vise.y, o.vise.x); g.ligne(X, Y, X + Math.cos(a) * f * 34 * R, Y + Math.sin(a) * f * 34 * R, '#ffd24a', 4); g.fleche(X + Math.cos(a) * f * 36 * R, Y + Math.sin(a) * f * 36 * R, a, 10, '#ffd24a'); } }
+}
