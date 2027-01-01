@@ -1,6 +1,36 @@
 import type { T3 } from '../shared/types.ts';
-/** Images du jeu Photo floue : un sprite du jeu, et son nom. */
-export const PHOTOS: [string, T3][] = `tr_sardine|Une sardine|A sardine|سردينة
+/** Images du jeu Photo floue : un sprite du jeu ou un petit dessin (d_), et son nom. */
+export const PHOTOS: [string, T3][] = `d_pyramide|Une pyramide|A pyramid|هرم
+d_phare|Un phare|A lighthouse|منارة
+d_cactus|Un cactus|A cactus|صبار
+d_igloo|Un igloo|An igloo|بيت ثلجي
+d_fusee|Une fusée|A rocket|صاروخ
+d_parapluie|Un parapluie|An umbrella|مظلة
+d_citrouille|Une citrouille|A pumpkin|يقطينة
+d_pasteque|Une pastèque|A watermelon|بطيخة
+d_palmier|Un palmier|A palm tree|نخلة
+d_voilier|Un voilier|A sailing boat|مركب شراعي
+d_ballon|Une montgolfière|A hot-air balloon|منطاد
+d_glace|Une glace|An ice cream|مثلجات
+d_gateau|Un gâteau d’anniversaire|A birthday cake|كعكة عيد ميلاد
+d_tortue|Une tortue|A tortoise|سلحفاة
+d_poisson|Un poisson-clown|A clownfish|سمكة المهرج
+d_escargot|Un escargot|A snail|حلزون
+d_papillon|Un papillon|A butterfly|فراشة
+d_guitare|Une guitare|A guitar|غيتار
+d_derbouka|Une derbouka|A darbuka drum|دربوكة
+d_feu|Un feu rouge|A traffic light|إشارة مرور
+d_arcenciel|Un arc-en-ciel|A rainbow|قوس قزح
+d_volcan|Un volcan|A volcano|بركان
+d_champignon|Un champignon|A mushroom|فطر
+d_neige|Un bonhomme de neige|A snowman|رجل ثلج
+d_cerises|Des cerises|Cherries|كرز
+d_lune|La lune|The moon|القمر
+d_cle|Une clé|A key|مفتاح
+d_cadeau|Un cadeau|A present|هدية
+d_chateau|Un château fort|A castle|قلعة
+d_robot|Un robot|A robot|روبوت
+tr_sardine|Une sardine|A sardine|سردينة
 te_theiere|Une théière|A teapot|إبريق شاي
 tr_pigeon|Un pigeon|A pigeon|حمامة
 tr_savate|Une savate|A slipper|شبشب

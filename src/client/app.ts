@@ -46,7 +46,15 @@ export class App {
     this.grandEcran = ecran; this.local.attend = true; const ok = await this.net.entre({ code, ecran, jeton: this.prefs.jeton, nom: this.prefs.nom, c: this.prefs.c, langue: this.prefs.lang }); this.local.attend = false; if (ok) { this.adresse(); return true; }
     this.dis(this.net.statut === 'plein' ? ['Le salon est plein : huit joueurs, pas un de plus.', 'The room is full: eight players, no more.', 'الصالون ممتلئ: ثمانية لاعبين فقط.'] : this.net.statut === 'absent' ? ['Aucun salon avec ce code.', 'No room with that code.', 'لا يوجد صالون بهذا الرمز.'] : ['Pas de connexion. Réessaie.', 'No connection. Try again.', 'لا يوجد اتصال. حاول مجددا.'], PAL.rideau); return false;
   }
-  private adresse() { try { history.replaceState(null, '', '/' + this.net.infos.code + (this.grandEcran ? '?ecran=1' : '')); sessionStorage.setItem('tm-salon', this.net.infos.code); } catch { /* rien */ } this.reste(); }
+  private adresse() { try { history.replaceState(null, '', '/' + this.net.infos.code + (this.grandEcran ? '?ecran=1' : '')); if (!this.garde0) { this.garde0 = true; history.pushState({ tm: 1 }, ''); } sessionStorage.setItem('tm-salon', this.net.infos.code); } catch { /* rien */ } this.reste(); }
+  private garde0 = false; private tRetour = -9999;
+  /** Le geste « retour » du téléphone ferme le menu ouvert. Il faut le faire deux fois pour quitter le salon. */
+  retourTel() {
+    if (!this.net.room) { this.garde0 = false; return; }
+    if (this.menu) { this.menu = ''; this.defile = 0; this.local = {}; } else if (performance.now() - this.tRetour < 3000) { this.garde0 = false; this.sort(); return; }
+    else { this.tRetour = performance.now(); this.dis(['Encore une fois pour quitter le salon', 'Once more to leave the room', 'مرة أخرى لمغادرة الغرفة']); }
+    try { history.pushState({ tm: 1 }, ''); } catch { /* rien */ }
+  }
   sort() { this.net.quitte(); this.grandEcran = false; this.va('accueil'); this.son.musique('theme'); try { history.replaceState(null, '', '/'); sessionStorage.removeItem('tm-salon'); } catch { /* rien */ } }
   /** Bloque la mise en veille pendant la partie. */
   async reste() { try { this.veille = await (navigator as any).wakeLock?.request('screen'); } catch { /* refusé */ } try { const b = await (navigator as any).getBattery?.(); if (b) { const f = () => this.act('moi', { batterie: b.charging ? 1 : b.level }); f(); b.addEventListener('levelchange', f); } } catch { /* absent */ } }
