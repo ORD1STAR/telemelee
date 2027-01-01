@@ -1,17 +1,17 @@
 import { Jeu, type Env } from '../../server/jeu.ts';
 import type { Evt, T3 } from '../../shared/types.ts';
 import { PAIRES } from '../../content/mots.ts';
-type Ph = 'pret' | 'jeu' | 'ment' | 'bilan'; const DJ = 32000;
+type Ph = 'pret' | 'jeu' | 'ment' | 'bilan'; const DJ = 28000;
 const MOTS: T3[] = (() => { const s = new Set<string>(), o: T3[] = []; for (const p of PAIRES as any[]) for (const m of p) if (Array.isArray(m) && !s.has(m[0])) { s.add(m[0]); o.push(m as T3); } return o; })();
 /** Sur le front : on fait deviner le mot collé au front. Un menteur glisse un faux indice. */
 export class FrontJeu extends Jeu {
   un: boolean; ord: number[]; k = 0; NB: number; ph: Ph = 'pret'; t0 = 0; W: T3[]; w = 0; ok = 0; pas = 0; men = -1; rep = 0; choix = -1; l: [T3, number][] = []; cl = 0; cT = 0;
-  constructor(e: Env) { super('front', e); this.un = !!(e as any).un; this.ord = this.rng.shuffle([...Array(this.n).keys()]); this.NB = Math.min(this.n, 5); this.W = this.neufs('front', MOTS, 90, x => x[0]); this.secs = this.NB * 48; }
+  constructor(e: Env) { super('front', e); this.un = !!(e as any).un; this.ord = this.rng.shuffle([...Array(this.n).keys()]); this.NB = this.un ? 3 : Math.min(this.n, 3); this.W = this.neufs('front', MOTS, 90, x => x[0]); this.secs = this.NB * 42; }
   debut() { this.neuf(); }
   get qui() { return this.ord[this.k]; }
   get dev() { return this.un ? 0 : this.qui; }
   neuf() { while (this.k < this.NB && this.hors[this.qui]) this.k++; if (this.k >= this.NB) return this.fin(); this.ph = 'pret'; this.t0 = this.gt; this.ok = 0; this.pas = 0; this.choix = -1; this.l = []; const o = this.actifs().filter(i => i !== this.qui); this.men = this.un || o.length < 2 ? -1 : this.env.traitre !== undefined && o.includes(this.env.traitre) && this.rng.b(0.5) ? this.env.traitre : this.rng.pick(o); this.fx(this.dev, { s: 'carte' }); }
-  tick() { const e = this.gt - this.t0; if (!this.un && this.hors[this.qui]) { this.k++; return this.neuf(); } if (this.ph === 'pret') { if (e > 20000) this.go(); } else if (this.ph === 'jeu') { if (e > DJ) { this.fx('tous', { s: 'gong' }); this.ph = this.men >= 0 ? 'ment' : 'bilan'; this.t0 = this.gt; } else if (e > DJ - 5000 && this.gt > this.rep) { this.rep = this.gt + 1000; this.fx(this.dev, { s: 'tic' }); } } else if (this.ph === 'ment') { if (e > 12000) this.accuse(-1); } else if (e > 4500) { this.k++; this.neuf(); } }
+  tick() { const e = this.gt - this.t0; if (!this.un && this.hors[this.qui]) { this.k++; return this.neuf(); } if (this.ph === 'pret') { if (e > 12000) this.go(); } else if (this.ph === 'jeu') { if (e > DJ) { this.fx('tous', { s: 'gong' }); this.ph = this.men >= 0 ? 'ment' : 'bilan'; this.t0 = this.gt; } else if (e > DJ - 5000 && this.gt > this.rep) { this.rep = this.gt + 1000; this.fx(this.dev, { s: 'tic' }); } } else if (this.ph === 'ment') { if (e > 10000) this.accuse(-1); } else if (e > 4500) { this.k++; this.neuf(); } }
   go() { this.ph = 'jeu'; this.t0 = this.gt; this.rep = 0; this.cT = 0; this.fx('tous', { s: 'sifflet' }); }
   accuse(i: number) { this.choix = i; if (i === this.men) { this.score[this.qui]++; this.fx('tous', { s: 'juste' }); } else { this.score[this.men] += 2; this.fx('tous', { s: 'huees' }); } this.ph = 'bilan'; this.t0 = this.gt; }
   touche(d: number, e: Evt) { if (d !== this.dev || e.e !== 'd') return; if (this.ph === 'pret' && e.id === 'go' && this.gt - this.t0 > 500) return this.go(); if (this.ph === 'jeu' && (e.id === 'ok' || e.id === 'non') && this.gt > this.cT) { this.cT = this.gt + 700; const b = e.id === 'ok'; this.l.push([this.W[this.w % this.W.length], b ? 1 : 0]); this.w++; if (b) { this.ok++; this.score[this.qui]++; this.stat(this.qui, 'mots'); } else this.pas++; this.fx(d, { s: b ? 'juste' : 'rate', flash: b ? '#5fbf45' : '#8a86a8', vib: b ? 60 : 0 }); } if (this.ph === 'ment' && e.id[0] === 'n' && this.gt - this.t0 > 700) { const i = +e.id.slice(1); if (i !== this.qui && i >= 0 && i < this.n) this.accuse(i); } }

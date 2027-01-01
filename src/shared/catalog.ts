@@ -165,7 +165,7 @@ export const CATALOGUE: Meta[] = [
     nom: ['Bombe à mots', 'Word Bomb', 'قنبلة الكلمات'],
     regle: ['Dis un mot du thème et passe le téléphone. Il explose dans les mains de quelqu’un.', 'Say a word on the topic and pass the phone. It blows up in someone’s hands.', 'قل كلمة من الموضوع ومرر الهاتف. سينفجر في يد أحدكم.'],
     tordu: ['Passe un mot douteux et discute pendant que ça brûle.', 'Pass on a doubtful word and argue while it burns.', 'مرر كلمة مشكوكا فيها وجادل بينما الفتيل يحترق.'] },
-  { n: 42, id: 'front', mode: 'main', genre: 'intelligence', lot: 4, min: 3, max: 8, secs: 90, geste: 'front', unSeul: true, capteur: true,
+  { n: 42, id: 'front', mode: 'main', genre: 'intelligence', lot: 4, min: 3, max: 8, secs: 120, geste: 'front', unSeul: true, capteur: true,
     nom: ['Sur le front', 'Forehead', 'على الجبين'],
     regle: ['Le téléphone contre le front, les autres font deviner. Baisse la tête : trouvé.', 'Phone on your forehead, the others give clues. Nod down: got it.', 'الهاتف على جبينك والآخرون يلمّحون. أنزل رأسك إذا عرفت.'],
     tordu: ['Un menteur désigné en secret donne un faux indice.', 'A secret liar gives one false clue.', 'كاذب سري يعطي تلميحا خاطئا.'] },

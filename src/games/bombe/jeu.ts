@@ -4,7 +4,7 @@ import { THEMES_BOMBE } from '../../content/bombe.ts';
 /** Bombe à mots : un seul téléphone circule. Il explose, et on dit dans les mains de qui. */
 export class BombeJeu extends Jeu {
   ph: 'pret' | 'jeu' | 'qui' | 'bilan' = 'pret'; t0 = 0; d = 0; k = 0; nb: number; th: T3[]; fin0 = 0; mots = 0; perdu = -1; un: boolean; tic = 0; ro = 0; change = 0; obj = 0;
-  constructor(e: Env) { super('bombe', e); this.un = !!(e as any).un; this.nb = this.n <= 4 ? 4 : 5; this.th = this.neufs('bombe', THEMES_BOMBE, this.nb + 6, x => x[0]); this.d = this.un ? 0 : this.rng.i(this.n); this.secs = this.nb * 42; this.score = Array(this.n).fill(0); }
+  constructor(e: Env) { super('bombe', e); this.un = !!(e as any).un; this.nb = this.n <= 4 ? 3 : 4; this.th = this.neufs('bombe', THEMES_BOMBE, this.nb + 6, x => x[0]); this.d = this.un ? 0 : this.rng.i(this.n); this.secs = this.nb * 42; this.score = Array(this.n).fill(0); }
   debut() {}
   tick() {
     const e = this.gt - this.t0; if (!this.un && this.hors[this.d]) this.d = this.actifs()[0] ?? 0; if (this.ph === 'pret') { if (e > 15000) this.allume(); } else if (this.ph === 'jeu') { const r = Math.max(0, this.fin0 - this.gt); if (this.gt > this.tic) { this.tic = this.gt + Math.max(140, Math.min(900, r / 22)); this.fx(this.d, { s: 'tic' }); } if (r <= 0) { this.ph = 'qui'; this.t0 = this.gt; this.fx('tous', { s: 'boum' }); this.fx(this.d, { flash: '#ffffff', secousse: 20, vib: 500, eclat: { x: 180, y: 320, c: '#ffa23c', n: 50 } }); } } else if (this.ph === 'qui') { if (e > 15000) this.tombe(-1); } else if (e > 3200) { if (++this.k >= this.nb) return this.fin(); this.ph = 'pret'; this.t0 = this.gt; this.mots = 0; if (!this.un && this.perdu >= 0) this.d = this.perdu; }

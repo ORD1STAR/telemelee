@@ -98,6 +98,12 @@ npm test                  # les 45 jeux à tous les nombres de joueurs, les secr
 npm run test:ecrans       # chaque jeu dans le vrai client, plus les modes solo
 npm run test:soiree 4     # une soirée entière à 4, des doigts touchent au hasard
 npm run test:phaser       # le paquet final démarre et rejoint le vrai serveur
+npm run test:photos       # les photos prêtées : refus, retrait, effacement en fin de soirée
+npm run test:son          # écrit chaque musique et chaque bruit en WAV dans tests/out/son
+npx tsx tests/son.ts petit         # volume de chaque son sur un petit haut-parleur de téléphone
+npx tsx tests/equilibre.ts 30      # des dizaines de parties entre robots : durée, avantage d'un siège
+npx tsx tests/plateau.ts x.png 6   # podium, entracte, procès et révélation en images
+npx tsx tests/fins.ts x.png        # la sortie de scène de chacun des 45 jeux
 ```
 
 Les captures arrivent dans `tests/out`.
