@@ -69,11 +69,11 @@ const Q = `
 6;Quel signe trouve-t-on dans chaque adresse e-mail ?/Which sign is in every email address?/أي رمز يوجد في كل عنوان بريد إلكتروني؟;@;#;&;%
 7;Quelle est la capitale de l’Algérie ?/What is the capital of Algeria?/ما عاصمة الجزائر؟;Alger/Algiers/الجزائر العاصمة;Oran/Oran/وهران;Annaba/Annaba/عنابة;Sétif/Sétif/سطيف
 7;Quelle est la monnaie de l’Algérie ?/What is Algeria’s currency?/ما عملة الجزائر؟;Le dinar/The dinar/الدينار;Le dirham/The dirham/الدرهم;La livre/The pound/الجنيه;Le franc/The franc/الفرنك
-7;Dans quelle région est la vallée de Ghardaïa ?/Ghardaïa lies in which valley?/في أي واد تقع غرداية؟;Le M’zab/The M’zab/وادي ميزاب;La Soummam/The Soummam/وادي الصومام;Le Chélif/The Chelif/وادي الشلف;La Mitidja/The Mitidja/متيجة
+7;Dans quelle vallée se trouve Ghardaïa ?/Ghardaïa lies in which valley?/في أي واد تقع غرداية؟;Le M’zab/The M’zab/وادي ميزاب;La Soummam/The Soummam/وادي الصومام;Le Chélif/The Chelif/وادي الشلف;La Mitidja/The Mitidja/متيجة
 7;Quel jour fête-t-on l’indépendance de l’Algérie ?/When is Algeria’s Independence Day?/متى تحتفل الجزائر بعيد الاستقلال؟;Le 5 juillet/5 July/5 جويلية;Le 1er novembre/1 November/1 نوفمبر;Le 19 mars/19 March/19 مارس;Le 8 mai/8 May/8 ماي
 7;Quel est le vrai nom de l’écrivain Yasmina Khadra ?/What is Yasmina Khadra’s real name?/ما الاسم الحقيقي لياسمينة خضرا؟;Mohammed Moulessehoul/Mohammed Moulessehoul/محمد مولسهول;Kateb Yacine/Kateb Yacine/كاتب ياسين;Mohammed Dib/Mohammed Dib/محمد ديب;Mouloud Feraoun/Mouloud Feraoun/مولود فرعون
 7;Quel quartier ancien d’Alger est au patrimoine mondial ?/Which old part of Algiers is a World Heritage site?/أي حي قديم في العاصمة ضمن التراث العالمي؟;La Casbah/The Casbah/القصبة;Hydra/Hydra/حيدرة;Kouba/Kouba/القبة;Bab Ezzouar/Bab Ezzouar/باب الزوار
-7;Quelle ville est connue pour le Ain El Fouara ?/Which city has the Ain El Fouara fountain?/أي مدينة فيها عين الفوارة؟;Sétif/Sétif/سطيف;Tlemcen/Tlemcen/تلمسان;Béjaïa/Béjaïa/بجاية;Skikda/Skikda/سكيكدة
+7;Quelle ville a pour emblème la fontaine Aïn El Fouara ?/Which city has the Ain El Fouara fountain?/أي مدينة فيها عين الفوارة؟;Sétif/Sétif/سطيف;Tlemcen/Tlemcen/تلمسان;Béjaïa/Béjaïa/بجاية;Skikda/Skikda/سكيكدة
 7;Quelle musique est née à Oran ?/Which music was born in Oran?/أي موسيقى ولدت في وهران؟;Le raï/Raï/الراي;Le malouf/Malouf/المالوف;Le chaâbi/Chaabi/الشعبي;Le gnawa/Gnawa/القناوي
 7;Combien de fois l’Algérie a-t-elle gagné la CAN, jusqu’en 2025 ?/How many Africa Cups had Algeria won by 2025?/كم مرة فازت الجزائر بكأس أفريقيا حتى 2025؟;2;1;3;4
 8;Comment s’appelle le frère de Mario ?/What is Mario’s brother called?/ما اسم أخ ماريو؟;Luigi/Luigi/لويجي;Wario/Wario/واريو;Toad/Toad/تود;Yoshi/Yoshi/يوشي
@@ -99,7 +99,7 @@ const Q = `
 0;Quel est le plus grand félin ?/Which is the biggest cat?/ما أكبر السنوريات؟;Le tigre/The tiger/النمر;Le lion/The lion/الأسد;Le jaguar/The jaguar/الجاغوار;Le léopard/The leopard/الفهد
 0;Quel animal dort debout ?/Which animal can sleep standing up?/أي حيوان ينام واقفا؟;Le cheval/The horse/الحصان;Le chat/The cat/القط;Le lapin/The rabbit/الأرنب;Le hérisson/The hedgehog/القنفذ
 0;Combien de pattes a une araignée ?/How many legs does a spider have?/كم رجلا للعنكبوت؟;8;6;10;12
-0;Quel oiseau court le plus vite ?/Which bird runs the fastest?/أي طائر هو الأسرع جريا؟;L’autruche/The ostrich/النعامة;Le coq/The rooster/الديك;Le pingouin/The penguin/البطريق;La pie/The magpie/العقعق
+0;Quel oiseau court le plus vite ?/Which bird runs the fastest?/أي طائر هو الأسرع جريا؟;L’autruche/The ostrich/النعامة;Le coq/The rooster/الديك;Le manchot/The penguin/البطريق;La pie/The magpie/العقعق
 0;De quelle couleur est la langue d’une girafe ?/What colour is a giraffe’s tongue?/ما لون لسان الزرافة؟;Bleu-noir/Blue-black/أزرق مسود;Rose vif/Bright pink/وردي;Verte/Green/أخضر;Blanche/White/أبيض
 0;Quel est le plus gros animal du monde ?/What is the largest animal on Earth?/ما أضخم حيوان في العالم؟;La baleine bleue/The blue whale/الحوت الأزرق;L’éléphant/The elephant/الفيل;Le requin-baleine/The whale shark/القرش الحوت;L’hippopotame/The hippo/فرس النهر
 0;Que mange surtout un panda géant ?/What does a giant panda mostly eat?/ماذا تأكل الباندا العملاقة غالبا؟;Du bambou/Bamboo/الخيزران;Du poisson/Fish/السمك;Du miel/Honey/العسل;Des fourmis/Ants/النمل
@@ -147,7 +147,7 @@ const Q = `
 5;Dans quel sport fait-on un smash et un ace ?/Which sport has aces and smashes?/في أي رياضة نجد الإرسال الساحق؟;Le tennis/Tennis/التنس;Le judo/Judo/الجودو;La natation/Swimming/السباحة;L’aviron/Rowing/التجديف
 5;Quelle distance fait un marathon ?/How long is a marathon?/كم طول الماراثون؟;42,195 km;40 km;50 km;35,5 km
 5;Combien d’anneaux sur le drapeau olympique ?/How many rings on the Olympic flag?/كم حلقة في العلم الأولمبي؟;5;4;6;7
-5;Quelle couleur de ceinture est la plus haute pour débuter un dan au judo ?/Which judo belt comes with the first dan?/ما لون حزام الدان الأول في الجودو؟;Noire/Black/أسود;Marron/Brown/بني;Bleue/Blue/أزرق;Verte/Green/أخضر
+5;Quelle ceinture va avec le premier dan au judo ?/Which judo belt comes with the first dan?/ما لون حزام الدان الأول في الجودو؟;Noire/Black/أسود;Marron/Brown/بني;Bleue/Blue/أزرق;Verte/Green/أخضر
 5;Quel pays a gagné la Coupe du monde 2018 ?/Who won the 2018 World Cup?/من فاز بكأس العالم 2018؟;La France/France/فرنسا;La Croatie/Croatia/كرواتيا;Le Brésil/Brazil/البرازيل;L’Allemagne/Germany/ألمانيا
 5;Quel pays a gagné la Coupe du monde 2022 ?/Who won the 2022 World Cup?/من فاز بكأس العالم 2022؟;L’Argentine/Argentina/الأرجنتين;La France/France/فرنسا;Le Maroc/Morocco/المغرب;L’Espagne/Spain/إسبانيا
 6;Qui a breveté le téléphone en 1876 ?/Who patented the telephone in 1876?/من سجل براءة الهاتف عام 1876؟;Alexander Graham Bell/Alexander Graham Bell/ألكسندر غراهام بيل;Thomas Edison/Thomas Edison/توماس إديسون;Nikola Tesla/Nikola Tesla/نيكولا تسلا;Steve Jobs/Steve Jobs/ستيف جوبز
@@ -156,7 +156,7 @@ const Q = `
 6;Qui a peint la Joconde ?/Who painted the Mona Lisa?/من رسم الموناليزا؟;Léonard de Vinci/Leonardo da Vinci/ليوناردو دا فينشي;Picasso/Picasso/بيكاسو;Van Gogh/Van Gogh/فان غوخ;Michel-Ange/Michelangelo/ميكيلانجيلو
 6;Que veut dire Wi-Fi sur un téléphone ?/What does Wi-Fi give your phone?/ماذا يقدم الواي فاي لهاتفك؟;Une connexion sans fil/A wireless connection/اتصالا لاسلكيا;De la batterie/Battery/شحنا;Un écran plus clair/A brighter screen/شاشة أوضح;Plus de mémoire/More memory/ذاكرة أكبر
 6;En quelle année est sorti le premier iPhone ?/What year did the first iPhone come out?/في أي سنة صدر أول آيفون؟;2007;2001;2010;2004
-6;Quel objet indique le nord ?/Which object points north?/أي أداة تشير إلى الشمال؟;La boussole/A compass/البوصلة;Le sextant/A sextant/السدس;La loupe/A magnifying glass/العدسة;Le niveau/A spirit level/ميزان الماء
+6;Quel objet indique le nord ?/Which object points north?/أي أداة تشير إلى الشمال؟;La boussole/A compass/البوصلة;Le sextant/A sextant/آلة السدس;La loupe/A magnifying glass/العدسة;Le niveau/A spirit level/ميزان الماء
 6;Qui a dirigé le premier vol motorisé en 1903 ?/Who made the first powered flight in 1903?/من قام بأول طيران بمحرك عام 1903؟;Les frères Wright/The Wright brothers/الأخوان رايت;Les frères Montgolfier/The Montgolfier brothers/الأخوان مونغولفييه;Louis Blériot/Louis Blériot/لوي بليريو;Léonard de Vinci/Leonardo da Vinci/دا فينشي
 7;En quelle année l’Algérie est-elle devenue indépendante ?/In what year did Algeria become independent?/في أي سنة استقلت الجزائر؟;1962;1954;1958;1972
 7;Combien de wilayas compte l’Algérie depuis 2019 et jusqu’en 2025 ?/How many wilayas did Algeria have from 2019 to 2025?/كم ولاية كانت في الجزائر بين 2019 و2025؟;58;48;52;69

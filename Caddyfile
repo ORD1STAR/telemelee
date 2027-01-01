@@ -1,4 +1,7 @@
 {$DOMAINE} {
 	encode gzip
-	reverse_proxy jeu:2567
+	# L'adresse vue par le jeu vient de Caddy, jamais d'un en-tête envoyé par le visiteur.
+	reverse_proxy jeu:2567 {
+		header_up X-Real-IP {remote_host}
+	}
 }

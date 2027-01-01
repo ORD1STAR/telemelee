@@ -5,7 +5,7 @@ import { PAL } from '../../shared/colors.ts';
 import { cotes, flecheVoisin } from '../../client/table.ts';
 export function fond(g: G) { decor(g, 'patate'); }
 export function dessine(g: G, v: any, q: Vue) {
-  if (v.h <= 0) { g.plein(PAL.encre, 0.72); g.titre(['Éliminé', 'You’re out', 'خرجت'], 180, 300, 48); g.txt(['La bombe passe par-dessus toi. Pousse celle des autres.', 'The bomb flies over you. Push other people’s.', 'القنبلة تمر فوقك. ادفع قنابل الآخرين.'], 180, 350, { s: 16, c: PAL.creme, m: 270 }); return; }
+  if (v.h <= 0) { g.plein(PAL.encre, 0.72); g.titre(['Hors jeu', 'You’re out', 'خرجت'], 180, 300, 48); g.txt(['La bombe passe par-dessus toi. Pousse celle des autres.', 'The bomb flies over you. Push other people’s.', 'القنبلة تمر فوقك. ادفع قنابل الآخرين.'], 180, 350, { s: 16, c: PAL.creme, m: 270 }); return; }
   for (let i = 0; i < 3; i++) g.coeur(132 + i * 48, 84, 5, i < v.h ? PAL.rideau : '#3a2c58');
   const L = cotes(q, d => v.viv.includes(d)), B = v.b.filter((b: any) => q.gt >= b.arr); for (const c of L) { const bl = B.length === 1 && B[0].de === c.d && q.gt < B[0].arr + 1000; flecheVoisin(g, c, { r: 30, a: bl ? 0.3 : 1, on: !!B.length && !bl && !g.calme && Math.floor(g.t / 250) % 2 === 0 }); g.cible('f' + c.d, c.x - 38, c.y - 38, 76, 76); }
   for (const b of v.b) {

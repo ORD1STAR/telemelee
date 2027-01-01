@@ -144,7 +144,7 @@ Un vrai travail d’équipe. Ça ne durera pas. | Real teamwork. It won’t last
 Personne n’a trahi ? Vous me décevez. | Nobody cheated? I’m disappointed. | لم يخن أحد؟ خيبتم أملي.
 Vous voyez, l’amitié existe. Jusqu’au prochain jeu. | See, friendship exists. Until the next game. | أرأيتم، الصداقة موجودة. حتى اللعبة القادمة.
 Mission réussie. Serrez-vous la main, vite. | Mission complete. Shake hands, quickly. | المهمة نجحت. تصافحوا بسرعة.
-Huit mains, un seul cerveau. Ça suffit. | Many hands, one brain. Enough. | أياد كثيرة وعقل واحد. يكفي.
+Beaucoup de mains, un seul cerveau. Ça suffit. | Many hands, one brain. Enough. | أياد كثيرة وعقل واحد. يكفي.
 C’est beau comme un générique de fin. | Beautiful, like end credits. | جميل مثل شارة النهاية.
 Bravo à tous. Je hais les ex aequo. | Well done all. I hate ties. | برافو للجميع. أكره التعادل.
 L’équipe a gagné. Le traître prend des notes. | The team won. The traitor takes notes. | الفريق ربح. والخائن يدوّن ملاحظات.
@@ -214,9 +214,9 @@ Je raccroche au nez des tricheurs. Recommencez. | I hang up on cheaters. Start o
 [demasque fax]
 {a}, c’était toi. Bip. Affaire classée. | {a}, it was you. Beep. Case closed. | {a}، كنت أنت. بيب. أُغلقت القضية.
 Le papier ne ment pas, {a}. Toi, si. | Paper doesn’t lie, {a}. You do. | الورق لا يكذب يا {a}. أنت تكذب.
-{a} démasqué. La moustache n’a pas suffi. | {a} unmasked. The moustache wasn’t enough. | انكشف {a}. الشارب لم يكف.
+Masque tombé, {a}. La moustache n’a pas suffi. | {a} unmasked. The moustache wasn’t enough. | انكشف {a}. الشارب لم يكف.
 Bien vu. {a} sentait l’encre fraîche. | Good eye. {a} smelled of fresh ink. | أحسنتم. كانت رائحة {a} حبرا طازجا.
-On l’a eu. {a}, rends les points. | Got you. {a}, give back the points. | أمسكنا به. {a}، أعد النقاط.
+On te tient, {a}. Rends les points. | Got you, {a}. Give the points back. | أمسكنا به. {a}، أعد النقاط.
 Je classe {a} dans le tiroir du bas. | Filing {a} in the bottom drawer. | أحفظ ملف {a} في الدرج السفلي.
 [impuni fax]
 {a} vous a tous roulés. Tous. | {a} fooled you all. All of you. | {a} خدعكم جميعا. جميعا.
@@ -235,7 +235,7 @@ Personne. Excusez-vous auprès des accusés. | Nobody. Apologise to the accused.
 {a} gagne la soirée ! Coupez, c’est dans la boîte. | {a} wins the evening! Cut, that’s a wrap. | {a} يفوز بالسهرة! قص، انتهى التصوير.
 {a} repart avec la gloire. Et la vaisselle. | {a} leaves with the glory. And the dishes. | {a} يغادر بالمجد. وبغسل الصحون.
 Ce soir, on retiendra {a}. Demain, on verra. | Tonight we remember {a}. Tomorrow, we’ll see. | الليلة سنتذكر {a}. غدا سنرى.
-Revanche ? Je reste allumé. | Rematch? I’ll stay on. | ثأر؟ سأبقى مضاء.
+Revanche ? Je reste allumé. | Rematch? I’ll stay on. | نلعب ثانية؟ سأبقى مضاء.
 {a} au sommet. Il y a du vent, là-haut. | {a} at the top. It’s windy up there. | {a} في القمة. الريح قوية هناك.
 Une dernière ? Vous dites ça à chaque fois. | One more? You say that every time. | واحدة أخيرة؟ تقولون ذلك كل مرة.
 Félicitations {a}. Les autres, à demain. | Congratulations {a}. Others, see you tomorrow. | مبروك {a}. والبقية إلى الغد.
@@ -293,7 +293,7 @@ Tiens, {a}. On parlait justement de toi. | Oh, {a}. We were just talking about y
 {a} est là. Gardez vos tasses à l’œil. | {a} is here. Watch your teacups. | {a} وصل. راقبوا فناجينكم.
 [arrivee bip]
 Nouveau joueur : {a}. Niveau inconnu. | New player: {a}. Skill unknown. | لاعب جديد: {a}. المستوى مجهول.
-{a} connecté. Batterie et fierté pleines. | {a} connected. Battery and pride full. | {a} متصل. البطارية والفخر ممتلئان.
+{a} en ligne. Batterie et fierté pleines. | {a} connected. Battery and pride full. | {a} متصل. البطارية والفخر ممتلئان.
 [vote tonton]
 Votez vite, réfléchissez après. | Vote fast, think later. | صوّتوا بسرعة وفكروا لاحقا.
 Trois jeux, un seul passera à l’antenne. | Three games, only one goes on air. | ثلاث ألعاب، وواحدة فقط ستُبث.
@@ -355,8 +355,8 @@ Dossier {a} : classé, tamponné, humilié. | File {a}: closed, stamped, embarra
 [impuni fax]
 {a} s’en sort. Je vais relire mes notes. | {a} gets away. I’ll reread my notes. | {a} نجا. سأعيد قراءة ملاحظاتي.
 [fin tonton]
-{a} gagne la soirée. Revanche dans trois secondes. | {a} wins the evening. Rematch in three seconds. | {a} يفوز بالسهرة. الثأر بعد ثلاث ثوان.
-On éteint ? Jamais. Revanche. | Switch off? Never. Rematch. | نطفئ؟ أبدا. ثأر.
+{a} gagne la soirée. Qui demande la revanche ? | {a} wins the evening. Who wants a rematch? | {a} يفوز بالسهرة. من يريد جولة جديدة؟
+On éteint ? Jamais. Revanche. | Switch off? Never. Rematch. | نطفئ؟ أبدا. نلعب ثانية.
 {a} repart avec la gloire. Laissez les télécommandes. | {a} takes the glory. Leave the remotes. | {a} يغادر بالمجد. اتركوا أجهزة التحكم.
 [fin mamie]
 Bonne nuit {a}. Les autres, dormez avec ça. | Good night {a}. The rest of you, sleep on it. | تصبح على خير {a}. والبقية، ناموا على ذلك.
@@ -399,7 +399,7 @@ Le chef est en grève. À vous la baguette. | The conductor’s on strike. Over 
 [avant_chariots tonton]
 Le marché est bondé. Foncez quand même. | The market is packed. Floor it anyway. | السوق مزدحم. انطلقوا رغم ذلك.
 [avant_carambole tonton]
-Sept planètes, un trou noir, zéro assurance. | Seven planets, one black hole, no insurance. | سبعة كواكب، ثقب أسود، وبلا تأمين.
+Des planètes, un trou noir, zéro assurance. | Some planets, one black hole, no insurance. | كواكب وثقب أسود، وبلا تأمين.
 [avant_chat mamie]
 Qui a encore laissé une casserole sur le toit ? | Who left a pot on the roof again? | من ترك قدرا على السطح مجددا؟
 [avant_the mamie]
@@ -473,7 +473,7 @@ Vérifiez vos poches. {a} est encore dans la pièce. | Check your pockets. {a} i
 [apres_pacte fax]
 {a} a signé. Avec l’encre des autres. | {a} signed. With someone else’s ink. | {a} وقّع. بحبر الآخرين.
 [apres_bonneteau tonton]
-{a} a l’œil. Gardez-le loin des cartes. | {a} has the eye. Keep the cards away. | {a} حاد النظر. أبعدوا عنه الورق.
+{a} a l’œil. Éloignez les cartes. | {a} has the eye. Keep the cards away. | {a} حاد النظر. أبعدوا عنه الورق.
 [apres_chariots tonton]
 {a} gagne. Il reste trois pastèques au marché. | {a} wins. Three watermelons left at market. | {a} يفوز. بقيت ثلاث بطيخات في السوق.
 [apres_carambole tonton]
@@ -501,7 +501,7 @@ Vérifiez vos poches. {a} est encore dans la pièce. | Check your pockets. {a} i
 [apres_encheres fax]
 Adjugé. {a} a flairé l’amende. | Sold. {a} smelled the fine coming. | بيع. {a} شم رائحة الغرامة.
 [apres_chaises mamie]
-{a} est assis. Les autres font la vaisselle. | {a} has a seat. The others do the dishes. | {a} جالس. والآخرون يغسلون الصحون.
+{a} a sa chaise. Les autres font la vaisselle. | {a} has a seat. The others do the dishes. | {a} جالس. والآخرون يغسلون الصحون.
 [apres_memory mamie]
 {a} n’oublie rien. Méfiez-vous demain matin. | {a} forgets nothing. Beware tomorrow morning. | {a} لا ينسى شيئا. احذروا صباح الغد.
 [apres_moutons mamie]

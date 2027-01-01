@@ -30,11 +30,11 @@ Le GDD laisse des points ouverts. Voici ce qui a été décidé, et pourquoi.
 - **Le mur** : on garde le doigt 0,4 seconde pour prendre une brique. Une tape courte la fait tomber plus vite, c'est le coup tordu.
 - **Le pacte** : à trois joueurs ou en nombre impair, un groupe de trois se forme. Une seule trahison y rafle tout.
 - **Le coffre** : le porteur du faux chiffre voit un doublon. Sa vraie place est la place manquante.
-- **Carambole** : deux étoiles pour gagner, trois pouvoirs au choix à chaque manche, le contrat se choisit en touchant sa cible.
+- **Carambole** : deux étoiles pour gagner au lieu de trois, pour tenir dans les trois minutes. Le reste suit le GDD 2 : six secondes de visée, trous jumeaux qui tournent, pulsar tous les trois tours, bouclier qui rebondit une fois, ancre immobile, leurre en fausse planète, contrat qui donne un second pouvoir à la manche suivante, rival nommé entre les manches, basse et horloge pendant la visée. La dernière chute passe au ralenti. Laissés de côté : les 60 casse-têtes, la survie et les améliorations, qui sont un jeu solo à part entière.
 - **Thé Noir** : comparé ligne à ligne au GDD 3 (points, poisons par service, pouvoirs, bulles, tics, tempo). Les pouvoirs arrivent à la deuxième partie du groupe. La table à l'écran remplace les gestes de glisser : échanger, flairer et garder sont trois boutons. L'énigme du jour et les douze tables en solo appartiennent au jeu Thé Noir seul, pas à Télémêlée.
 - **Souffler** : le GDD en fait un geste possible, jamais obligatoire. Aucun des 45 jeux ne l'utilise, donc le micro n'est jamais demandé.
 - **Chaque jeu a sa sortie** : un mot, un bruit et une image à lui pendant 1,7 seconde, avant le podium.
-- **Chat Perché** : toute la course tient sur un écran, sur trois étages de toits, pour que personne ne sorte de l'image. Quatre manches au lieu de cinq, les onze pièges du GDD 1, quinze emplacements. Un robot court le parcours avant d'accepter un piège : si c'est infaisable, le piège glisse à un autre emplacement. Chaque quartier a sa mécanique : cordes qui font rebondir, caisses qui tanguent, lianes, vent. L'arête va à la tête de celui qui piège le plus.
+- **Chat Perché** : toute la course tient sur un écran, sur trois étages de toits, pour que personne ne sorte de l'image. Quatre manches au lieu de cinq, les onze pièges du GDD 1, quinze emplacements. Un robot court le parcours avant d'accepter un piège : si c'est infaisable, le piège glisse à un autre emplacement. Chaque quartier a sa mécanique : cordes qui font rebondir, caisses qui tanguent, lianes, vent. L'arête va à la tête de celui qui piège le plus. Chaque quartier a son horizon (ville, port, palmiers, orage), chaque couleur son miaulement et sa façon de tomber. La fumée cache les pièges pendant deux secondes et demie, jamais les chats. Laissés de côté : Nuit blanche et l'héritage, parce que le GDD 4 a son propre mode solo.
 - **Enchères aveugles** : pour chaque boîte, une personne a vu le contenu. Elle peut le dire, ou mentir.
 - **Sur le front** : à la fin de son tour, celui qui devinait cherche le menteur.
 - **Cache-tél** : deux manches, et celui qui cache choisit quand son téléphone se tait.
@@ -61,3 +61,16 @@ Le GDD laisse des points ouverts. Voici ce qui a été décidé, et pourquoi.
 ## Ce qui n'a pas pu être vérifié ici
 
 Les tests font tourner le vrai client et le vrai serveur, mais dans une page simulée. Aucun navigateur réel n'était disponible. La pile Docker complète (jeu, PostgreSQL, Caddy en HTTPS) a été lancée et jouée à cinq, redémarrage compris. Il reste à essayer sur de vrais téléphones : la fluidité, les capteurs, le volume des sons, et l'alignement des écrans sur une vraie table.
+
+## Lisibilité
+
+- En mode Table, l'écran entier prend la couleur de son propriétaire : le décor est repeint dans ses tons, le bord porte son motif. Trois jeux font exception exprès : Bonneteau (tous les écrans doivent se ressembler), Puzzle éclaté (l'image) et Bataille de peinture (la toile).
+- Aucun texte sous 14 unités sur un téléphone ni sous 18 sur le grand écran, sauf un nom trop long pour sa case. `npx tsx tests/textes.ts` passe les 45 jeux et la soirée dans les trois langues et liste les textes trop petits, superposés ou coupés.
+- Les ronds, les traits et les flèches se dessinent en escaliers de deux unités : plus de bords flous.
+
+## Ouvert à des inconnus
+
+- Par adresse et par minute : 90 entrées ou ouvertures de salon, 120 appels d'API. 300 salons au plus, 24 connexions par salon, 120 messages par seconde, 4 Ko par message.
+- Les photos sont de vrais JPEG, 200 Ko et 1024 points de côté au plus, gardés en mémoire et effacés à la fin.
+- Les dessins de l'atelier s'écrivent au plus une fois par seconde et demie.
+- Le verdict du procès part cinq secondes avant que le nom s'affiche. Un curieux qui lit le réseau le saurait donc un peu avant tout le monde, une fois les votes clos.

@@ -78,7 +78,7 @@ export class Salon {
   photos = new Map<string, { de: string; d: Uint8Array }>();
   photo(jeton: string, d: Uint8Array | null) {
     const p = jeton && this.joueurs.find(x => x.jeton === jeton && !x.robot); if (!p || this.phase === 'fin') return false; for (const [k, v] of this.photos) if (v.de === p.id) this.photos.delete(k);
-    if (!d) return true; if (d.length > 200_000 || d[0] !== 0xff || d[1] !== 0xd8 || d[2] !== 0xff) return false; this.photos.set('p' + randomBytes(12).toString('hex'), { de: p.id, d }); return true;
+    if (!d) return true; if (!photoSure(d)) return false; this.photos.set('p' + randomBytes(12).toString('hex'), { de: p.id, d }); return true;
   }
   retire(p: P) {
     for (const [k, v] of this.photos) if (v.de === p.id) this.photos.delete(k);
@@ -334,18 +334,18 @@ export class Salon {
         if (Number.isInteger(m.danse) && m.danse >= 0 && m.danse <= Math.min(4, 1 + nv)) p.danse = m.danse;
         if (typeof m.batterie === 'number') p.batterie = m.batterie; if (typeof m.permis === 'boolean') p.permis = m.permis; return;
       }
-      case 'danse': { const q = this.joueurs.find(x => x.id === m.id) ?? p; this.tous({ s: 'saut' }); (q as any).saute = this.temps; return; }
-      case 'tonton': if (hote) { const nv = this.groupe.soirees.length; if (Number.isInteger(m.antenne)) this.groupe.tonton.antenne = Math.max(0, Math.min(3, nv, m.antenne)); if (Number.isInteger(m.moustache)) this.groupe.tonton.moustache = Math.max(0, Math.min(3, nv, m.moustache)); this.store?.garde(this.groupe).catch(() => {}); } return;
-      case 'atelier': if (['taupe', 'crepe', 'mouton'].includes(m.q) && typeof m.px === 'string' && /^[0-9a-g.]{576}$/.test(m.px)) { this.groupe.dessins[m.q] = m.px; this.store?.garde(this.groupe).catch(() => {}); } else if (m.px === null) { delete this.groupe.dessins[m.q]; this.store?.garde(this.groupe).catch(() => {}); } return;
+      case 'danse': { const q = this.joueurs.find(x => x.id === m.id) ?? p; if (this.temps - ((q as any).saute ?? -1e9) < 250) return; this.tous({ s: 'saut' }); (q as any).saute = this.temps; return; }
+      case 'tonton': if (hote) { const nv = this.groupe.soirees.length; if (Number.isInteger(m.antenne)) this.groupe.tonton.antenne = Math.max(0, Math.min(3, nv, m.antenne)); if (Number.isInteger(m.moustache)) this.groupe.tonton.moustache = Math.max(0, Math.min(3, nv, m.moustache)); this.aGarder ||= this.temps + 1500; } return;
+      case 'atelier': if (['taupe', 'crepe', 'mouton'].includes(m.q) && typeof m.px === 'string' && /^[0-9a-g.]{576}$/.test(m.px)) { this.groupe.dessins[m.q] = m.px; this.aGarder ||= this.temps + 1500; } else if (m.px === null && typeof m.q === 'string') { delete this.groupe.dessins[m.q]; this.aGarder ||= this.temps + 1500; } return;
       case 'hote': if (hote && this.joueurs.some(x => x.id === m.id && !x.robot)) this.hote = m.id; return;
       case 'vire': if (hote && this.phase === 'salon') { const q = this.joueurs.find(x => x.id === m.id); if (q && q !== p) this.joueurs = this.joueurs.filter(x => x !== q); this.renum(); } return;
       case 'robot': if (hote && this.phase === 'salon') this.ajouteRobot(['Bzzt', 'Grille-pain', 'Minitel', 'Cafetière', 'Radiateur', 'Mixeur', 'Fer à friser'].find(n => !this.joueurs.some(x => x.nom === n)) ?? 'Robot'); return;
       case 'lance': if (hote && (this.phase === 'salon' || this.phase === 'fin')) this.lance(); return;
-      case 'echauffe': if (hote && this.phase === 'salon' && META[m.id] && this.joueurs.length >= META[m.id].min && this.joueurs.length <= META[m.id].max) { this.echauffement = true; this.choisit(m.id); } return;
-      case 'solo': if (this.phase === 'salon' && this.joueurs.length === 1 && m.o && ['record', 'robots', 'defi', 'un'].includes(m.o.type)) this.lanceSolo(m.o); return;
+      case 'echauffe': if (hote && this.phase === 'salon' && Object.hasOwn(META, String(m.id)) && this.joueurs.length >= META[m.id].min && this.joueurs.length <= META[m.id].max) { this.echauffement = true; this.choisit(m.id); } return;
+      case 'solo': if (this.phase === 'salon' && this.joueurs.length === 1 && m.o && ['record', 'robots', 'defi', 'un'].includes(m.o.type)) this.lanceSolo({ type: m.o.type, jeu: Object.hasOwn(META, String(m.o.jeu)) ? String(m.o.jeu) : undefined, jour: /^\d{4}-\d\d-\d\d$/.test(String(m.o.jour)) && Math.abs(Date.parse(m.o.jour) - Date.now()) < 2 * 864e5 ? String(m.o.jour) : new Date().toISOString().slice(0, 10), n: Number.isInteger(m.o.n) ? m.o.n : 4 } as SoloOpt); return;
       case 'solosuite': if (this.phase === 'solofin' && this.solo) { if (this.res.suite && !m.rejoue) { this.solo.etape++; this.choisit(this.solo.jeux[this.solo.etape]); } else { if (this.solo.type === 'defi') { this.solo.etape = 0; this.solo.pts = []; } else this.solo.pts = []; this.choisit(this.solo.jeux[0]); } } return;
       case 'revanche': if (this.phase === 'fin') { this.prets.add(p.id); if (hote || this.prets.size >= Math.ceil(this.humains.length / 2)) this.lance(); } return;
-      case 'rejoue': if (this.phase === 'fin' && hote && META[m.id]) { this.echauffement = true; this.choisit(m.id); } return;
+      case 'rejoue': if (this.phase === 'fin' && hote && Object.hasOwn(META, String(m.id)) && this.joueurs.length >= META[m.id].min && this.joueurs.length <= META[m.id].max) { this.echauffement = true; this.choisit(m.id); } return;
       case 'salon': if (hote) { this.jeu = null; this.pause = null; this.echauffement = false; this.phaseA('salon'); this.joueurs = this.joueurs.filter(x => x.co); this.renum(); this.dit('accueil'); } return;
       case 'vote': if (this.phase === 'vote' && this.props.includes(m.id)) this.votes[p.id] = m.id; return;
       case 'etoile': if (this.phase === 'vote' && p === this.traitre && this.mission === 6 && this.props.includes(m.id)) this.etoile = m.id; return;
@@ -393,8 +393,11 @@ export class Salon {
   }
 
   // ───────────── horloge ─────────────
+  /** Les dessins et la moustache s'écrivent au plus une fois par seconde et demie, quoi que fassent les doigts. */
+  private aGarder = 0;
+  sauve() { if (this.aGarder) { this.aGarder = 0; this.store?.garde(this.groupe).catch(() => {}); } }
   tick(dt: number) {
-    this.temps += dt;
+    this.temps += dt; if (this.aGarder && this.temps > this.aGarder) this.sauve();
     if (this.pause) {
       this.pe += this.pe ? dt : 0;
       if (this.pause.raison === 'deco' && this.temps - this.pause.t > 20000 && this.humains.length) { const p = this.joueurs.find(x => x.id === this.pause!.par); this.pause = null; if (p && this.jeu) { const s = this.sieges.indexOf(p); if (s >= 0) this.jeu.parti(s); } }
@@ -493,4 +496,14 @@ export class Salon {
   }
   /** Renvoie tout au prochain paquet (après une reconnexion). */
   oublie(cid: string) { const c = this.clients.get(cid); if (c) { c.der = {}; c.derV = {}; c.aV = false; } }
+}
+/** Une vraie photo JPEG, petite en octets et en pixels : une image de 65 000 points de côté figerait les téléphones. */
+export function photoSure(d: Uint8Array) {
+  if (d.length > 200_000 || d.length < 100 || d[0] !== 0xff || d[1] !== 0xd8) return false;
+  for (let i = 2; i + 9 < d.length;) {
+    if (d[i] !== 0xff) return false; const m = d[i + 1]; if (m === 0xff) { i++; continue; }
+    if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) { const h = d[i + 5] << 8 | d[i + 6], w = d[i + 7] << 8 | d[i + 8]; return w > 0 && h > 0 && w <= 1024 && h <= 1024; }
+    if (m === 0xda || m === 0xd9) return false; i += 2 + (d[i + 2] << 8 | d[i + 3]);
+  }
+  return false;
 }

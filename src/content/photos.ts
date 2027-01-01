@@ -44,7 +44,7 @@ tr_linge|Du linge qui sèche|Drying laundry|غسيل يجف
 cup|Une tasse de thé|A cup of tea|فنجان شاي
 run_roux|Un chat qui court|A running cat|قط يركض
 cat_kahla|Un chat noir|A black cat|قط أسود
-pn_miel|Un pion de miel|A honey pawn|قرص عسل
+pn_miel|Une planète dorée|A golden planet|كوكب ذهبي
 h_mamie|Mamie Cadran|Granny Dial|الجدة كادران
 h_fax|L’Inspecteur Fax|Inspector Fax|المفتش فاكس
 h_bip|Cousin Bip|Cousin Beep|ابن العم بيب

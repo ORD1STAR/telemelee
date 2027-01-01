@@ -16,7 +16,7 @@ let ko = 0; const ok = (n: string, b: boolean, d = '') => { if (!b) ko++; consol
 for (let i = 0; i < 60; i++) { try { if ((await fetch(U + '/sante')).ok) break; } catch { /* démarre */ } await dors(100); }
 
 // 1. Un groupe qui existe déjà, rouvert par tout le monde au même instant.
-const C = [...Array(N)].map(() => new Net(U)), J = C.map((_, i) => ({ code, jeton: 'j' + i, nom: 'Joueur ' + i, langue: ['fr', 'ar', 'en'][i % 3] })); const E = new Net(U);
+const C = [...Array(N)].map(() => new Net(U)), J = C.map((_, i) => ({ code, jeton: 'jeton-essai-' + i, nom: 'Joueur ' + i, langue: ['fr', 'ar', 'en'][i % 3] })); const E = new Net(U);
 const res = await Promise.all([...C.map((c, i) => c.entre(J[i])), E.entre({ code, ecran: true })]); await dors(600);
 ok('tous entrent', res.every(Boolean)); ok('dans le même salon', new Set([...C, E].map(c => c.room?.roomId)).size === 1, code); ok('tous visibles', C[0].S.js?.length === N, `${C[0].S.js?.length}`);
 

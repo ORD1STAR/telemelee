@@ -31,12 +31,12 @@ const SUP: Partie[][] = [['mains'], ['cloche'], ['choeur'], ['melodie']];
 export const partiesDe = (i: number, n: number): Partie[] => (n <= 4 ? PARTIES[Math.max(1, n)][i] : i < 4 ? [PARTIES[4][i][0]] : SUP[i - 4]) ?? ['batterie'];
 
 /** Volume de chaque bruit, réglé à la mesure pour un haut-parleur de téléphone (voir tests/son.ts petit). */
-const NIVEAUX: Record<string, number> = { boum: 0.74, meche: 2.26, fax: 4.27, rideau: 3.05, pouf: 3.13, reveil: 2.19, carte: 2.24, train: 2.40, tic: 1.53, the: 1.66, eau: 1.82, fanfare: 2.66, clic: 1.17, huees: 2.09, rate: 1.64, gorgee: 1.64, pose: 1.50, crepe: 1.46, faux: 1.68, bip: 1.50, renverse: 1.45, mouton: 1.45, generique: 1.70, bravo: 1.68, coupe: 1.26, choc: 1.32, juste: 1.26, victoire: 1.41, alarme: 1.23, gong: 1.24, avale: 0.64, arrivee7: 0.65 };
+const NIVEAUX: Record<string, number> = { boum: 0.66, meche: 2.26, fax: 4.27, rideau: 3.05, pouf: 3.13, reveil: 2.19, carte: 2.24, train: 2.40, tic: 1.53, the: 1.66, eau: 1.82, fanfare: 2.66, clic: 1.17, huees: 2.09, rate: 1.64, gorgee: 1.64, pose: 1.50, crepe: 1.46, faux: 1.68, bip: 1.50, renverse: 1.45, mouton: 1.45, generique: 1.70, bravo: 1.68, coupe: 1.26, choc: 1.32, juste: 1.26, victoire: 1.41, alarme: 1.23, gong: 1.24, avale: 0.64, arrivee7: 0.65 };
 /** Seule sur un téléphone, une partie discrète doit quand même s'entendre. */
 const SEULE: Partial<Record<Partie, number>> = { batterie: 1.25, guitare: 2, cuivres: 1.9, mains: 2, melodie: 1.15 };
 
 export class Son {
-  c: AudioContext | null = null; sortie!: GainNode; mus!: GainNode; bruits!: GainNode; muet = false; volM = 0.5; volS = 0.9; private bruit!: AudioBuffer; private boucle: any = null;
+  c: AudioContext | null = null; sortie!: GainNode; mus!: GainNode; bruits!: GainNode; muet = false; volM = 0.43; volS = 0.9; private bruit!: AudioBuffer; private boucle: any = null;
   morceau = ''; private pas = 0; private prochain = 0; private parties: Partie[] | null = null; private tempo = 1; private arret = false; private motif: number[] = []; private double = false; horloge: () => number = () => performance.now(); private debut = 0; private lancers = 0;
   constructor() { try { this.muet = localStorage.getItem('tm-muet') === '1'; } catch { /* privé */ } }
   /** Doit être appelé dans un geste : les navigateurs l'exigent. */
@@ -94,7 +94,7 @@ export class Son {
     if (on('melodie')) { const m = this.motif[p % this.motif.length]; if (m !== 99 && m !== undefined) { let l = 1; while (l < 4 && this.motif[(p + l) % this.motif.length] === 99) l++; this.joue('melodie', '', t, N(m + (i % 8 === 0 ? 0 : 0), 2), 1, s.lead, dur * l * 0.92); } }
   }
   /** Note d'instrument pour L'orchestre : 0 à 7. */
-  instrument(i: number, n: number, faux = false) { if (!this.c) return; const t = this.c.currentTime, P: [Partie, string, Style['lead']][] = [['batterie', 'k', 'pulse'], ['basse', '', 'pulse'], ['melodie', '', 'corde'], ['cuivres', '', 'cuivre'], ['mains', '', 'pulse'], ['cloche', '', 'pulse'], ['choeur', '', 'pulse'], ['melodie', '', 'celesta']]; const [p, q, l] = P[i % 8], deg = [0, 2, 4, 5, 7, 9, 12][n % 7] + (faux ? 1 : 0), D = this.mus; this.mus = this.bruits; this.joue(p, i === 0 ? (n % 2 ? 's' : 'k') : q, t, (i === 1 ? 36 : 60) + deg, 1.2, l, i === 6 ? 0.6 : 0.3); if (faux) this.osc('sawtooth', 90, t, 0.18, 0.2, { f1: 60, lp: 600 }); this.mus = D; }
+  instrument(i: number, n: number, faux = false) { if (!this.c) return; const t = this.c.currentTime, P: [Partie, string, Style['lead']][] = [['batterie', 'k', 'pulse'], ['basse', '', 'pulse'], ['melodie', '', 'corde'], ['cuivres', '', 'cuivre'], ['mains', '', 'pulse'], ['cloche', '', 'pulse'], ['choeur', '', 'pulse'], ['melodie', '', 'celesta']]; const [p, q, l] = P[i % 8], deg = [0, 2, 4, 5, 7, 9, 12][n % 7] + (faux ? 1 : 0), D = this.mus; this.mus = this.bruits; this.joue(p, i === 0 ? (n % 2 ? 's' : 'k') : q, t, (i === 1 ? 36 : 60) + deg, i === 0 ? 0.72 : 1.2, l, i === 6 ? 0.6 : 0.3); if (faux) this.osc('sawtooth', 90, t, 0.18, 0.2, { f1: 60, lp: 600 }); this.mus = D; }
 
   // ───────── bruitages ─────────
   bruitage(n: string, v = 1) {

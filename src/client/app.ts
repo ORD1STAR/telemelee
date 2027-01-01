@@ -27,7 +27,7 @@ export class App {
   constructor(public url: string, langue?: string) {
     this.net = new Net(url); this.son.horloge = () => this.net.now; const L = (langue ?? (typeof navigator !== 'undefined' ? navigator.language : 'fr')).slice(0, 2);
     try { const p = JSON.parse(localStorage.getItem('tm-prefs') ?? '{}'); Object.assign(this.prefs, { lang: L === 'ar' ? 'ar' : L === 'fr' ? 'fr' : 'en' }, p); } catch { /* mémoire fermée */ }
-    if (!this.prefs.jeton) this.prefs.jeton = Array.from({ length: 24 }, () => 'abcdefghijkmnpqrstuvwxyz23456789'[Math.floor(Math.random() * 32)]).join(''); this.garde(); this.g.lang = this.prefs.lang;
+    if (!this.prefs.jeton) this.prefs.jeton = Array.from(crypto.getRandomValues(new Uint8Array(24)), v => 'abcdefghijkmnpqrstuvwxyz23456789'[v % 32]).join(''); this.garde(); this.g.lang = this.prefs.lang;
     const m = location.pathname.match(/^\/([A-Za-z]{4})$/); if (m) { this.code0 = m[1].toUpperCase(); this.va('entrer'); }
     this.g.calme = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   }

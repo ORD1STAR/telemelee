@@ -29,7 +29,7 @@ const N = `
 27|Combien de jours met la Lune pour faire le tour de la Terre, arrondi vers le bas ?|How many days does the Moon take to go around Earth, rounded down?|كم يوما يستغرق القمر ليدور حول الأرض، بعد إسقاط الكسور؟
 300000|Quelle distance fait la lumière en une seconde, en km, arrondie ?|How far does light travel in one second, in km, rounded?|كم كيلومترا يقطع الضوء في ثانية واحدة تقريبا؟
 32|Combien de dents a un adulte avec ses dents de sagesse ?|How many teeth does an adult have, wisdom teeth included?|كم سنا للبالغ مع أضراس العقل؟
-33|Combien de tours par minute fait un grand disque vinyle, arrondi ?|How many turns a minute does an LP make, rounded?|كم دورة في الدقيقة يدور أسطوانة الفينيل الكبيرة تقريبا؟
+33|Combien de tours par minute fait un grand disque vinyle, arrondi ?|How many turns a minute does an LP make, rounded?|كم دورة في الدقيقة تدور أسطوانة الفينيل الكبيرة تقريبا؟
 2016|En quelle année Pokémon Go est-il sorti ?|In which year did Pokémon Go come out?|في أي سنة صدرت لعبة بوكيمون غو؟
 999|Quel est le plus grand nombre à trois chiffres ?|What is the largest three-digit number?|ما أكبر عدد من ثلاثة أرقام؟
 480|Combien de minutes dans une nuit de huit heures ?|How many minutes are in an eight-hour night?|كم دقيقة في ليلة من ثماني ساعات؟

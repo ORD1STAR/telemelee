@@ -11,7 +11,7 @@ import { ouverts, SalonRoom, store } from './room.ts';
 
 const port = Number(process.env.PORT ?? 2567), app = express();
 app.disable('x-powered-by');
-app.use((_q, r, n) => { r.setHeader('X-Content-Type-Options', 'nosniff'); r.setHeader('Referrer-Policy', 'no-referrer'); r.setHeader('Permissions-Policy', 'accelerometer=(self), gyroscope=(self), microphone=(self), screen-wake-lock=(self), fullscreen=(self)'); n(); });
+app.use((_q, r, n) => { r.setHeader('X-Content-Type-Options', 'nosniff'); r.setHeader('Referrer-Policy', 'no-referrer'); r.setHeader('Permissions-Policy', 'accelerometer=(self), gyroscope=(self), microphone=(self), screen-wake-lock=(self), fullscreen=(self)'); r.setHeader('X-Frame-Options', 'SAMEORIGIN'); n(); });
 app.set('trust proxy', 'loopback, uniquelocal');
 /** Les codes n'ont que quatre lettres : on empêche de les essayer tous. */
 const appels = new Map<string, number>(); setInterval(() => appels.clear(), 60000).unref();
