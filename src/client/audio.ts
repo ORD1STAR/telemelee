@@ -30,6 +30,11 @@ const PARTIES: Record<number, Partie[][]> = {
 const SUP: Partie[][] = [['mains'], ['cloche'], ['choeur'], ['melodie']];
 export const partiesDe = (i: number, n: number): Partie[] => (n <= 4 ? PARTIES[Math.max(1, n)][i] : i < 4 ? [PARTIES[4][i][0]] : SUP[i - 4]) ?? ['batterie'];
 
+/** Volume de chaque bruit, réglé à la mesure pour un haut-parleur de téléphone (voir tests/son.ts petit). */
+const NIVEAUX: Record<string, number> = { boum: 0.74, meche: 2.26, fax: 4.27, rideau: 3.05, pouf: 3.13, reveil: 2.19, carte: 2.24, train: 2.40, tic: 1.53, the: 1.66, eau: 1.82, fanfare: 2.66, clic: 1.17, huees: 2.09, rate: 1.64, gorgee: 1.64, pose: 1.50, crepe: 1.46, faux: 1.68, bip: 1.50, renverse: 1.45, mouton: 1.45, generique: 1.70, bravo: 1.68, coupe: 1.26, choc: 1.32, juste: 1.26, victoire: 1.41, alarme: 1.23, gong: 1.24, avale: 0.64, arrivee7: 0.65 };
+/** Seule sur un téléphone, une partie discrète doit quand même s'entendre. */
+const SEULE: Partial<Record<Partie, number>> = { batterie: 1.25, guitare: 2, cuivres: 1.9, mains: 2, melodie: 1.15 };
+
 export class Son {
   c: AudioContext | null = null; sortie!: GainNode; mus!: GainNode; bruits!: GainNode; muet = false; volM = 0.5; volS = 0.9; private bruit!: AudioBuffer; private boucle: any = null;
   morceau = ''; private pas = 0; private prochain = 0; private parties: Partie[] | null = null; private tempo = 1; private arret = false; private motif: number[] = []; private double = false; horloge: () => number = () => performance.now(); private debut = 0; private lancers = 0;
@@ -52,8 +57,8 @@ export class Son {
   private souffle(t: number, d: number, v: number, o: { type?: BiquadFilterType; f?: number; f1?: number; q?: number; dest?: AudioNode; a?: number } = {}) { const c = this.c!, s = c.createBufferSource(), g = c.createGain(), l = c.createBiquadFilter(); s.buffer = this.bruit; s.loop = true; l.type = o.type ?? 'highpass'; l.frequency.setValueAtTime(o.f ?? 6000, t); if (o.f1) l.frequency.exponentialRampToValueAtTime(o.f1, t + d); l.Q.value = o.q ?? 0.8; g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + (o.a ?? 0.002)); g.gain.exponentialRampToValueAtTime(0.0008, t + d); s.connect(l); l.connect(g); g.connect(o.dest ?? this.bruits); s.start(t, Math.random()); s.stop(t + d + 0.03); }
   private hz = (m: number) => 440 * 2 ** ((m - 69) / 12);
   private joue(p: Partie, quoi: string, t: number, m = 60, v = 1, lead: Style['lead'] = 'pulse', d = 0.2) {
-    const D = this.mus; switch (p) {
-      case 'batterie': if (quoi === 'k') this.osc('sine', 150, t, 0.16, 0.9 * v, { f1: 42, dest: D }); else if (quoi === 's') { this.souffle(t, 0.13, 0.35 * v, { type: 'bandpass', f: 1900, q: 0.6, dest: D }); this.osc('triangle', 210, t, 0.08, 0.3 * v, { f1: 130, dest: D }); } else this.souffle(t, quoi === 'o' ? 0.12 : 0.035, 0.13 * v, { f: 8500, dest: D }); break;
+    const D = this.mus; if (this.parties && this.parties.length === 1) v *= SEULE[p] ?? 1; switch (p) {
+      case 'batterie': if (quoi === 'k') { this.osc('sine', 150, t, 0.16, 0.9 * v, { f1: 42, dest: D }); this.osc('triangle', 900, t, 0.035, 0.3 * v, { f1: 260, dest: D }); } else if (quoi === 's') { this.souffle(t, 0.13, 0.35 * v, { type: 'bandpass', f: 1900, q: 0.6, dest: D }); this.osc('triangle', 210, t, 0.08, 0.3 * v, { f1: 130, dest: D }); } else this.souffle(t, quoi === 'o' ? 0.12 : 0.035, 0.13 * v, { f: 8500, dest: D }); break;
       case 'basse': this.osc('sawtooth', this.hz(m), t, d, 0.36 * v, { lp: 1500, lp1: 220, q: 6, dest: D }); this.osc('square', this.hz(m), t, d * 0.9, 0.12 * v, { lp: 500, dest: D }); break;
       case 'guitare': for (const x of [0, 4, 7]) this.osc('square', this.hz(m + x), t, 0.07, 0.055 * v, { hp: 700, lp: 3500, dest: D }); break;
       case 'cuivres': for (const x of [0, 4, 7]) for (const e of [-7, 7]) this.osc('sawtooth', this.hz(m + x), t, d, 0.045 * v, { a: 0.02, lp: 700, lp1: 2600, det: e, dest: D }); break;
@@ -93,6 +98,10 @@ export class Son {
 
   // ───────── bruitages ─────────
   bruitage(n: string, v = 1) {
+    const k = NIVEAUX[n]; if (!k || !this.c || this.c.state !== 'running') return this.fait(n, v);
+    const B = this.bruits, G = this.c.createGain(); G.gain.value = k; G.connect(B); this.bruits = G; try { this.fait(n, v); } finally { this.bruits = B; }
+  }
+  private fait(n: string, v: number) {
     if (!this.c || this.c.state !== 'running') return; const t = this.c.currentTime + 0.001, o = this.osc.bind(this), b = this.souffle.bind(this), h = this.hz;
     if (n.startsWith('arrivee')) { const i = +n.slice(7) || 0, m = [55, 59, 62, 65, 67, 71, 74, 79][i % 8]; o('triangle', h(m), t, 0.9, 0.35); o('square', h(m + 12), t, 0.25, 0.08, { lp: 3000 }); if (i === 7) [55, 59, 62, 65, 67, 71, 74, 79].forEach((x, k) => o('triangle', h(x), t + 0.35 + k * 0.02, 1.6, 0.14)); return; }
     switch (n) {
@@ -103,11 +112,11 @@ export class Son {
       case 'rate': o('sawtooth', 160, t, 0.28, 0.22, { f1: 70, lp: 900 }); break;
       case 'faux': o('sawtooth', 196, t, 0.16, 0.2, { lp: 1200 }); o('sawtooth', 185, t + 0.15, 0.3, 0.22, { lp: 1000 }); break;
       case 'juste': [76, 80, 83].forEach((m, i) => o('square', h(m), t + i * 0.07, 0.18, 0.12)); break;
-      case 'gong': o('sine', 98, t, 2.4, 0.5); o('sine', 147, t, 1.9, 0.25); o('triangle', 233, t, 1.4, 0.16); b(t, 1.2, 0.14, { type: 'bandpass', f: 700, f1: 200 }); break;
+      case 'gong': o('triangle', 523, t, 1.1, 0.12); o('triangle', 698, t, 0.8, 0.07); o('sine', 98, t, 2.4, 0.5); o('sine', 147, t, 1.9, 0.25); o('triangle', 233, t, 1.4, 0.16); b(t, 1.2, 0.14, { type: 'bandpass', f: 700, f1: 200 }); break;
       case 'echange': o('sine', 400, t, 0.18, 0.25, { f1: 900 }); o('sine', 900, t + 0.18, 0.2, 0.25, { f1: 400 }); break;
       case 'saut': o('sine', 300, t, 0.2, 0.3, { f1: 760 }); break;
       case 'lance': o('sine', 420, t, 0.34, 0.22, { f1: 880 }); b(t, 0.3, 0.07, { type: 'bandpass', f: 900, f1: 2400 }); break;
-      case 'pose': o('sine', 180, t, 0.1, 0.4, { f1: 90 }); break;
+      case 'pose': o('sine', 180, t, 0.1, 0.4, { f1: 90 }); o('triangle', 620, t, 0.06, 0.22, { f1: 380 }); break;
       case 'boum': b(t, 0.9, 0.8, { type: 'lowpass', f: 2400, f1: 90 }); o('sine', 110, t, 0.7, 0.9, { f1: 28 }); o('square', 60, t, 0.35, 0.25, { f1: 30 }); break;
       case 'meche': b(t, 0.06, 0.05, { f: 5000 }); break;
       case 'tic': o('square', 1100, t, 0.03, 0.1); break;
@@ -126,12 +135,12 @@ export class Son {
       case 'sifflet': o('square', 740, t, 0.5, 0.08); o('square', 932, t, 0.5, 0.08); break;
       case 'marteau': for (const d of [0, 0.22]) { o('sine', 300, t + d, 0.1, 0.6, { f1: 110 }); b(t + d, 0.05, 0.3, { type: 'bandpass', f: 1500 }); } break;
       case 'reveil': for (let i = 0; i < 6; i++) o('square', i % 2 ? 1568 : 1319, t + i * 0.06, 0.05, 0.06 * v); break;
-      case 'choc': o('sine', 190, t, 0.16, 0.7, { f1: 60 }); b(t, 0.07, 0.3, { type: 'bandpass', f: 900 }); break;
+      case 'choc': o('square', 520, t, 0.05, 0.1, { f1: 200 }); o('sine', 190, t, 0.16, 0.7, { f1: 60 }); b(t, 0.07, 0.3, { type: 'bandpass', f: 900 }); break;
       case 'avale': o('sine', 500, t, 0.7, 0.35, { f1: 40 }); break;
       case 'tir': b(t, 0.14, 0.5, { type: 'lowpass', f: 3500, f1: 300 }); o('square', 300, t, 0.09, 0.2, { f1: 60 }); break;
       case 'klaxon': o('square', 311, t, 0.24, 0.13, { lp: 1800 }); o('square', 392, t, 0.24, 0.13, { lp: 1800 }); break;
       case 'the': for (let i = 0; i < 5; i++) o('sine', 700 + i * 60, t + i * 0.05, 0.05, 0.1, { f1: 900 + i * 90 }); break;
-      case 'gorgee': for (let i = 0; i < 3; i++) o('sine', 220, t + i * 0.16, 0.1, 0.35, { f1: 130 }); break;
+      case 'gorgee': for (let i = 0; i < 3; i++) { o('sine', 220, t + i * 0.16, 0.1, 0.35, { f1: 130 }); o('triangle', 560, t + i * 0.16, 0.08, 0.14, { f1: 420 }); } break;
       case 'renverse': b(t, 0.3, 0.25, { type: 'bandpass', f: 1400, f1: 500 }); o('sine', 1900, t, 0.15, 0.1); break;
       case 'fax': for (let i = 0; i < 9; i++) { b(t + i * 0.13, 0.09, 0.13, { type: 'bandpass', f: 1700 + (i % 3) * 500, q: 5 }); o('square', 1000 + (i % 4) * 160, t + i * 0.13, 0.05, 0.03); } break;
       case 'fanfare': [[67, 0], [67, 0.11], [67, 0.22], [72, 0.33], [71, 0.55], [72, 0.66], [76, 0.77]].forEach(([m, d]) => { for (const e of [0, 4, 7]) o('sawtooth', h(m + e - 12), t + d, 0.2, 0.06, { a: 0.01, lp: 1000, lp1: 3000 }); }); break;
