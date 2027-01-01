@@ -103,7 +103,7 @@ export function marches(g: G, L: { c: number; ch?: number; cq?: number; da?: num
   });
 }
 /** Rangs d'une partie, à partir des points gagnés. */
-export const rangs = <T>(L: T[], v: (q: T) => number) => L.map(q => ({ q, rang: 1 + new Set(L.map(v).filter(x => x > v(q))).size }));
+export const rangs = <T>(L: T[], v: (q: T) => number) => L.map(q => ({ q, rang: 1 + L.filter(x => v(x) > v(q)).length }));
 
 /** Le box des accusés, devant les personnages. */
 export function box(g: G, x: number, y: number, w: number, h: number) { g.boite(x, y, w, h, '#6a3820', { n: 2, clair: '#a8703a' }); for (let k = 10; k < w - 20; k += 44) g.cadreR(x + k, y + 9, 34, h - 16, '#4a2412', 2); g.rect(x - 8, y - 6, w + 16, 9, PAL.encre); g.rect(x - 6, y - 4, w + 12, 5, '#c8904e'); }
