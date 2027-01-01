@@ -70,7 +70,7 @@ export class G {
   private police(o: TxtO, s: string) { const f = o.f ?? 'corps', sz = o.s ?? 16; const ar = AR.test(s); const taille = ar && f === 'logo' ? sz * 1.35 : ar && f === 'titre' ? sz * 1.02 : sz; return { css: `${f === 'corps' ? (o.gras === false ? '500' : '600') : ar ? '700' : '400'} ${taille.toFixed(2)}px ${POLICE[f]}`, t: taille, ar }; }
   mesure(s: string, o: TxtO) { const c = this.ctx; c.save(); c.font = this.police(o, s).css; const w = c.measureText(s).width; c.restore(); return w; }
   coupe(s: string, o: TxtO, m: number): string[] {
-    const out: string[] = []; for (const par of s.split('\n')) { let l = ''; for (const mot of par.split(' ')) { const e = l ? l + ' ' + mot : mot; if (l && this.mesure(e, o) > m) { out.push(l); l = mot; } else l = e; } out.push(l); } return out;
+    const out: string[] = []; for (const par of s.split('\n')) { let l = ''; for (const mot of par.replace(/ (?=[?!:;»])/g, '\u00a0').replace(/« /g, '«\u00a0').split(' ')) { const e = l ? l + ' ' + mot : mot; if (l && this.mesure(e, o) > m) { out.push(l); l = mot; } else l = e; } out.push(l); } return out;
   }
   /** Écrit un texte. Renvoie la hauteur occupée. `m` : largeur maxi, `l` : lignes maxi (le texte rétrécit s'il le faut). */
   txt(t: T3 | string, x: number, y: number, o: TxtO = {}): number {
