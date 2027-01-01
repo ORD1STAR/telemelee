@@ -2,6 +2,12 @@
 
 45 mini-jeux pour 2 à 8 joueurs, avec vos téléphones pour seules manettes. On les pose sur la table comme des dominos, on les garde en main, ou on regarde un grand écran. Rien à installer, aucun compte : on ouvre un salon, on scanne le code, on joue.
 
+![Le salon sur grand écran et sur trois téléphones](docs/images/salon.png)
+
+![La Taupe, quatre téléphones posés sur la table](docs/images/taupe.png)
+
+![Thé Noir, la table à l'écran et les tasses sur les téléphones](docs/images/the-noir.png)
+
 Le document de conception est dans [docs/Telemelee-GDD.pdf](docs/Telemelee-GDD.pdf). Les choix faits pendant la fabrication sont dans [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Jouer chez soi

@@ -2,7 +2,7 @@
 import { Salon } from '../src/server/salon.ts';
 import { Appareil, TAILLES } from './appareil.ts';
 import { VUES } from '../src/client/registre.ts';
-export const NOMS = ['Amine', 'Lina', 'Yanis', 'Sara', 'Nour', 'Rayan', 'Inès', 'Karim'];
+export const NOMS = ['Adam', 'Lina', 'Yanis', 'Sara', 'Nour', 'Rayan', 'Inès', 'Karim'];
 export class Banc {
   s: Salon; t: Appareil[] = []; e: Appareil | null = null; cid = new Map<Appareil, string>();
   constructor(public n: number, o: { ecran?: boolean; langues?: string[]; tailles?: any[]; seed?: any; robots?: boolean } = {}) {
