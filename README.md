@@ -8,6 +8,10 @@
 
 ![Thé Noir, la table à l'écran et les tasses sur les téléphones](docs/images/the-noir.png)
 
+![Le procès : l'Inspecteur Fax révèle le traître](docs/images/revelation.png)
+
+![La fin de soirée, le podium à trois marches](docs/images/podium.png)
+
 Le document de conception est dans [docs/Telemelee-GDD.pdf](docs/Telemelee-GDD.pdf). Les choix faits pendant la fabrication sont dans [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Jouer chez soi
@@ -64,6 +68,7 @@ Sans Docker, derrière un serveur web déjà en place : `npm ci && npm run build
 - **Sans écran** : les jeux de table et de main en main. Dans les réglages, l'hôte peut ajouter les jeux d'écran, affichés en petit sur chaque téléphone.
 - **Seul** : neuf jeux à record, le défi du jour, et des robots pour Carambole, Chat Perché, Thé Noir et le Quiz.
 - **Un seul téléphone pour tout le monde** : Bombe à mots et Sur le front.
+- **Vos photos** : dans Réglages, chacun peut prêter une photo. Elle entre dans Puzzle éclaté, reste en mémoire du serveur sans être écrite sur le disque, et disparaît à la fin de la soirée.
 
 En français, en anglais et en arabe. Chaque téléphone garde sa langue, même dans un salon mélangé.
 
