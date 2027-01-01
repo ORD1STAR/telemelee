@@ -70,7 +70,7 @@ Les tests font tourner le vrai client et le vrai serveur, mais dans une page sim
 
 ## Ouvert à des inconnus
 
-- Par adresse et par minute : 90 entrées ou ouvertures de salon, 120 appels d'API. 300 salons au plus, 24 connexions par salon, 120 messages par seconde, 4 Ko par message.
+- Par adresse et par minute : 90 entrées ou ouvertures de salon, 120 appels d'API. 120 salons au plus (un cœur en tient environ 200), 24 connexions par salon, 120 messages par seconde, 4 Ko par message.
 - Les photos sont de vrais JPEG, 200 Ko et 1024 points de côté au plus, gardés en mémoire et effacés à la fin.
 - Les dessins de l'atelier s'écrivent au plus une fois par seconde et demie.
 - Le verdict du procès part cinq secondes avant que le nom s'affiche. Un curieux qui lit le réseau le saurait donc un peu avant tout le monde, une fois les votes clos.

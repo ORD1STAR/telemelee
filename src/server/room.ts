@@ -8,7 +8,7 @@ export const ouverts = new Map<string, SalonRoom>();
 /** Codes en train de s'ouvrir : si deux téléphones rouvrent le même lien au même instant, un seul salon naît. */
 const reserves = new Set<string>();
 const LETTRES = 'ABCDEFGHJKLMNPRSTUVWXYZ';
-const MAX = Number(process.env.MAX_SALONS ?? 300);
+const MAX = Number(process.env.MAX_SALONS ?? 120);
 const ENTREES = Number(process.env.MAX_ENTREES ?? 90), entrees = new Map<string, number>(); setInterval(() => entrees.clear(), 60000).unref();
 const PAS = 50;     // 20 images d'état par seconde
 
