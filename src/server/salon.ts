@@ -194,7 +194,7 @@ export class Salon {
     const basAvant = this.manche > 0 ? this.dernier() : null;
     for (const p of this.joueurs) p.pts += gains[p.id] ?? 0;
     const mx = Math.max(...brut), mn = Math.min(...brut), coop = !!j.points && new Set(j.points).size === 1;
-    const gagnants = coop ? [] : this.occ.filter((_, i) => brut[i] === mx), perdants = coop || mx === mn ? [] : this.occ.filter((_, i) => brut[i] === mn);
+    const nul = !j.points && brut.length > 1 && mx === mn, gagnants = coop || nul ? [] : this.occ.filter((_, i) => brut[i] === mx), perdants = coop || mx === mn ? [] : this.occ.filter((_, i) => brut[i] === mn);
     if (perdants.length === 1) this.derniers.push(perdants[0].id);
     if (this.traitre) {
       if (basAvant && gagnants.includes(basAvant as P) && basAvant !== this.traitre) this.suivi.dernierGagne = true;
@@ -204,7 +204,7 @@ export class Salon {
     this.res = { jeu: this.jeuId, gains, avant, scores: Object.fromEntries(this.occ.map((p, i) => [p.id, brut[i]])), coop: coop ? j.points![0] : 0, gagnants: gagnants.map(p => p.id), final };
     this.joues.push(this.jeuId); this.manche++; this.depuisRepos++; this.jeu = null; this.denonce = {};
     const g = gagnants[0]?.nom ?? '', l = perdants[0]?.nom ?? '', ec = Math.max(...this.joueurs.map(p => p.pts)) - Math.min(...this.joueurs.map(p => p.pts));
-    if (coop) this.dit(j.points![0] >= 3 ? 'groupeOk' : 'groupeRate'); else if (this.rng.b(0.25) && ec >= 8) this.dit('ecart', { n: ec }); else if (this.rng.b(0.5) && l) this.dit('moquerie', { a: l, b: g }); else this.dit('bravo', { a: g, b: l });
+    if (nul) this.dit('egalite'); else if (coop) this.dit(j.points![0] >= 3 ? 'groupeOk' : 'groupeRate'); else if (this.rng.b(0.25) && ec >= 8) this.dit('ecart', { n: ec }); else if (this.rng.b(0.5) && l) this.dit('moquerie', { a: l, b: g }); else this.dit('bravo', { a: g, b: l });
     this.phaseA('podium', D.podium); this.tous({ s: 'fanfare' }); gagnants.forEach(p => this.vers(p, { s: 'victoire' }));
     if (this.piment && --this.piment.reste < 0) this.piment = null;
   }

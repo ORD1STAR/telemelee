@@ -70,6 +70,7 @@ export abstract class Jeu {
 
 /** Points d'un classement : 5, 3, 2 puis 1, ex aequo compris. */
 export function bareme(score: number[], final = false): number[] {
+  if (score.length > 1 && score.every(v => v === score[0])) return score.map(() => (final ? 4 : 2));   // égalité parfaite
   const P = [5, 3, 2], s = score.slice().sort((a, b) => b - a);
   return score.map(v => { const r = s.indexOf(v); return (P[r] ?? 1) * (final ? 2 : 1); });
 }

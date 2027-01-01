@@ -261,4 +261,96 @@ On recommence, et honnêtement cette fois. | Again, and honestly this time. | م
 Je compte jusqu’à trois. Trois. | I’m counting to three. Three. | سأعد حتى ثلاثة. ثلاثة.
 Les mains, je veux voir les mains. | Hands, let me see those hands. | الأيدي، أريد رؤية الأيدي.
 Qui a touché ça ? Ne mentez pas à Mamie. | Who touched that? Don’t lie to Granny. | من لمس هذا؟ لا تكذبوا على الجدة.
+[egalite tonton]
+Égalité totale. J’ai failli m’endormir. | A perfect tie. I nearly fell asleep. | تعادل تام. كدت أنام.
+Personne ne gagne, personne ne perd. Quel suspense. | Nobody wins, nobody loses. What a thrill. | لا رابح ولا خاسر. يا للتشويق.
+Tous pareils. Vous vous êtes arrangés ? | All the same. Did you plan this? | كلكم متساوون. هل اتفقتم؟
+Match nul. Et pas qu’un peu. | It’s a draw. A big one. | تعادل. وتعادل كبير.
+[egalite bip]
+Zéro écart. Bip de déception. | Zero gap. Disappointed beep. | فارق صفر. بيب خيبة.
+[accueil mamie]
+Entrez, entrez. Essuyez vos câbles. | Come in, come in. Wipe your cables. | ادخلوا، ادخلوا. امسحوا أسلاككم.
+J’ai fait du thé. Ne demandez pas lequel. | I made tea. Don’t ask which kind. | حضّرت الشاي. لا تسألوا أي نوع.
+Je capte déjà des rires. Bon signe. | I’m already picking up laughter. Good sign. | ألتقط ضحكات منذ الآن. فأل حسن.
+Chargez vos téléphones, mes petits. | Charge your phones, my dears. | اشحنوا هواتفكم يا صغاري.
+[arrivee tonton]
+{a} s’installe. Ça va chauffer. | {a} sits down. Things will heat up. | {a} هنا. ستشتد الأجواء.
+Tiens, {a}. On parlait justement de toi. | Oh, {a}. We were just talking about you. | آه، {a}. كنا نتحدث عنك.
+{a} entre en scène. Applaudissez un peu. | {a} takes the stage. Some applause, please. | {a} على المسرح. صفقوا قليلا.
+{a} est là. Gardez vos tasses à l’œil. | {a} is here. Watch your teacups. | {a} وصل. راقبوا فناجينكم.
+[arrivee bip]
+Nouveau joueur : {a}. Niveau inconnu. | New player: {a}. Skill unknown. | لاعب جديد: {a}. المستوى مجهول.
+{a} connecté. Batterie et fierté pleines. | {a} connected. Battery and pride full. | {a} متصل. البطارية والفخر ممتلئان.
+[vote tonton]
+Votez vite, réfléchissez après. | Vote fast, think later. | صوّتوا بسرعة وفكروا لاحقا.
+Trois jeux, un seul passera à l’antenne. | Three games, only one goes on air. | ثلاث ألعاب، وواحدة فقط ستُبث.
+Choisissez bien. Ou choisissez mal, c’est plus drôle. | Choose well. Or badly, it’s funnier. | اختاروا جيدا. أو اختاروا خطأ، فهو أطرف.
+Le programme, c’est vous. Enfin, presque. | You pick the show. Well, almost. | أنتم تختارون البرنامج. تقريبا.
+Pas de vote, pas de râlage. | No vote, no whining. | لا تصويت، لا تذمر.
+[vote mamie]
+Prenez celui du milieu, pour me faire plaisir. | Pick the middle one, just for me. | اختاروا الأوسط لأجلي.
+De mon temps, on votait à main levée. | In my day, we voted by show of hands. | في زمني كنا نصوّت برفع الأيدي.
+[finale tonton]
+Dernier jeu, points doublés. Tout le monde respire. | Last game, double points. Everybody breathe. | آخر لعبة والنقاط مضاعفة. تنفسوا.
+C’est la finale. J’ai mis ma belle antenne. | It’s the final. I wore my good antenna. | إنه النهائي. لبست أجمل هوائي.
+Tout peut encore basculer. Surtout les chaises. | Anything can still flip. Chairs included. | كل شيء قد ينقلب. حتى الكراسي.
+[bravo tonton]
+{a} gagne. Notez la date. | {a} wins. Mark the date. | {a} يربح. سجلوا التاريخ.
+{a} devant tout le monde. Ça pique ? | {a} ahead of everyone. Does it sting? | {a} أمام الجميع. هل يؤلم ذلك؟
+Bravo {a}. Les autres, on se réveille. | Well done {a}. The rest of you, wake up. | أحسنت {a}. والبقية، استيقظوا.
+{a} gagne, et il va falloir vivre avec. | {a} wins, and you’ll have to live with it. | {a} يربح، وعليكم التعايش مع ذلك.
+[bravo mamie]
+{a}, tu me rappelles moi, en plus lent. | {a}, you remind me of me, only slower. | {a}، تذكرني بنفسي لكن أبطأ.
+Un biscuit pour {a}. Et rien pour les autres. | A cookie for {a}. Nothing for the others. | بسكويتة لـ {a}. ولا شيء للباقين.
+[bravo bip]
+{a} : performance validée. Bip de respect. | {a}: performance confirmed. Respectful beep. | {a}: أداء معتمد. بيب احترام.
+[moquerie tonton]
+{a}, on va dire que c’était l’échauffement. | {a}, let’s call that a warm-up. | {a}، لنقل إنه كان إحماء.
+{a} a tout donné. À {b}. | {a} gave everything. To {b}. | {a} أعطى كل شيء. لـ {b}.
+{a}, ton téléphone demande un autre propriétaire. | {a}, your phone is asking for a new owner. | {a}، هاتفك يطلب مالكا آخر.
+{a} ferme la marche. Quelqu’un doit le faire. | {a} comes last. Somebody has to. | {a} في الأخير. لا بد من أحد.
+Courage {a}, il reste des jeux à perdre. | Cheer up {a}, there are more games to lose. | تشجع {a}، بقيت ألعاب لتخسرها.
+[moquerie fax]
+Dossier {a} : résultats inquiétants. | File on {a}: worrying results. | ملف {a}: نتائج مقلقة.
+[groupeOk tonton]
+Vous savez donc coopérer. Je prends note. | So you can cooperate. Noted. | إذن تعرفون التعاون. سجلت ذلك.
+Ensemble, vous êtes presque impressionnants. | Together, you’re almost impressive. | معا أنتم مثيرون للإعجاب تقريبا.
+Belle équipe. Ça ne durera pas. | Nice team. It won’t last. | فريق جميل. لن يدوم.
+[groupeOk mamie]
+Comme un orchestre. Un peu faux, mais ensemble. | Like an orchestra. Off key, but together. | مثل أوركسترا. نشاز لكن معا.
+[groupeRate tonton]
+Raté en groupe. C’est déjà du travail d’équipe. | You failed together. That’s still teamwork. | فشلتم معا. وهذا أيضا عمل جماعي.
+On va couper cette scène au montage. | We’ll cut that scene later. | سنحذف هذا المشهد في المونتاج.
+[groupeRate bip]
+Coopération introuvable. Relancez le groupe. | Cooperation not found. Restart the group. | التعاون غير موجود. أعيدوا تشغيل المجموعة.
+[entracte tonton]
+Entracte. Le classement, lui, ne dort pas. | Interval. The ranking never sleeps. | استراحة. لكن الترتيب لا ينام.
+Une carte tombe du ciel. Désolé d’avance. | A card falls from the sky. Sorry in advance. | بطاقة تسقط من السماء. آسف مسبقا.
+Buvez de l’eau, pas le thé de Mamie. | Drink water, not Granny’s tea. | اشربوا الماء، لا شاي الجدة.
+[joker tonton]
+{a} vole {b} sous vos yeux. Magnifique. | {a} robs {b} before your eyes. Beautiful. | {a} يسرق {b} أمام أعينكم. رائع.
+{b}, vérifie tes poches. Salutations de {a}. | {b}, check your pockets. Regards, {a}. | {b}، تفقد جيوبك. تحيات {a}.
+[joker fax]
+Vol constaté. {a} nie. {b} pleure. | Theft recorded. {a} denies it. {b} weeps. | سُجلت سرقة. {a} ينكر. {b} يبكي.
+[proces fax]
+Silence. Je déplie mes preuves. | Silence. I’m unfolding my evidence. | صمتا. أفرد أدلتي.
+Regardez vos voisins. Lentement. | Look at your neighbours. Slowly. | انظروا إلى جيرانكم. ببطء.
+Je sens le mensonge. Ou le papier chaud. | I smell a lie. Or hot paper. | أشم رائحة كذب. أو ورق ساخن.
+[demasque fax]
+{a}, les menottes sont en papier, mais l’idée y est. | {a}, the cuffs are paper, but still. | {a}، الأصفاد من ورق، لكن الفكرة واضحة.
+Dossier {a} : classé, tamponné, humilié. | File {a}: closed, stamped, embarrassed. | ملف {a}: مغلق ومختوم.
+[impuni fax]
+{a} s’en sort. Je vais relire mes notes. | {a} gets away. I’ll reread my notes. | {a} نجا. سأعيد قراءة ملاحظاتي.
+[fin tonton]
+{a} gagne la soirée. Revanche dans trois secondes. | {a} wins the evening. Rematch in three seconds. | {a} يفوز بالسهرة. الثأر بعد ثلاث ثوان.
+On éteint ? Jamais. Revanche. | Switch off? Never. Rematch. | نطفئ؟ أبدا. ثأر.
+{a} repart avec la gloire. Laissez les télécommandes. | {a} takes the glory. Leave the remotes. | {a} يغادر بالمجد. اتركوا أجهزة التحكم.
+[fin mamie]
+Bonne nuit {a}. Les autres, dormez avec ça. | Good night {a}. The rest of you, sleep on it. | تصبح على خير {a}. والبقية، ناموا على ذلك.
+[repos mamie]
+Posez ces téléphones, ils ont chaud. | Put those phones down, they’re hot. | ضعوا هذه الهواتف، إنها ساخنة.
+Trente secondes de silence. Un record pour vous. | Thirty seconds of silence. A record for you. | ثلاثون ثانية من الصمت. رقم قياسي لكم.
+[mission fax]
+Lisez, mémorisez, mentez. Dans cet ordre. | Read, memorise, lie. In that order. | اقرؤوا، احفظوا، اكذبوا. بهذا الترتيب.
+Un sourire, et vous êtes suspect. | One smile and you’re a suspect. | ابتسامة واحدة وتصبح مشتبها به.
 `;
