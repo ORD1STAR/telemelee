@@ -1,7 +1,9 @@
 import type { G } from '../../client/gfx.ts';
+import { decor } from '../../client/decors.ts';
 import type { Vue } from '../../client/app.ts';
 import { PAL } from '../../shared/colors.ts';
 import { cotes, flecheVoisin } from '../../client/table.ts';
+export function fond(g: G) { decor(g, 'patate'); }
 export function dessine(g: G, v: any, q: Vue) {
   if (v.h <= 0) { g.plein(PAL.encre, 0.72); g.titre(['Éliminé', 'You’re out', 'خرجت'], 180, 300, 48); g.txt(['La bombe passe par-dessus toi. Pousse celle des autres.', 'The bomb flies over you. Push other people’s.', 'القنبلة تمر فوقك. ادفع قنابل الآخرين.'], 180, 350, { s: 16, c: PAL.creme, m: 270 }); return; }
   for (let i = 0; i < 3; i++) g.coeur(132 + i * 48, 84, 5, i < v.h ? PAL.rideau : '#3a2c58');

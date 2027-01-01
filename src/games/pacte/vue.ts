@@ -1,6 +1,8 @@
 import type { G } from '../../client/gfx.ts';
+import { decor } from '../../client/decors.ts';
 import type { Vue } from '../../client/app.ts';
 import { COULEURS, PAL } from '../../shared/colors.ts';
+export function fond(g: G) { decor(g, 'pacte'); }
 export function dessine(g: G, v: any, q: Vue) {
   const J = (id: string) => q.js.find(j => j.id === id), u = 1 - (q.gt - v.t) / v.du, fin = v.m === 2; g.txt(fin ? ['Dernière manche, tout compte double', 'Last round, everything doubles', 'الجولة الأخيرة، كل شيء مضاعف'] : [`Manche ${v.m + 1} sur 3`, `Round ${v.m + 1} of 3`, `الجولة ${v.m + 1} من 3`], 180, 74, { f: 'titre', s: 20, c: fin ? PAL.or : '#ffffff', o: PAL.encre, m: 320, l: 1 });
   if (!v.vers) { g.titre(['Pas de partenaire : 2 points offerts', 'No partner: 2 free points', 'بلا شريك: نقطتان مجانا'], 180, 320, 30, { m: 300 }); return; } const p = J(v.vers)!, k = J(v.qui)!;

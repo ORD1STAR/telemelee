@@ -1,7 +1,9 @@
 import type { G } from '../../client/gfx.ts';
+import { decor } from '../../client/decors.ts';
 import type { Vue } from '../../client/app.ts';
 import { COULEURS, PAL } from '../../shared/colors.ts';
 export const sansBandeau = (v: any) => !!v.moi && v.ph === 'jeu';
+export function fond(g: G) { decor(g, 'front'); }
 export function dessine(g: G, v: any, q: Vue) {
   const e = q.gt - v.t, C = COULEURS[v.c]; if (v.ph === 'pret') {
     g.titre([`Tour ${v.k + 1} sur ${v.nb}`, `Turn ${v.k + 1} of ${v.nb}`, `الدور ${v.k + 1} من ${v.nb}`], 180, 80, 20); g.perso(v.c, 180, 330, { s: 3.6, face: 'joie' }); g.titre(v.moi && !v.un ? ['À toi de deviner', 'Your turn to guess', 'دورك لتخمن'] : [`${v.nom} devine`, `${v.nom} guesses`, `${v.nom} يخمن`], 180, 116, 40, { c: C.light, m: 330 }); if (v.moi) { g.txt(['Colle le téléphone à ton front, écran vers les autres. Baisse la tête quand tu trouves, lève-la pour passer.', 'Hold the phone to your forehead, screen out. Nod down when you get it, look up to pass.', 'ضع الهاتف على جبينك والشاشة نحو الآخرين. أنزل رأسك إذا عرفت، وارفعه للتخطي.'], 180, 400, { s: 16, c: '#ffffff', o: PAL.encre, m: 310, l: 4 }); g.cible('go', 50, 480, 260, 84); g.boite(54, 494, 252, 64, PAL.encre); g.boite(54, 486, 252, 64, PAL.rideau, { clair: '#ffffff' }); g.titre(['C’est parti', 'Let’s go', 'هيا'], 180, 518, 40, { c: '#ffffff' }); } else role(g, v, 370); return; }

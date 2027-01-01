@@ -1,4 +1,5 @@
 // Ce que montre un téléphone, phase par phase.
+import { fondManette } from './decors.ts';
 import type { T3 } from '../shared/types.ts';
 import { CATALOGUE, META } from '../shared/catalog.ts';
 import { COULEURS, PAL } from '../shared/colors.ts';
@@ -25,7 +26,7 @@ const suite = (a: App, y: number, t: T3 = ['Suivant', 'Next', 'التالي']) =
 // ───────── pendant le jeu ─────────
 function jeu(a: App, ctx: CanvasRenderingContext2D, w: number, h: number) {
   const g = a.g, S = a.S, m = META[S.jid], V = a.vues[S.jid]; if (m.mode === 'ecran') {
-    g.cadre(ctx, 0, 0, w, h, 360, 600, true); const j = a.joueur(S.sgc) ?? a.moi, c = COULEURS[j?.c ?? 0]; g.fondJoueur(j?.c ?? 0, 0.45); void c; a.bandeau(j, { y: g.Y0 + 10 }); pauseBtn(a, g.Y0 + 10); let y = g.Y0 + 60; const H = g.H;
+    g.cadre(ctx, 0, 0, w, h, 360, 600, true); const j = a.joueur(S.sgc) ?? a.moi, c = COULEURS[j?.c ?? 0]; fondManette(g, S.jid, j?.c ?? 0); void c; a.bandeau(j, { y: g.Y0 + 10 }); pauseBtn(a, g.Y0 + 10); let y = g.Y0 + 60; const H = g.H;
     if (S.v && V?.ecran) { const hh = 202.5; if (w > h) { /* paysage : l'écran à gauche */ } g.boite(0, y, 360, hh, PAL.encre, { trait: PAL.encre, n: 2 }); const q = a.vue(-1); const s = [g.W, g.H, g.X0, g.Y0, g.XW, g.YH, g.ech] as const; g.ctx.save(); g.ctx.beginPath(); g.ctx.rect(0, y, 360, hh); g.ctx.clip(); g.ctx.translate(0, y); const k = 360 / 960; g.ctx.scale(k, k); g.W = 960; g.H = 540; g.X0 = 0; g.Y0 = 0; g.XW = 960; g.YH = 540; g.ech = k; const nz = g.zones.length; a.fx.secousse(g); V.ecran(g, S.v, q); g.zones.length = nz; a.fx.dessine(g); [g.W, g.H, g.X0, g.Y0, g.XW, g.YH, g.ech] = s; g.ctx.restore(); y += hh + 10; } else { a.fx.dessine(g); y += 6; }
     dessinePad(a, S.pad ?? null, y, H - 12); return;
   }

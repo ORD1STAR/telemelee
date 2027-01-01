@@ -1,8 +1,9 @@
 import type { G } from '../../client/gfx.ts';
+import { decor } from '../../client/decors.ts';
 import { COULEURS, PAL } from '../../shared/colors.ts';
 import { objection } from '../../client/table.ts';
 export const sansBandeau = (v: any) => !!v.un || v.moi;
-export function fond(g: G, v: any) { if (v.ph === 'jeu' && v.moi) g.rayons('#e5484d', '#f5843d', 0.5, 0.5); else g.rayons('#2b3a8c', '#3348a0', 0.5, 0.5); }
+export function fond(g: G, v: any) { if (v.ph === 'jeu' && v.moi) g.rayons('#e5484d', '#f5843d', 0.5, 0.5); else decor(g, 'tableau'); }
 /** À qui la main ? Une liste de noms, commune aux jeux qui font circuler le téléphone. */
 export function noms(g: G, s: any[], y: number, h: number, saufs: number[] = []) { const co = s.length > 4 ? 2 : 1, li = Math.ceil(s.length / co), hh = Math.min(66, h / li - 8), w = co === 2 ? 152 : 312; s.forEach(([n, c]: any, i: number) => { if (saufs.includes(i)) return; const x = 24 + (i % co) * 160, yy = y + Math.floor(i / co) * (hh + 8); g.cible('n' + i, x, yy, w, hh); g.boite(x, yy + 4, w, hh, PAL.encre); g.boite(x, yy, w, hh, COULEURS[c].mid, { clair: '#ffffff' }); g.titre(n, x + w / 2, yy + hh / 2, 30, { c: '#ffffff', m: w - 16, l: 1 }); }); }
 export function dessine(g: G, v: any) {

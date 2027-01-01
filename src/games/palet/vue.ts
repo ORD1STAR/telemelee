@@ -1,7 +1,9 @@
 import type { G } from '../../client/gfx.ts';
+import { decor } from '../../client/decors.ts';
 import type { Vue } from '../../client/app.ts';
 import { COULEURS, PAL } from '../../shared/colors.ts';
 import { cotes, flecheVoisin } from '../../client/table.ts';
+export function fond(g: G) { decor(g, 'palet'); }
 export function dessine(g: G, v: any, q: Vue) {
   g.anneau(180, 340, 92, 'rgba(255,255,255,0.35)', 4); g.rect(20, 339, 320, 3, '#ffffff', 0.25); g.txt(v.pts > 0 ? '+' + v.pts : String(v.pts), 180, 84, { f: 'titre', s: 32, c: '#ffffff', o: PAL.encre }); const L = cotes(q, d => v.viv.includes(d)), P = v.P.slice().sort((a: any, b: any) => a.arr - b.arr)[0], pres = P && q.gt > P.arr - 230;
   for (const c of L) { flecheVoisin(g, c, { r: 36, on: !!pres, a: P ? 1 : 0.55 }); g.cible('f' + c.d, c.x - 48, c.y - 48, 96, 96); }

@@ -1,6 +1,8 @@
 import type { G } from '../../client/gfx.ts';
+import { decor } from '../../client/decors.ts';
 import type { Vue } from '../../client/app.ts';
 import { COULEURS, PAL } from '../../shared/colors.ts';
+export function fond(g: G) { decor(g, 'pickpocket'); }
 export function dessine(g: G, v: any, q: Vue) {
   g.txt([`Butin : ${v.pts}`, `Loot: ${v.pts}`, `الغنيمة: ${v.pts}`], 180, 86, { f: 'titre', s: 26, c: '#ffffff', o: PAL.encre });
   for (const p of v.ps) {

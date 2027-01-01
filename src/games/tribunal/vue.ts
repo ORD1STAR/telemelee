@@ -1,6 +1,8 @@
 import type { G } from '../../client/gfx.ts';
+import { decor } from '../../client/decors.ts';
 import type { Vue } from '../../client/app.ts';
 import { COULEURS, PAL } from '../../shared/colors.ts';
+export function fond(g: G) { decor(g, 'tribunal'); }
 export function dessine(g: G, v: any, q: Vue) {
   const e = q.gt - v.t, j = q.js[q.d]; g.txt([`Affaire ${v.k + 1} sur 3`, `Case ${v.k + 1} of 3`, `القضية ${v.k + 1} من 3`], 180, 74, { f: 'titre', s: 20, c: '#ffffff', o: PAL.encre }); const carte = (y: number, h: number) => { g.boite(20, y, 320, h, '#fffaf0', { ombre: '#e4d8c4' }); g.txt(v.q, 180, y + h / 2, { f: 'titre', s: 28, m: 290, l: 4 }); };
   if (v.ph === 'question' || v.ph === 'compte') { carte(100, 190); if (v.ph === 'compte') { const n = 3 - Math.floor(e / 1000); g.logo(String(Math.max(1, n)), 180, 400, 90); g.titre(['Prépare ton doigt', 'Get your finger ready', 'جهّز إصبعك'], 180, 520, 30); } else { g.sp('ic_tribunal', 180, 420, { s: 6, r: g.calme ? 0 : Math.sin(g.t / 200) * 0.15 }); } return; }

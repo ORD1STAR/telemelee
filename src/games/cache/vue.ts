@@ -1,9 +1,10 @@
 import type { G } from '../../client/gfx.ts';
+import { decor } from '../../client/decors.ts';
 import type { Vue } from '../../client/app.ts';
 import { COULEURS, PAL } from '../../shared/colors.ts';
 import { noms } from '../bombe/vue.ts';
 import { objection } from '../../client/table.ts';
-export function fond(g: G, v: any) { if (v.moi && v.ph === 'cherche') g.plein('#05030a'); else g.nuitEtoilee(); }
+export function fond(g: G, v: any) { if (v.moi && v.ph === 'cherche') g.plein('#05030a'); else decor(g, 'salon'); }
 export const sansBandeau = (v: any) => !!v.moi && v.ph === 'cherche';
 export function dessine(g: G, v: any, q: Vue) {
   const e = q.gt - v.t, C = COULEURS[v.c]; if (v.ph === 'cache') {

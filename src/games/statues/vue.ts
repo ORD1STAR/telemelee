@@ -1,7 +1,8 @@
 import type { G } from '../../client/gfx.ts';
+import { decor } from '../../client/decors.ts';
 import type { Vue } from '../../client/app.ts';
 import { COULEURS, PAL } from '../../shared/colors.ts';
-export function fond(g: G, v: any) { if (v.ph === 'danse') { const k = g.calme ? 0 : Math.floor(g.t / 490) % 3; g.rayons(['#8a4ad0', '#ef5fa7', '#1fa59a'][k], ['#6a34a8', '#c03a82', '#0e7a72'][k], 0.5, 0.5); } else g.rayons('#3a4a6a', '#324060', 0.5, 0.5); }
+export function fond(g: G, v: any) { if (v.ph === 'danse') { const k = g.calme ? 0 : Math.floor(g.t / 490) % 3; g.rayons(['#8a4ad0', '#ef5fa7', '#1fa59a'][k], ['#6a34a8', '#c03a82', '#0e7a72'][k], 0.5, 0.5); } else decor(g, 'musee'); }
 /** Secousse du téléphone, ou doigt qui tourne si les capteurs manquent. */
 export function bouge(g: G, q: Vue) { const c = q.app.cap, m = q.m; if (c.dispo) { const a = c.agit; c.agit *= 0.93; return { a: a / 1.3, cap: true }; } const p = [...q.app.ptrs.values()][0] as any; let a = 3; if (p) { const d = m.lx === undefined ? 0 : Math.hypot(p.x - m.lx, p.y - m.ly); m.lx = p.x; m.ly = p.y; m.fa = (m.fa ?? 0) * 0.85 + d * 0.35; a = m.fa; } else { m.lx = undefined; m.fa = 0; } return { a, cap: false }; }
 export function dessine(g: G, v: any, q: Vue) {
