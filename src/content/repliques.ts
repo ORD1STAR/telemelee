@@ -198,6 +198,12 @@ Un nom. Un seul. Et pas le vôtre. | One name. Just one. Not yours. | اسم و�
 Les innocents parlent trop. Les traîtres aussi. | The innocent talk too much. So do traitors. | الأبرياء يتكلمون كثيرا. والخونة أيضا.
 Papier chargé. J’attends vos accusations. | Paper loaded. I await your accusations. | الورق جاهز. أنتظر اتهاماتكم.
 Il n’y a peut-être personne. Ou peut-être toi. | Maybe there’s no one. Or maybe you. | ربما لا يوجد أحد. أو ربما أنت.
+[suspense fax]
+L’imprimante chauffe. Le coupable aussi. | The printer is warming up. So is the culprit. | الطابعة تسخن. والمذنب أيضا.
+Silence dans la salle. Ça imprime. | Silence in the room. It’s printing. | صمت في القاعة. الطباعة جارية.
+Voici la mission. Le nom arrive. | Here’s the mission. The name is coming. | هذه هي المهمة. والاسم قادم.
+Ne bougez plus. Surtout toi. | Nobody move. Especially you. | لا تتحركوا. خصوصا أنت.
+Encore une ligne et je sais tout. | One more line and I’ll know it all. | سطر واحد بعد وأعرف كل شيء.
 [demasque fax]
 {a}, c’était toi. Bip. Affaire classée. | {a}, it was you. Beep. Case closed. | {a}، كنت أنت. بيب. أُغلقت القضية.
 Le papier ne ment pas, {a}. Toi, si. | Paper doesn’t lie, {a}. You do. | الورق لا يكذب يا {a}. أنت تكذب.

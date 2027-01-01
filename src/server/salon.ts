@@ -26,7 +26,7 @@ export class Salon {
   jeu: Jeu | null = null; jeuId = ''; sieges: P[] = []; plan: Plan | null = null; posee = ''; poses = new Set<string>(); ponts: { i: number; bord: Dir; t: number }[] = [];
   piment: { id: string; reste: number; txt?: string; par?: string } | null = null; pimentRefuse = false; valid: Record<string, boolean> = {};
   traitre: P | null = null; mission = -1; etoile = ''; derniers: string[] = []; suivi = { dernierGagne: false, traitreDernier: false, voteReussi: false, jokerAutre: false, trahi: false };
-  soupcons: Record<string, string> = {}; declare: boolean | null = null; objections: Record<string, boolean> = {}; verdict: any = null;
+  soupcons: Record<string, string> = {}; declare: boolean | null = null; private annonce = false; objections: Record<string, boolean> = {}; verdict: any = null;
   res: any = null; denonce: Record<string, string> = {}; tonton: { h: Hote; t: T3; at: number } = { h: 'tonton', t: ['', '', ''], at: 0 };
   pause: { par: string; raison: 'bouton' | 'deco' | 'cache'; t: number } | null = null; prets = new Set<string>();
   echauffement = false; stats: Record<string, Record<string, number>> = {}; depuisRepos = 0; entracteDernier = ''; memo: { k: string; a: string; b: string }[] = []; souvenirs: { k: string; d: any }[] = [];
@@ -265,7 +265,7 @@ export class Salon {
     } else for (const [q, v] of Object.entries(this.soupcons)) if (v === 'personne') gains[q] = 1;
     for (const p of this.joueurs) p.pts += gains[p.id] ?? 0;
     this.verdict = { traitre: t?.id ?? '', mission: t ? MISSIONS[this.mission].t : null, reussie, demasque, gains, votes: c.c };
-    this.phaseA('revelation', D.revelation); this.dit(t ? (demasque ? 'demasque' : 'impuni') : 'aucun', { a: t?.nom ?? '' }); this.tous({ s: 'fax' });
+    this.phaseA('revelation', D.revelation); this.annonce = true; this.dit('suspense'); this.tous({ s: 'fax' });
   }
   vaFin() {
     const s = this.joueurs.slice().sort((a, b) => b.pts - a.pts), v = s[0], V = s.filter(p => p.pts === v.pts), noms = V.map(p => p.nom).join(' & ');
@@ -412,7 +412,7 @@ export class Salon {
       case 'repos': if (fini) { this.vaVote(); } break;
       case 'proces': { const v = this.joueurs.filter(p => p.co); if (fini || (v.every(p => this.soupcons[p.id]) && this.temps - this.pt > 4000)) this.finProces(); break; }
       case 'declaration': if (fini || (this.declare !== null && hum.filter(p => p !== this.traitre).every(p => p.id in this.objections))) this.vaRevelation(); break;
-      case 'revelation': if (fini) this.vaFin(); break;
+      case 'revelation': if (this.annonce && this.temps - this.pt > 5200 * this.f) { this.annonce = false; const t = this.traitre, d = this.verdict?.demasque; this.dit(t ? (d ? 'demasque' : 'impuni') : 'aucun', { a: t?.nom ?? '' }); this.tous({ s: !t ? 'bravo' : d ? 'marteau' : 'huees' }); } if (fini) this.vaFin(); break;
     }
   }
   /** Les robots votent, posent, parient et jouent comme tout le monde. */
