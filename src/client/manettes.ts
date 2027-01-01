@@ -5,13 +5,14 @@ import type { App } from './app.ts';
 import { dessineur, ENCRES } from './dessin.ts';
 import { ecranCarambole } from '../games/carambole/arene.ts';
 
-const HT: Record<string, number> = { boutons: 190, manche: 200, fronde: 300, incliner: 200, dessiner: 330, secret: 130, ecrire: 110, murs: 260 };
+const HT: Record<string, number> = { boutons: 190, manche: 200, fronde: 300, incliner: 200, dessiner: 384, secret: 130, ecrire: 110, murs: 260 };
 const hauteur = (b: Bloc, n: number) => (b.k === 'choisir' ? Math.ceil(b.opts.length / (b.cols ?? (b.opts.length > 4 ? 2 : 1))) * (b.opts.length > 4 ? 52 : 62) + 4 : b.k === 'texte' ? (b.gros ? 64 : 40) : n === 1 && b.k === 'boutons' ? 300 : HT[b.k]);
 export function dessinePad(a: App, pad: Pad | null, y0: number, y1: number) {
   const g = a.g, j = a.joueur(a.S.sgc ?? a.S.moi) ?? a.moi; if (!pad || !j) { g.txt(['Regarde l’écran', 'Watch the screen', 'انظر إلى الشاشة'], 180, (y0 + y1) / 2, { f: 'titre', s: 26, c: PAL.creme, o: PAL.encre }); return; }
   let y = y0; if (pad.titre) { const h = g.titre(pad.titre, 180, y + 20, 26, { m: 330, l: 2 }); y += Math.max(38, h + 12); } if (pad.sous) { const h = g.txt(pad.sous, 180, y + 8, { s: 14, c: PAL.creme, m: 320, l: 3, lh: 1.15 }); y += h + 8; }
   if (pad.fin) { const r = Math.max(0, pad.fin - a.net.gt), m = a.memo; if (m.pf !== pad.fin) { m.pf = pad.fin; m.pd = Math.max(1, r); } g.barre(40, y, 280, 10, r / m.pd, r < 3000 ? PAL.rideau : PAL.gazon); y += 18; }
-  const tot = pad.blocs.reduce((s, b) => s + hauteur(b, pad.blocs.length), 0), esp = Math.max(0, Math.min(24, (y1 - y - tot) / (pad.blocs.length + 1))), ec = Math.min(1, (y1 - y) / Math.max(1, tot)); y += esp;
+  if (!pad.blocs.length) { const s = Math.min(3.4, (y1 - y - 40) / 56); if (s > 0.8) g.perso(j.c, 180, y + (y1 - y) * 0.5 + s * 26, { s, ch: j.ch, cq: j.cq, da: j.da, danse: true }); return; }
+  const tot = pad.blocs.reduce((s, b) => s + hauteur(b, pad.blocs.length), 0), esp = Math.max(0, Math.min(24, (y1 - y - tot) / (pad.blocs.length + 1))), ec = Math.min(1, (y1 - y) / Math.max(1, tot)); y += esp; const libre = y1 - y - tot - esp * pad.blocs.length; if (libre > 60) y += libre * 0.4;
   pad.blocs.forEach((b, i) => { const h = hauteur(b, pad.blocs.length) * ec; BLOC[b.k](a, b as any, y, h, i); y += h + esp; });
 }
 const BLOC: Record<Bloc['k'], (a: App, b: any, y: number, h: number, i: number) => void> = {

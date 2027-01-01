@@ -5,7 +5,7 @@ import { CHAPEAUX, PALETTE } from './pixels.ts';
 
 type Ctx = CanvasRenderingContext2D;
 export interface TxtO { f?: 'logo' | 'titre' | 'corps'; s?: number; c?: string; o?: string | null; al?: 'l' | 'c' | 'r'; m?: number; l?: number; a?: number; lh?: number; ow?: number; v?: 'h' | 'm'; gras?: boolean }
-export interface Zone { id: string; x: number; y: number; w: number; h: number; cb?: (e: PtrE) => void; jeu?: boolean; glisse?: (e: PtrE) => void; fin?: (e: PtrE) => void; m?: { a: number; b: number; c: number; d: number; e: number; f: number } }
+export interface Zone { id: string; x: number; y: number; w: number; h: number; cb?: (e: PtrE) => void; jeu?: boolean; gl?: boolean; glisse?: (e: PtrE) => void; fin?: (e: PtrE) => void; m?: { a: number; b: number; c: number; d: number; e: number; f: number } }
 export interface PtrE { p: number; x: number; y: number; x0: number; y0: number; t0: number; t: number; vx: number; vy: number }
 const POLICE = { logo: "'Press Start 2P','Handjet','Rubik',sans-serif", titre: "'Jersey 15','Handjet','Rubik',sans-serif", corps: "'Rubik',sans-serif" };
 const AR = /[\u0600-\u06ff]/;
@@ -183,7 +183,7 @@ export class G {
   /** Déclare une zone tactile. Redéclarée à chaque image. */
   zone(id: string, x: number, y: number, w: number, h: number, cb?: (e: PtrE) => void, plus: Partial<Zone> = {}) { const m = this.ctx.getTransform ? this.ctx.getTransform() : ({ a: this.k, d: this.k, e: 0, f: 0 } as any); const p = (X: number, Y: number) => [m.a * X + (m.c || 0) * Y + m.e, (m.b || 0) * X + m.d * Y + m.f]; const [x0, y0] = p(x, y), [x1, y1] = p(x + w, y + h); this.zones.push({ id, x: Math.min(x0, x1), y: Math.min(y0, y1), w: Math.abs(x1 - x0), h: Math.abs(y1 - y0), cb, m: { a: m.a, b: m.b || 0, c: m.c || 0, d: m.d, e: m.e, f: m.f }, ...plus }); return this.enfonce.has(id); }
   /** Cible de jeu : le contact part aussitôt au serveur, avec son heure. */
-  cible(id: string, x: number, y: number, w: number, h: number) { return this.zone(id, x, y, w, h, undefined, { jeu: true }); }
+  cible(id: string, x: number, y: number, w: number, h: number, gl = false) { return this.zone(id, x, y, w, h, undefined, { jeu: true, gl }); }
   /** Un vrai gros bouton, qui s'enfonce. */
   bouton(id: string, x: number, y: number, w: number, h: number, t: T3 | string, o: { c?: string; f?: string; cl?: string; s?: number; ic?: string; off?: boolean; sel?: boolean; tc?: string; sub?: T3 | string; is?: number; motif?: number } = {}, cb?: (e: PtrE) => void) {
     const on = !o.off && (this.zone(id, x, y, w, h, o.off ? undefined : cb)), dy = on || o.sel ? 3 : 0, c = o.off ? '#8a86a8' : o.c ?? PAL.rideau, f = o.off ? '#5a5678' : o.f ?? fonce(c);

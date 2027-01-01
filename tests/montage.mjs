@@ -1,0 +1,4 @@
+// node tests/montage.mjs sortie.png largeur a.png b.png … : empile des planches
+import { createCanvas, loadImage } from '@napi-rs/canvas'; import { writeFileSync } from 'node:fs';
+const [o, w, ...L] = process.argv.slice(2), I = await Promise.all(L.map(f => loadImage(f))), W = +w, rows = []; let r = [], x = 0; const H = Math.min(...I.map(i => i.height)); for (const i of I) { const iw = i.width * H / i.height; if (r.length && x + iw > W * 1.02) { rows.push(r); r = []; x = 0; } r.push([i, iw]); x += iw; } rows.push(r);
+const mx = Math.max(...rows.map(q => q.reduce((a, b) => a + b[1], 0))), c = createCanvas(mx, rows.length * H), g = c.getContext('2d'); rows.forEach((q, j) => { let X = 0; for (const [i, iw] of q) { g.drawImage(i, X, j * H, iw, H); X += iw; } }); const s = Math.min(1, W / mx), d = createCanvas(mx * s, rows.length * H * s); d.getContext('2d').drawImage(c, 0, 0, d.width, d.height); writeFileSync(o, d.toBuffer('image/png'));

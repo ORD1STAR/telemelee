@@ -1,5 +1,20 @@
 // Fichier généré par scripts/registre.mjs : un dossier de src/games, un mini-jeu.
 import type { Env, Jeu } from './jeu.ts';
+import { BonneteauJeu } from '../games/bonneteau/jeu.ts';
+import { CaramboleJeu } from '../games/carambole/jeu.ts';
+import { ChaisesJeu } from '../games/chaises/jeu.ts';
+import { CourtJeu } from '../games/court/jeu.ts';
+import { DessinJeu } from '../games/dessin/jeu.ts';
+import { DoigtsJeu } from '../games/doigts/jeu.ts';
+import { EchoJeu } from '../games/echo/jeu.ts';
+import { MemoryJeu } from '../games/memory/jeu.ts';
+import { PacteJeu } from '../games/pacte/jeu.ts';
+import { PaletJeu } from '../games/palet/jeu.ts';
+import { PatateJeu } from '../games/patate/jeu.ts';
+import { PeintureJeu } from '../games/peinture/jeu.ts';
+import { PickpocketJeu } from '../games/pickpocket/jeu.ts';
+import { PuzzleJeu } from '../games/puzzle/jeu.ts';
 import { TaupeJeu } from '../games/taupe/jeu.ts';
-export const REGISTRE: Record<string, new (e: Env) => Jeu> = { taupe: TaupeJeu };
+import { TribunalJeu } from '../games/tribunal/jeu.ts';
+export const REGISTRE: Record<string, new (e: Env) => Jeu> = { bonneteau: BonneteauJeu, carambole: CaramboleJeu, chaises: ChaisesJeu, court: CourtJeu, dessin: DessinJeu, doigts: DoigtsJeu, echo: EchoJeu, memory: MemoryJeu, pacte: PacteJeu, palet: PaletJeu, patate: PatateJeu, peinture: PeintureJeu, pickpocket: PickpocketJeu, puzzle: PuzzleJeu, taupe: TaupeJeu, tribunal: TribunalJeu };
 export const cree = (id: string, e: Env): Jeu => new REGISTRE[id](e);
