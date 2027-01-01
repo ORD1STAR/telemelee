@@ -23,7 +23,7 @@ export function choixLangue(a: App, x: number, y: number, w: number) { const g =
 const ICI: T3 = ['Cet appareil devient l’écran', 'This device becomes the screen', 'يصبح هذا الجهاز هو الشاشة'];
 function accueil(a: App) {
   const g = a.g, H = g.H; fondChaud(a); const y = Math.max(0, (H - 640) / 2);
-  g.logo('TÉLÉMÊLÉE', 180, 64 + y * 0.5, 32, { m: 340 }); g.titre(['Posez les téléphones. Trahisez.', 'Put the phones down. Betray.', 'ضعوا الهواتف. واخدعوا.'], 180, 102 + y * 0.5, 20, { m: 330, l: 1 });
+  g.logo('TÉLÉMÊLÉE', 180, 64 + y * 0.5, 32, { m: 340 }); g.titre(['Posez les téléphones. Trahissez.', 'Put the phones down. Betray.', 'ضعوا الهواتف. واخدعوا.'], 180, 102 + y * 0.5, 20, { m: 330, l: 1 });
   g.hote('tonton', 180, 262 + y, { s: 1.9, parle: (g.t - a.pageT) % 6000 < 1600 }); COULEURS.slice(0, 4).forEach((_, i) => g.perso([0, 1, 3, 4][i], 48 + i * 88, 322 + y, { s: 1.15, danse: true, da: i, face: ['content', 'joie', 'malin', 'content'][i] }));
   const b = 338 + y * 1.3; g.bouton('creer', 24, b, 312, 60, ['Ouvrir un salon', 'Open a room', 'افتح صالونا'], { c: PAL.rideau, s: 30, sub: a.estEcran ? ICI : undefined }, () => a.cree(a.estEcran));
   g.bouton('rejoindre', 24, b + 72, 312, 50, ['Entrer avec un code', 'Join with a code', 'ادخل برمز'], { c: PAL.sarcelle, s: 24 }, () => a.va('entrer'));
