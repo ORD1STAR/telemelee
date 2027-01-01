@@ -13,5 +13,6 @@ export function dessine(g: G, v: any, q: Vue) {
     const s = 5 * (1 + Math.sin(u * Math.PI) * 0.6) * (1 + (g.calme ? 0 : Math.sin(g.t / 90) * 0.04)); g.rect(x - 50, 330 + 66, 100, 8, PAL.encre, 0.25); g.sp('ic_patate', x, y, { s, r: u < 1 ? u * 6 : g.calme ? 0 : Math.sin(g.t / 70) * 0.05 }); if (b.colle) { g.rond(x - 20, y + 58, 26, '#ef5fa7'); g.rond(x + 24, y + 62, 20, '#ef5fa7'); g.titre([`Colle ! ${b.colle}`, `Sticky! ${b.colle}`, `لاصقة! ${b.colle}`], 180, 190, 34, { c: '#ffb8dc' }); }
     g.cible('b' + b.id, 80, 220, 200, 230);
   }
+  if (!v.b.length) g.boite(62, 296, 236, 68, PAL.encre, { trait: '#8a86a8' });
   if (!v.b.length) g.txt(['Tout va bien. Pour l’instant.', 'All quiet. For now.', 'كل شيء هادئ. حتى الآن.'], 180, 330, { f: 'titre', s: 24, c: '#ffffff', o: PAL.encre, a: 0.8, m: 190 }); else if (B.length) g.txt(['Pousse-la, vite !', 'Flick it, quick!', 'ادفعها بسرعة!'], 180, 470, { f: 'titre', s: 26, c: '#ffffff', o: PAL.encre });
 }

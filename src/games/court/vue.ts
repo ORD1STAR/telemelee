@@ -1,8 +1,9 @@
 import type { G } from '../../client/gfx.ts';
+import { decor } from '../../client/decors.ts';
 import type { Vue } from '../../client/app.ts';
 import { COULEURS, PAL } from '../../shared/colors.ts';
 export function ecran(g: G, v: any, q: Vue) {
-  if (!v.ph) return; const a = q.app.joueur(v.a)!, b = q.app.joueur(v.b)!, seul = v.a === v.b, t = g.t / 1000; g.nuitEtoilee('#141238', '#201c58'); g.rect(g.X0, 440, g.XW, 200, '#2a2347'); for (let x = g.X0; x < g.X0 + g.XW; x += 48) g.rect(x, 440, 24, 8, '#3a3260');
+  if (!v.ph) return; const a = q.app.joueur(v.a)!, b = q.app.joueur(v.b)!, seul = v.a === v.b, t = g.t / 1000; decor(g, 'e_court'); g.rect(g.X0, 440, g.XW, 200, '#2a2347'); for (let x = g.X0; x < g.X0 + g.XW; x += 48) g.rect(x, 440, 24, 8, '#3a3260');
   g.rideau(); g.titre(seul ? ['Court-circuit', 'Short Circuit', 'ماس كهربائي'] : [`Duel ${v.k + 1} sur ${v.n}`, `Duel ${v.k + 1} of ${v.n}`, `المبارزة ${v.k + 1} من ${v.n}`], 480, 54, 36);
   const D = (j: any, x: number, s: number) => { const co = v.co[s], perdu = v.ph === 'fin' && !seul && v.g !== j.id, gag = v.ph === 'fin' && !perdu; g.boite(x - 90, 400, 180, 26, '#5a5678', { clair: '#8a86a8' }); g.perso(j.c, x + (v.ph === 'duel' && !g.calme ? Math.sin(t * 30 + s) * 2 : 0), 402, { s: 4, face: perdu ? 'ko' : gag ? 'joie' : v.bl[s] ? 'surpris' : 'fache', danse: gag, flip: s === 1, ch: j.ch }); g.boite(x - 100, 452, 200, 40, COULEURS[j.c].mid, { clair: COULEURS[j.c].light }); g.titre(j.nom, x, 472, 32, { c: '#ffffff', m: 190, l: 1 }); g.txt(String(co), x, 512, { f: 'titre', s: 28, c: PAL.creme }); };
   if (seul) D(a, 480, 0); else { D(a, 190, 0); D(b, 770, 1); }
