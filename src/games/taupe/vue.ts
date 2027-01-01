@@ -1,11 +1,12 @@
+import { hz } from '../../client/gfx.ts';
 import type { G } from '../../client/gfx.ts';
 import type { Vue } from '../../client/app.ts';
 import { COULEURS, PAL } from '../../shared/colors.ts';
 const TAUPE = ['....00000000....', '..00ffffffff00..', '.0ffffffffffff0.', '.0ffffffffffff0.', '0fff00ffff00fff0', '0fff0effff0efff0', '0ffffff00ffffff0', '0fffff0aa0fffff0', '0ffffffaaffffff0', '0fff1ffffff1fff0', '0ffffeeeeeefff0.', '0ffffeeeeeeffff0', '0fff1111111fff0.'.slice(0, 16), '0ff111111111fff0', '0ff111111111fff0', '0ff111111111fff0'];
-export function fond(g: G, v: any) { g.fond('pre' + v.v, g.XW, g.YH, 2, (q, W, H) => { const c = [['#4e9c3c', '#5aae46', '#3f8432'], ['#b8883c', '#c8984a', '#9c7030'], ['#3a5a8c', '#456aa0', '#2c4872']][v.v]; q.fillStyle = c[0]; q.fillRect(0, 0, W, H); for (let i = 0; i < W * H / 60; i++) { q.fillStyle = i % 3 ? c[1] : c[2]; const x = (i * 7919) % W, y = (i * 104729) % H; q.fillRect(x, y, 1, 2); q.fillRect(x + 2, y + 1, 1, 1); } }); }
+export function fond(g: G, v: any) { g.fond('pre' + v.v, g.XW, g.YH, 2, (q, W, H) => { const c = [['#4e9c3c', '#5aae46', '#3f8432'], ['#b8883c', '#c8984a', '#9c7030'], ['#3a5a8c', '#456aa0', '#2c4872']][v.v]; q.fillStyle = c[0]; q.fillRect(0, 0, W, H); for (let i = 0; i < W * H / 60; i++) { q.fillStyle = i % 3 ? c[1] : c[2]; const x = hz(i) % W, y = hz(i + 9973) % H; q.fillRect(x, y, 1, 2); q.fillRect(x + 2, y + 1, 1, 1); } }); }
 export function dessine(g: G, v: any, q: Vue) {
   for (let h = 0; h < 6; h++) {
-    const x = 95 + (h % 2) * 170, y = 190 + Math.floor(h / 2) * 145; g.poly(ovale(x, y + 26, 66, 26), '#5a3420', PAL.encre); g.poly(ovale(x, y + 24, 54, 18), '#1b1030');
+    const x = 95 + (h % 2) * 170, y = 205 + Math.floor(h / 2) * 170; g.poly(ovale(x, y + 26, 66, 26), '#5a3420', PAL.encre); g.poly(ovale(x, y + 24, 54, 18), '#1b1030');
     const L = v.m.filter((m: any) => m.h === h); for (const m of L) {
       const age = q.gt - m.t, sort = m.k ? Math.max(0, 1 - (q.gt - m.k) / 220) : Math.min(1, age / 140, (m.t + m.dur - q.gt) / 140); if (sort <= 0) continue; const c = m.or ? v.cs[Math.floor((q.gt - m.t) / 380 + m.id) % v.cs.length] : m.c, C = COULEURS[c], dy = (1 - sort) * 84, s = 5, px = q.S.dess?.taupe;
       g.cible('m' + m.id, x - 70, y - 82, 140, 128);

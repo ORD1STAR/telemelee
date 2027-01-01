@@ -39,7 +39,7 @@ export function demo(g: G, id: string, x: number, y: number, w: number, h: numbe
 export function etiquettes(g: G, id: string, x: number, y: number) {
   const m = META[id], T: [string, string][] = [[g.L(MODE_T[m.mode]), MODE_C[m.mode]], [g.L(GENRE_T[m.genre]), PAL.encre], [g.L(m.debout ? ['Debout', 'Standing', 'وقوفا'] : ['Assis', 'Sitting', 'جلوسا']), '#4a3a68']];
   const l = T.map(([t]) => g.mesure(t, { f: 'titre', s: 16 }) + 14), tot = l.reduce((a, b) => a + b, 0) + 6 * (T.length - 1); let u = x - tot / 2;
-  (g.rtl ? T.slice().reverse() : T).forEach(([t, c]) => { const w = g.mesure(t, { f: 'titre', s: 16 }) + 14; g.boite(u, y - 10, w, 20, c, { n: 2, trait: c === PAL.encre ? null : undefined }); g.txt(t, u + w / 2, y, { f: 'titre', s: 16, c: '#ffffff' }); u += w + 6; });
+  (g.rtl ? T.slice().reverse() : T).forEach(([t, c]) => { const w = g.mesure(t, { f: 'titre', s: 16 }) + 14; g.boite(u, y - 12, w, 24, c, { n: 2, trait: c === PAL.encre ? null : undefined }); g.txt(t, u + w / 2, y, { f: 'titre', s: 16, c: '#ffffff' }); u += w + 6; });
 }
 /** Symboles de la pose : étoile contre étoile, cœur contre cœur. */
 export function symbole(g: G, s: number, x: number, y: number, r: number) {

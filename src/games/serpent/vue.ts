@@ -1,7 +1,8 @@
+import { hz } from '../../client/gfx.ts';
 import type { G } from '../../client/gfx.ts';
 import type { Vue } from '../../client/app.ts';
 import { COULEURS, PAL } from '../../shared/colors.ts';
-export function fond(g: G, _v: any, q: Vue) { const C = COULEURS[q.js[q.d].c]; g.fond('serp' + q.js[q.d].c, g.XW, g.YH, 2, (c, W, H) => { c.fillStyle = '#e0b870'; c.fillRect(0, 0, W, H); for (let i = 0; i < W * H / 50; i++) { c.fillStyle = i % 2 ? '#d0a45c' : '#ecc884'; c.fillRect((i * 7919) % W, (i * 104729) % H, 2, 1); } c.fillStyle = C.mid; c.globalAlpha = 0.35; c.fillRect(0, 0, W, 4); }); }
+export function fond(g: G, _v: any, q: Vue) { const C = COULEURS[q.js[q.d].c]; g.fond('serp' + q.js[q.d].c, g.XW, g.YH, 2, (c, W, H) => { c.fillStyle = '#e0b870'; c.fillRect(0, 0, W, H); for (let i = 0; i < W * H / 50; i++) { c.fillStyle = i % 2 ? '#d0a45c' : '#ecc884'; c.fillRect(hz(i) % W, hz(i + 9973) % H, 2, 1); } c.fillStyle = C.mid; c.globalAlpha = 0.35; c.fillRect(0, 0, W, 4); }); }
 export function dessine(g: G, v: any) {
   for (const m of v.murs) { const h = m === 0 || m === 2; for (let k = 0; k < (h ? 15 : 9); k++) { const x = h ? (m === 0 ? 352 : 8) : k * 42 + 12, y = h ? 64 + k * 40 : m === 1 ? 628 : 60; g.boite(x - (h ? 9 : 20), y - (h ? 18 : 8), h ? 18 : 40, h ? 36 : 16, '#a8481a', { n: 2, clair: '#f5843d' }); } }
   if (v.p) { const y = v.p[1] + (g.calme ? 0 : Math.sin(g.t / 180) * 3); g.rond(v.p[0], y, 20, v.p[2] ? PAL.or : '#e5484d', PAL.encre, 3); g.rect(v.p[0] - 9, y - 11, 8, 6, '#ffffff'); g.rect(v.p[0] - 1, y - 28, 4, 10, '#6a3820'); g.rect(v.p[0] + 3, y - 28, 10, 5, '#5fbf45'); }

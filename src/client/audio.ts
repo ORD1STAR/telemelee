@@ -104,6 +104,7 @@ export class Son {
   private fait(n: string, v: number) {
     if (!this.c || this.c.state !== 'running') return; const t = this.c.currentTime + 0.001, o = this.osc.bind(this), b = this.souffle.bind(this), h = this.hz;
     if (n.startsWith('arrivee')) { const i = +n.slice(7) || 0, m = [55, 59, 62, 65, 67, 71, 74, 79][i % 8]; o('triangle', h(m), t, 0.9, 0.35); o('square', h(m + 12), t, 0.25, 0.08, { lp: 3000 }); if (i === 7) [55, 59, 62, 65, 67, 71, 74, 79].forEach((x, k) => o('triangle', h(x), t + 0.35 + k * 0.02, 1.6, 0.14)); return; }
+    if (n.startsWith('miaou')) { const i = +n.slice(5) || 0, f = [520, 410, 640, 460, 700, 560, 360, 600][i % 8], d = [0.5, 0.65, 0.34, 0.55, 0.3, 0.45, 0.75, 0.4][i % 8]; o('sawtooth', f * 0.8, t, 0.09, 0.1, { f1: f * 1.15, lp: 2200 }); o(i % 2 ? 'square' : 'sawtooth', f * 1.1, t + 0.08, d, i % 2 ? 0.1 : 0.14, { f1: f * 0.72, lp: 2400, lp1: 900, a: 0.05, vib: 20 + i * 8 }); return; }
     switch (n) {
       case 'clic': o('square', 900, t, 0.04, 0.12, { f1: 500 }); break;
       case 'toc': o('sine', 240, t, 0.12, 0.6, { f1: 70 }); b(t, 0.05, 0.25, { type: 'bandpass', f: 1200 }); o('square', 660, t + 0.02, 0.08, 0.1, { f1: 990 }); break;

@@ -38,7 +38,7 @@ export class TaupeJeu extends Jeu {
   touche(d: number, e: Evt) {
     if (e.e !== 'd' || e.id[0] !== 'm') return;
     const m = this.m.find(x => x.id === +e.id.slice(1) && x.d === d); if (!m || m.k) return;
-    const x = 95 + (m.h % 2) * 170, y = 190 + Math.floor(m.h / 2) * 145;
+    const x = 95 + (m.h % 2) * 170, y = 205 + Math.floor(m.h / 2) * 170;
     if (--m.pv > 0) { this.fx(d, { s: 'casque', eclat: { x, y: y - 30, c: '#c8ccd8' } }); return; }
     m.k = this.gt; let c = this.couleurDe(m);
     if (c < 0) { this.score[0]--; this.fx(d, { s: 'rate', pop: { x, y: y - 50, t: '-1', c: '#ff9a8a' }, secousse: 4 }); return; }

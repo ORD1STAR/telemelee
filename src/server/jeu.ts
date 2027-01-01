@@ -23,7 +23,7 @@ export abstract class Jeu {
   score: number[]; points: number[] | null = null;
   hors: boolean[]; envois: Envoi[] = []; stats: { i: number; k: string; v: number }[] = [];
   /** Musique : tempo relatif, arrêt, ou une seule partie par téléphone. */
-  mus: { on: boolean; rate: number } = { on: true, rate: 1 };
+  mus: { on: boolean; rate: number; p?: string[] } = { on: true, rate: 1 };
   album: { k: string; d: any } | null = null;       // souvenir à garder dans l'album
   /** Caractère d'un robot (0 à 2), tiré à chaque partie pour qu'aucun siège ne soit avantagé. */
   carac: number[] = [];
