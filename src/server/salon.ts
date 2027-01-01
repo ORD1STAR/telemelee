@@ -8,7 +8,7 @@ import { Rng } from '../shared/rng.ts';
 import { bareme, type Jeu } from './jeu.ts';
 import { cree } from './registre.ts';
 import { groupeVide, type Groupe, type Soiree, type Store } from './store.ts';
-import { replique, type Hote } from './repliques.ts';
+import { REPLIQUES, replique, type Hote } from './repliques.ts';
 
 export type Phase = 'salon' | 'vote' | 'pose' | 'mission' | 'regle' | 'jeu' | 'podium' | 'entracte' | 'repos' | 'proces' | 'declaration' | 'revelation' | 'fin' | 'solofin';
 export interface P extends Joueur { jeton: string; pts: number; joker: boolean; vole: number; passe: boolean; absent: number; virt?: boolean; batterie?: number; dernierGeste: number; permis?: boolean; langue?: string }
@@ -93,6 +93,9 @@ export class Salon {
   tous(fx: Fx) { for (const c of this.clients.values()) c.fx.push(fx); }
   vers(p: P | undefined, fx: Fx) { for (const c of this.clients.values()) if (c.p === p) c.fx.push(fx); }
   ecrans(fx: Fx) { for (const c of this.clients.values()) if (c.kind === 'ecran') c.fx.push(fx); }
+  private cats = new Set<string>();
+  /** Une réplique propre à un jeu ne sert qu'une fois par soirée. */
+  dejaDit(c: string) { if (!REPLIQUES[c] || this.cats.has(c)) return true; this.cats.add(c); return false; }
   dit(cat: string, v: Record<string, string | number> = {}) { const r = replique(cat, this.rng, v); if (r) this.tonton = { ...r, at: this.temps }; }
   private phaseA(ph: Phase, duree = 0) { this.phase = ph; this.pt = this.temps; this.pe = duree ? this.temps + duree * this.f : 0; this.prets.clear(); }
 
@@ -156,7 +159,7 @@ export class Salon {
     if (this.manche === 0 && !this.echauffement && !this.solo && this.joueurs.length >= 3 && this.opts.traitre) { this.phaseA('mission', D.mission); this.dit('mission'); return; }
     this.vaRegle();
   }
-  vaRegle() { this.phaseA('regle', META[this.jeuId].son ? D.regle + 2500 : D.regle); this.dit('regle', {}); }
+  vaRegle() { this.phaseA('regle', META[this.jeuId].son ? D.regle + 2500 : D.regle); this.dit(this.dejaDit('avant_' + this.jeuId) ? 'regle' : 'avant_' + this.jeuId, {}); }
   vaJeu() {
     const sg = this.sieges; let occ = sg;
     if (this.piment?.id === 'chaise' && !this.echauffement) occ = sg.map((_, i) => sg[(i - 1 + sg.length) % sg.length]);   // le siège i est joué par son voisin
@@ -204,7 +207,7 @@ export class Salon {
     this.res = { jeu: this.jeuId, gains, avant, scores: Object.fromEntries(this.occ.map((p, i) => [p.id, brut[i]])), coop: coop ? j.points![0] : 0, gagnants: gagnants.map(p => p.id), final };
     this.joues.push(this.jeuId); this.manche++; this.depuisRepos++; this.jeu = null; this.denonce = {};
     const g = gagnants[0]?.nom ?? '', l = perdants[0]?.nom ?? '', ec = Math.max(...this.joueurs.map(p => p.pts)) - Math.min(...this.joueurs.map(p => p.pts));
-    if (nul) this.dit('egalite'); else if (coop) this.dit(j.points![0] >= 3 ? 'groupeOk' : 'groupeRate'); else if (this.rng.b(0.25) && ec >= 8) this.dit('ecart', { n: ec }); else if (this.rng.b(0.5) && l) this.dit('moquerie', { a: l, b: g }); else this.dit('bravo', { a: g, b: l });
+    if (nul) this.dit('egalite'); else if ((g || coop && j.points![0] >= 3) && this.rng.b(0.6) && !this.dejaDit('apres_' + this.res.jeu)) this.dit('apres_' + this.res.jeu, { a: g || this.joueurs[0].nom }); else if (coop) this.dit(j.points![0] >= 3 ? 'groupeOk' : 'groupeRate'); else if (this.rng.b(0.25) && ec >= 8) this.dit('ecart', { n: ec }); else if (this.rng.b(0.5) && l) this.dit('moquerie', { a: l, b: g }); else this.dit('bravo', { a: g, b: l });
     this.phaseA('podium', D.podium); this.tous({ s: 'fanfare' }); gagnants.forEach(p => this.vers(p, { s: 'victoire' }));
     if (this.piment && --this.piment.reste < 0) this.piment = null;
   }

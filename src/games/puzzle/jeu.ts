@@ -14,7 +14,7 @@ export class PuzzleJeu extends Jeu {
   termine() { const m = this.pts.reduce((a, b) => a + b, 0) / 3; this.groupe(Math.max(1, Math.round(m))); this.fin(); }
   touche(d: number, e: Evt) {
     if (e.e !== 'd' || e.id !== 'z' || this.ok || this.touches.includes(d) || this.gt < this.faute + 700) return; const r = this.touches.length; if (this.perm[d] !== r) { this.touches = []; this.faute = this.gt; this.fx('tous', { s: 'faux' }); this.fx(d, { flash: '#e5484d', secousse: 10 }); return; }
-    this.touches.push(d); this.fx(d, { s: 'arrivee' + Math.min(7, r), eclat: { x: 180, y: 320, c: '#ffd24a' } }); if (this.touches.length === this.n) { this.ok = this.gt; const t = this.gt - this.t0; this.pts.push(t < 22000 ? 5 : t < 40000 ? 3 : 1); this.fx('tous', { s: 'trouve', flash: '#ffffff' }); }
+    this.touches.push(d); this.fx(d, { s: 'arrivee' + Math.min(7, r), eclat: { x: 180, y: 320, c: '#ffd24a' } }); if (this.touches.length === this.n) { this.ok = this.gt; const t = this.gt - this.t0; this.pts.push(t < 30000 ? 5 : t < 60000 ? 3 : 1); this.fx('tous', { s: 'trouve', flash: '#ffffff' }); }
   }
   vue(d: number) { const r = this.touches.indexOf(d); return { im: this.im[this.k] ?? 0, k: this.k, tr: this.perm[d], n: this.n, r, ok: this.ok ? 1 : 0, ech: this.echange ? 1 : 0, nt: this.touches.length, p: this.ok ? this.pts.at(-1) : 0 }; }
   robot(i: number) { if (this.gt > this.rob && !this.ok && this.perm[i] === this.touches.length && this.rng.b(0.5)) this.touche(i, { e: 'd', id: 'z', p: 0, x: 0, y: 0, t: this.gt }); }

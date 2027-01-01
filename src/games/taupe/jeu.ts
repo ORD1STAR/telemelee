@@ -32,7 +32,7 @@ export class TaupeJeu extends Jeu {
       if (or) this.orFait = v;
       const moins = this.rng.shuffle(act).sort((a, b) => this.m.filter(m => m.c === a).length - this.m.filter(m => m.c === b).length)[0];
       const c = this.n === 1 && this.rng.b(0.35) ? -1 : moins;
-      this.m.push({ id: this.nid++, d, h, c, t: this.gt, dur: or ? 2600 : this.n === 1 ? [1300, 1050, 850][v] : [1700, 1350, 1100][v], pv: v >= 1 && !or && this.rng.b(0.3) ? 2 : 1, or });
+      this.m.push({ id: this.nid++, d, h, c, t: this.gt, dur: or ? 2600 : this.n === 1 ? [1300, 1050, 850][v] : [1600, 1300, 1000][v], pv: v >= 1 && !or && this.rng.b(0.3) ? 2 : 1, or });
     }
   }
   touche(d: number, e: Evt) {

@@ -353,4 +353,154 @@ Trente secondes de silence. Un record pour vous. | Thirty seconds of silence. A 
 [mission fax]
 Lisez, mémorisez, mentez. Dans cet ordre. | Read, memorise, lie. In that order. | اقرؤوا، احفظوا، اكذبوا. بهذا الترتيب.
 Un sourire, et vous êtes suspect. | One smile and you’re a suspect. | ابتسامة واحدة وتصبح مشتبها به.
+[avant_taupe tonton]
+Elles ont vos bérets. Reprenez-les. | They stole your berets. Get them back. | سرقت قبعاتكم. استعيدوها.
+[avant_patate bip]
+Ça chauffe ! Ça chauffe ! Je n’aime pas ça ! | It’s hot! It’s hot! I don’t like this! | إنها تسخن! تسخن! لا يعجبني هذا!
+[avant_serpent mamie]
+Ne tirez pas dessus, il n’aime pas ça. | Don’t pull it, it hates that. | لا تشدوه، لا يحب ذلك.
+[avant_doigts mamie]
+Lavez vos mains d’abord. Je vous connais. | Wash your hands first. I know you. | اغسلوا أيديكم أولا. أنا أعرفكم.
+[avant_fil bip]
+Huit fils, trois bons, et moi qui tremble ! | Eight wires, three good, and me shaking! | ثمانية أسلاك، ثلاثة صحيحة، وأنا أرتجف!
+[avant_coffre fax]
+Un chiffre est faux. Son porteur transpire déjà. | One number is false. Its owner is sweating. | رقم كاذب. وصاحبه يتعرق منذ الآن.
+[avant_mur tonton]
+Le maçon est parti. Débrouillez-vous. | The builder has left. You’re on your own. | غادر البنّاء. تدبروا أمركم.
+[avant_palet tonton]
+Mettez un pull, on joue sur la glace. | Put a jumper on, we’re on ice. | البسوا معطفا، سنلعب على الجليد.
+[avant_puzzle mamie]
+Chaque morceau à sa place. Les coudes aussi. | Every piece in its place. Elbows too. | كل قطعة في مكانها. والمرافق أيضا.
+[avant_echo mamie]
+Répétez après moi. Non, après lui. | Repeat after me. No, after that one. | كرروا بعدي. لا، بعده هو.
+[avant_fuite bip]
+Il y a de l’eau partout ! Presque ! | Water everywhere! Almost! | الماء في كل مكان! تقريبا!
+[avant_pickpocket fax]
+Je note tout. Surtout les mains. | I’m writing it all down. Hands especially. | أسجل كل شيء. الأيدي خصوصا.
+[avant_pacte fax]
+Serrez-vous la main. Puis comptez vos doigts. | Shake hands. Then count your fingers. | تصافحوا. ثم عدّوا أصابعكم.
+[avant_bonneteau tonton]
+Regardez bien les mains. Pas les yeux, les mains. | Watch the hands. Not the eyes, the hands. | راقبوا اليدين. لا العينين، اليدين.
+[avant_orchestre tonton]
+Le chef est en grève. À vous la baguette. | The conductor’s on strike. Over to you. | المايسترو مضرب. العصا لكم.
+[avant_chariots tonton]
+Le marché est bondé. Foncez quand même. | The market is packed. Floor it anyway. | السوق مزدحم. انطلقوا رغم ذلك.
+[avant_carambole tonton]
+Sept planètes, un trou noir, zéro assurance. | Seven planets, one black hole, no insurance. | سبعة كواكب، ثقب أسود، وبلا تأمين.
+[avant_chat mamie]
+Qui a encore laissé une casserole sur le toit ? | Who left a pot on the roof again? | من ترك قدرا على السطح مجددا؟
+[avant_the mamie]
+J’ai fait le thé. Presque tout est buvable. | I made the tea. Most of it is drinkable. | أعددت الشاي. معظمه صالح للشرب.
+[avant_dessin tonton]
+Un artiste, et une bande de faussaires. | One artist and a bunch of forgers. | فنان واحد وعصابة مزورين.
+[avant_quiz tonton]
+Misez gros. La culture, c’est pour les autres. | Bet big. Knowledge is for other people. | راهنوا بقوة. الثقافة للآخرين.
+[avant_combien mamie]
+Un de trop et tout est perdu. Comme au marché. | One too many and it’s lost. Like at market. | واحد زائد ويضيع كل شيء. كما في السوق.
+[avant_court bip]
+Gauche ! Droite ! Gauche ! Je suis en nage ! | Left! Right! Left! I’m drenched! | يسار! يمين! يسار! أنا أتصبب عرقا!
+[avant_corde tonton]
+La boue vient d’être livrée. Fraîche. | The mud was just delivered. Fresh. | وصل الطين للتو. طازج.
+[avant_balltrap tonton]
+Visez les assiettes. Je répète, les assiettes. | Aim at the plates. I repeat, the plates. | صوبوا نحو الصحون. أكرر، الصحون.
+[avant_laby mamie]
+J’ai perdu mes lunettes là-dedans en 1974. | I lost my glasses in there in 1974. | أضعت نظارتي هناك سنة 1974.
+[avant_sumo tonton]
+Saluez, poussez, excusez-vous. Dans cet ordre. | Bow, push, apologise. In that order. | انحنوا، ادفعوا، اعتذروا. بهذا الترتيب.
+[avant_quiadit fax]
+Je reconnais les styles. Et les fautes. | I recognise styles. And spelling mistakes. | أميّز الأساليب. والأخطاء الإملائية.
+[avant_photo tonton]
+Ce n’est pas flou, c’est artistique. | It’s not blurry, it’s artistic. | ليست ضبابية، إنها فنية.
+[avant_encheres fax]
+Une amende se cache ici. Signée par moi. | There’s a fine in here. Signed by me. | هنا غرامة مخبأة. بتوقيعي.
+[avant_crepes mamie]
+Ma cuisine, mes règles. Pas de crêpe au plafond. | My kitchen, my rules. No pancakes on the ceiling. | مطبخي وقواعدي. لا فطائر على السقف.
+[avant_chaises tonton]
+Une place de moins. On ne se battra pas. Si. | One seat short. No fighting. Well, maybe. | مقعد ناقص. لن نتشاجر. بل سنفعل.
+[avant_reveil mamie]
+Chut. Quelqu’un a oublié d’éteindre son réveil. | Hush. Somebody forgot their alarm clock. | هدوء. أحدهم نسي منبهه.
+[avant_memory mamie]
+Moi, j’oublie tout. C’est pour ça que j’arbitre. | I forget everything. That’s why I referee. | أنا أنسى كل شيء. لذلك أنا الحَكَم.
+[avant_tunnel tonton]
+Le train a du retard. Et aucune destination. | The train is late. And going nowhere known. | القطار متأخر. ولا أحد يعرف وجهته.
+[avant_moutons mamie]
+Comptez-les, mais ne vous endormez pas. | Count them, but don’t fall asleep. | عدّوها، لكن لا تناموا.
+[avant_peinture tonton]
+J’avais dit une deuxième couche. Pas huit. | I asked for a second coat. Not eight. | طلبت طبقة ثانية. لا ثماني طبقات.
+[avant_portrait fax]
+Le suspect a un visage. C’est déjà ça. | The suspect has a face. It’s a start. | للمشتبه به وجه. هذه بداية.
+[avant_oeil bip]
+Il dort ? Il dort vraiment ? Tu es sûr ? | Is it asleep? Really asleep? You sure? | هل نام؟ نام حقا؟ هل أنت متأكد؟
+[avant_tribunal fax]
+Tout ce que vous direz amusera les autres. | Anything you say will amuse the others. | كل ما ستقولونه سيسلي الآخرين.
+[avant_bombe bip]
+Un mot, vite ! N’importe lequel ! Pas celui-là ! | A word, quick! Any word! Not that one! | كلمة، بسرعة! أي كلمة! ليست هذه!
+[avant_front tonton]
+Tout le monde le voit, sauf toi. Classique. | Everyone can see it but you. Classic. | الجميع يراها إلا أنت. كالعادة.
+[avant_serveur mamie]
+Si tu renverses, tu passes la serpillière. | You spill it, you mop it. | من يسكب الماء يمسح الأرض.
+[avant_cache mamie]
+Pas dans le four. On a déjà eu le cas. | Not in the oven. It has happened before. | ليس في الفرن. حدث ذلك من قبل.
+[avant_statues tonton]
+Dansez comme si je ne filmais pas. | Dance like I’m not filming. | ارقصوا وكأنني لا أصوّر.
+[apres_taupe tonton]
+{a} a la main leste. Les taupes portent plainte. | {a} has quick hands. The moles are suing. | {a} سريع اليد. الخلدان سترفع شكوى.
+[apres_patate tonton]
+{a} finit avec ses sourcils. Un exploit. | {a} still has eyebrows. Impressive. | {a} احتفظ بحاجبيه. إنجاز.
+[apres_serpent mamie]
+Il a bien mangé, ce petit. | The little one ate well. | أكل الصغير جيدا.
+[apres_doigts mamie]
+{a} a des doigts de pianiste. Ou de pieuvre. | {a} has pianist fingers. Or octopus ones. | أصابع {a} أصابع عازف. أو أخطبوط.
+[apres_mur tonton]
+{a} repart avec assez de briques pour un garage. | {a} leaves with enough bricks for a garage. | {a} جمع طوبا يكفي لبناء مرآب.
+[apres_palet tonton]
+{a} patine, les autres glissent. | {a} skates, the others slip. | {a} يتزلج، والآخرون ينزلقون.
+[apres_pickpocket fax]
+Vérifiez vos poches. {a} est encore dans la pièce. | Check your pockets. {a} is still here. | تفقدوا جيوبكم. {a} ما زال هنا.
+[apres_pacte fax]
+{a} a signé. Avec l’encre des autres. | {a} signed. With someone else’s ink. | {a} وقّع. بحبر الآخرين.
+[apres_bonneteau tonton]
+{a} a l’œil. Gardez-le loin des cartes. | {a} has the eye. Keep the cards away. | {a} حاد النظر. أبعدوا عنه الورق.
+[apres_chariots tonton]
+{a} gagne. Il reste trois pastèques au marché. | {a} wins. Three watermelons left at market. | {a} يفوز. بقيت ثلاث بطيخات في السوق.
+[apres_carambole tonton]
+{a} reste en orbite. Les autres sont en vacances. | {a} stays in orbit. The others are on holiday. | {a} بقي في المدار. والآخرون في إجازة.
+[apres_chat mamie]
+{a} retombe sur ses pattes. La sardine aussi. | {a} lands on all fours. So does the sardine. | {a} هبط على قوائمه. والسردينة أيضا.
+[apres_the mamie]
+{a} n’a pas fini sa tasse. Malin. | {a} didn’t finish the cup. Clever. | {a} لم يكمل فنجانه. ذكي.
+[apres_dessin tonton]
+{a} mérite un musée. Ou une gomme. | {a} deserves a museum. Or an eraser. | {a} يستحق متحفا. أو ممحاة.
+[apres_quiz tonton]
+{a} savait. Ou {a} a eu de la chance. | {a} knew it. Or {a} got lucky. | {a} كان يعرف. أو كان محظوظا.
+[apres_combien mamie]
+{a} compte juste. Je lui confierais mes courses. | {a} counts well. I’d trust them with my shopping. | {a} يحسب جيدا. سأكلفه بمشترياتي.
+[apres_court bip]
+{a} est en surtension ! Reculez ! | {a} is overcharged! Stand back! | {a} مشحون كهربائيا! ابتعدوا!
+[apres_balltrap tonton]
+{a} vise bien. Je me tiendrai loin. | {a} has good aim. I’ll keep my distance. | {a} يصوب جيدا. سأبقى بعيدا.
+[apres_sumo tonton]
+{a} garde le cercle. Et la ceinture. | {a} keeps the ring. And the belt. | {a} يحتفظ بالحلبة. وبالحزام.
+[apres_quiadit fax]
+{a} lit entre les lignes. J’en ferai un rapport. | {a} reads between the lines. I’ll report it. | {a} يقرأ ما بين السطور. سأكتب تقريرا.
+[apres_photo tonton]
+{a} n’a pas besoin de lunettes, apparemment. | {a} doesn’t need glasses, apparently. | يبدو أن {a} لا يحتاج نظارة.
+[apres_encheres fax]
+Adjugé. {a} a flairé l’amende. | Sold. {a} smelled the fine coming. | بيع. {a} شم رائحة الغرامة.
+[apres_chaises mamie]
+{a} est assis. Les autres font la vaisselle. | {a} has a seat. The others do the dishes. | {a} جالس. والآخرون يغسلون الصحون.
+[apres_memory mamie]
+{a} n’oublie rien. Méfiez-vous demain matin. | {a} forgets nothing. Beware tomorrow morning. | {a} لا ينسى شيئا. احذروا صباح الغد.
+[apres_moutons mamie]
+{a} rentre les moutons. Il manque le chien. | {a} brings the sheep home. No dog needed. | {a} أعاد الخراف. ينقص الكلب فقط.
+[apres_peinture tonton]
+{a} a repeint la table. Il reste le plafond. | {a} repainted the table. Ceiling’s next. | {a} دهن الطاولة. بقي السقف.
+[apres_oeil bip]
+{a} n’a pas cligné ! Moi, si ! | {a} didn’t blink! I did! | {a} لم يرمش! أنا رمشت!
+[apres_bombe bip]
+Ça a explosé ! Je l’avais dit ! | It blew up! I told you! | انفجرت! لقد حذرتكم!
+[apres_serveur mamie]
+{a} sert à table dimanche. C’est décidé. | {a} is serving on Sunday. It’s settled. | {a} سيقدم الطعام يوم الأحد. تقرر الأمر.
+[apres_statues tonton]
+{a} n’a pas bougé. On vérifie le pouls. | {a} didn’t move. Someone check the pulse. | {a} لم يتحرك. فليتفقد أحدكم نبضه.
 `;

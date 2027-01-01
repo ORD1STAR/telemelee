@@ -8,7 +8,7 @@ interface Pl { i: number; x: number; y: number; vx: number; vy: number; vise: { 
 const R = 100, r0 = 8, VMAX = 150, T = { choix: 9000, vise: 7000, bilan: 1700, manche: 3200 };
 /** Carambole : viser en secret, tirer tous ensemble, rester en orbite. Règles du GDD 2. */
 export class CaramboleJeu extends Jeu {
-  p: Pl[] = []; ph: 'choix' | 'vise' | 'roule' | 'bilan' | 'manche' = 'choix'; t0 = 0; tour = 0; manche = 0; et: number[]; trou = 12; trous: [number, number, number][] = []; obst: [number, number, number, number][] = []; arene = 0; ordre: number[] = []; arenes: number[]; leurres: { x: number; y: number }[] = []; gagnant = -1; prets = new Set<number>();
+  p: Pl[] = []; ph: 'choix' | 'vise' | 'roule' | 'bilan' | 'manche' = 'choix'; t0 = 0; tour = 0; manche = 0; et: number[]; trou = 12; trous: [number, number, number][] = []; obst: [number, number, number, number][] = []; arene = 0; ordre: number[] = []; arenes: number[]; leurres: { x: number; y: number }[] = []; gagnant = -1; /** Arrêt sur image au gros choc. */ gel = 0; prets = new Set<number>();
   constructor(e: Env) { super('carambole', e); this.et = Array(this.n).fill(0); this.arenes = [0, ...this.rng.shuffle([1, 2, 3, 4, 5])]; this.secs = 180; }
   debut() { this.nouvelle(); }
   nouvelle() {
@@ -22,7 +22,7 @@ export class CaramboleJeu extends Jeu {
   tick(dt: number) {
     const e = this.gt - this.t0, tous = this.actifs().every(i => this.prets.has(i)); if (this.ph === 'choix') { if (e > T.choix || this.p.every(p => p.mort || p.pv)) { this.p.forEach(p => { if (!p.pv) p.pv = p.choix[0]; }); this.va('vise'); } }
     else if (this.ph === 'vise') { if (e > T.vise || (tous && e > 1500)) this.tire(); }
-    else if (this.ph === 'roule') { const k = 6; for (let i = 0; i < k; i++) this.pas(dt / 1000 / k, e); if (e > 700 && this.viv.every(p => Math.hypot(p.vx, p.vy) < 2.5) || e > 6000) this.finTour(); }
+    else if (this.ph === 'roule') { if (this.gt < this.gel) return; const k = 6; for (let i = 0; i < k; i++) this.pas(dt / 1000 / k, e); if (e > 700 && this.viv.every(p => Math.hypot(p.vx, p.vy) < 2.5) || e > 6000) this.finTour(); }
     else if (this.ph === 'bilan') { if (e > T.bilan) { if (this.viv.length <= 1) return this.finManche(); this.tour++; this.maj(); for (const p of this.viv) if (this.dansTrou(p)) this.meurt(p); if (this.viv.length <= 1) return this.finManche(); this.va('vise'); } }
     else if (e > T.manche) { this.manche++; if (Math.max(...this.et) >= 2 || this.gt > 125000 || this.manche >= 5) { this.et.forEach((x, i) => { this.score[i] += x * 20; }); return this.fin(); } this.nouvelle(); }
   }
@@ -52,7 +52,7 @@ export class CaramboleJeu extends Jeu {
   heurte(a: Pl, b: Pl) {
     if (a.mort && b.mort || this.actif(a, 'fantome') || this.actif(b, 'fantome')) return; const ra = a.mort ? 3.4 : r0, rb = b.mort ? 3.4 : r0, dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy); if (d >= ra + rb || d === 0) return;
     const nx = dx / d, ny = dy / d, M = (p: Pl) => (p.mort ? 0.25 : this.actif(p, 'ancre') ? 60 : this.actif(p, 'lourd') ? 3 : 1), ma = M(a), mb = M(b), v = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny; const over = ra + rb - d; a.x -= nx * over * mb / (ma + mb); a.y -= ny * over * mb / (ma + mb); b.x += nx * over * ma / (ma + mb); b.y += ny * over * ma / (ma + mb); if (v >= 0) return;
-    const j = -1.95 * v / (1 / ma + 1 / mb); a.vx -= j * nx / ma; a.vy -= j * ny / ma; b.vx += j * nx / mb; b.vy += j * ny / mb; a.par = b.i; b.par = a.i; this.choc({ ...a, x: a.x + nx * ra, y: a.y + ny * ra }, Math.abs(v) / 60);
+    const j = -1.95 * v / (1 / ma + 1 / mb); a.vx -= j * nx / ma; a.vy -= j * ny / ma; b.vx += j * nx / mb; b.vy += j * ny / mb; a.par = b.i; b.par = a.i; if (v < -95 && !a.mort && !b.mort && this.gt > this.gel + 400) { this.gel = this.gt + 85; this.fx('ecran', { secousse: 7 }); } this.choc({ ...a, x: a.x + nx * ra, y: a.y + ny * ra }, Math.abs(v) / 60);
     for (const [p, q] of [[a, b], [b, a]]) if (p.boum) { p.boum = false; for (const z of this.p) if (z !== p && !z.mort) { const X = z.x - p.x, Y = z.y - p.y, D = Math.hypot(X, Y) || 1; if (D < 46) { const f = (1 - D / 46) * 150 + 40; z.vx += X / D * f; z.vy += Y / D * f; z.par = p.i; } } void q; this.fx('ecran', { s: 'boum', secousse: 12, eclat: { x: 480 + p.x * 2.25, y: 290 + p.y * 2.25, c: '#ffa23c', n: 34 } }); }
   }
   finTour() { for (const p of this.p) { p.vx = p.vy = 0; if (p.on) { p.pv = ''; p.on = false; } } for (const p of this.p) if (!p.mort && p.cible >= 0) { const c = this.p[p.cible]; if (c.mort && c.mort >= this.t0) { p.pv = this.rng.pick(Object.keys(POUVOIRS)); this.fx(p.i, { s: 'or', vib: 60 }); this.score[p.i] += 1; } } this.p.forEach(p => { p.cible = -1; p.vise = { x: 0, y: 0 }; }); this.va('bilan'); }

@@ -23,13 +23,16 @@ Le GDD laisse des points ouverts. Voici ce qui a été décidé, et pourquoi.
 ## Les jeux
 
 - **La Taupe** : la taupe dorée change de béret deux à trois fois par seconde, pour qu'on la dispute.
+- **La Taupe, suite** : un téléphone ne sait pas à qui est le doigt. Toucher la taupe d'un autre lui donne le point, sans retirer le tien. Les durées (1,6 s puis 1 s) comptent la montée et la descente.
+- **Puzzle éclaté** : six images dessinées, pas encore de photos du groupe. Les points d'une partie sont la moyenne des trois images.
+- **Portrait-robot** : chacun règle une partie du visage avec deux flèches, au lieu de déplacer les téléphones. Même discussion, moins de risques pour les écrans.
 - **Patate chaude, Palet** : un lancer part vers le voisin le plus proche de la direction du doigt. En mode Précipice, un lancer trop mou tombe.
 - **Le mur** : on garde le doigt 0,4 seconde pour prendre une brique. Une tape courte la fait tomber plus vite, c'est le coup tordu.
 - **Le pacte** : à trois joueurs ou en nombre impair, un groupe de trois se forme. Une seule trahison y rafle tout.
 - **Le coffre** : le porteur du faux chiffre voit un doublon. Sa vraie place est la place manquante.
 - **Carambole** : deux étoiles pour gagner, trois pouvoirs au choix à chaque manche, le contrat se choisit en touchant sa cible.
 - **Thé Noir** : les règles du GDD 3. Les pouvoirs des personnages arrivent à la deuxième partie du groupe.
-- **Chat Perché** : toute la course tient sur un écran, sur trois étages de toits, pour que personne ne sorte de l'image. Quatre manches au lieu de cinq, les onze pièges du GDD 1, quinze emplacements. Un robot court le parcours avant d'accepter un piège : si c'est infaisable, le piège glisse à un autre emplacement.
+- **Chat Perché** : toute la course tient sur un écran, sur trois étages de toits, pour que personne ne sorte de l'image. Quatre manches au lieu de cinq, les onze pièges du GDD 1, quinze emplacements. Un robot court le parcours avant d'accepter un piège : si c'est infaisable, le piège glisse à un autre emplacement. Chaque quartier a sa mécanique : cordes qui font rebondir, caisses qui tanguent, lianes, vent. L'arête va à la tête de celui qui piège le plus.
 - **Enchères aveugles** : pour chaque boîte, une personne a vu le contenu. Elle peut le dire, ou mentir.
 - **Sur le front** : à la fin de son tour, celui qui devinait cherche le menteur.
 - **Cache-tél** : deux manches, et celui qui cache choisit quand son téléphone se tait.
@@ -38,6 +41,10 @@ Le GDD laisse des points ouverts. Voici ce qui a été décidé, et pourquoi.
 - **Objection** : dans Chaises musicales, Le réveil, Bombe à mots et Cache-tél, le groupe peut contester le nom touché. La question est reposée.
 - **Questions et mots** : le groupe garde en mémoire les 120 derniers de chaque jeu, pour ne pas retomber dessus d'une soirée à l'autre.
 - **Le défi du jour** ramène chaque jeu à une note sur la même échelle, sinon la peinture écraserait les deux autres.
+
+## Les animateurs
+
+- **377 répliques**, dont une avant chaque jeu et une après la plupart. Une réplique propre à un jeu ne sert qu'une fois, et les 150 dernières entendues ne reviennent pas.
 
 ## La technique
 
@@ -51,4 +58,4 @@ Le GDD laisse des points ouverts. Voici ce qui a été décidé, et pourquoi.
 
 ## Ce qui n'a pas pu être vérifié ici
 
-Les tests font tourner le vrai client et le vrai serveur, mais dans une page simulée. Il reste à essayer sur de vrais téléphones : la fluidité, les capteurs, le volume des sons, et l'alignement des écrans sur une vraie table.
+Les tests font tourner le vrai client et le vrai serveur, mais dans une page simulée. Aucun navigateur réel n'était disponible. La pile Docker complète (jeu, PostgreSQL, Caddy en HTTPS) a été lancée et jouée à cinq, redémarrage compris. Il reste à essayer sur de vrais téléphones : la fluidité, les capteurs, le volume des sons, et l'alignement des écrans sur une vraie table.
