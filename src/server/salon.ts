@@ -412,6 +412,7 @@ export class Salon {
         const g = dt * this.vitesse, avant = this.jeu.gt; this.jeu.avance(g);
         for (const e of this.jeu.envois) { if (e.to === 'tous') this.tous(e.fx); else if (e.to === 'ecran') { this.ecrans(e.fx); if (this.mini) for (const c of this.clients.values()) if (c.p) c.fx.push(e.fx); } else this.vers(this.jeu.meta.mode === 'ecran' ? this.occ[e.to] : this.sieges[e.to], e.fx); }
         this.jeu.envois = [];
+        if (this.jeu.dire) { this.dit(this.jeu.dire); this.jeu.dire = null; }
         const r = this.jeu.reste, ra = this.jeu.secs * 1000 - avant; if (r < 10000 && ra >= 10000 && this.jeu.secs > 20) this.dit('bip10');
         for (const p of this.sieges) if (!p.robot && this.temps - p.dernierGeste > 10000 && this.jeu.meta.mode === 'ecran' && this.jeu.meta.genre === 'rapidite') { this.compte(p, 'sieste'); p.dernierGeste = this.temps; }
         if (this.jeu.fini || this.jeu.gt > this.jeu.secs * 1000 + 90000 || this.sieges.filter((p, i) => !this.jeu!.hors[i]).length === 0) { this.chute = this.temps; this.tous({ s: 'fin_' + this.jeuId }); }

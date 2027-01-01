@@ -204,6 +204,13 @@ Silence dans la salle. Ça imprime. | Silence in the room. It’s printing. | ص
 Voici la mission. Le nom arrive. | Here’s the mission. The name is coming. | هذه هي المهمة. والاسم قادم.
 Ne bougez plus. Surtout toi. | Nobody move. Especially you. | لا تتحركوا. خصوصا أنت.
 Encore une ligne et je sais tout. | One more line and I’ll know it all. | سطر واحد بعد وأعرف كل شيء.
+[objection mamie]
+Objection retenue. On recommence, et proprement. | Objection sustained. Again, and properly this time. | اعتراض مقبول. نعيد، وبنظافة هذه المرة.
+De mon temps, on ne touchait pas le nom des autres. | In my day, nobody touched other people’s names. | في زماني، لم يكن أحد يلمس أسماء الآخرين.
+J’ai tout vu. Rejouez. | I saw everything. Play it again. | رأيت كل شيء. أعيدوا.
+Pas de ça chez moi. On reprend. | Not in my house. From the top. | ليس في بيتي. نبدأ من جديد.
+Allô ? Ici l’arbitre. C’est non. | Hello? Referee speaking. That’s a no. | ألو؟ هنا الحكم. الجواب لا.
+Je raccroche au nez des tricheurs. Recommencez. | I hang up on cheaters. Start over. | أغلق الخط في وجه الغشاشين. أعيدوا.
 [demasque fax]
 {a}, c’était toi. Bip. Affaire classée. | {a}, it was you. Beep. Case closed. | {a}، كنت أنت. بيب. أُغلقت القضية.
 Le papier ne ment pas, {a}. Toi, si. | Paper doesn’t lie, {a}. You do. | الورق لا يكذب يا {a}. أنت تكذب.

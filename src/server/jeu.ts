@@ -27,6 +27,8 @@ export abstract class Jeu {
   album: { k: string; d: any } | null = null;       // souvenir à garder dans l'album
   /** Caractère d'un robot (0 à 2), tiré à chaque partie pour qu'aucun siège ne soit avantagé. */
   carac: number[] = [];
+  /** Une réplique que le jeu demande aux animateurs (une objection, par exemple). */
+  dire: string | null = null;
   private timers: { at: number; f: () => void }[] = [];
 
   constructor(id: string, env: Env) {
