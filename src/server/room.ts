@@ -15,7 +15,7 @@ const PAS = 50;     // 20 images d'état par seconde
 export function codeLibre(): string { for (;;) { let c = ''; for (let i = 0; i < 4; i++) c += LETTRES[Math.floor(Math.random() * LETTRES.length)]; if (!ouverts.has(c) && !reserves.has(c)) return c; } }
 
 export class SalonRoom extends Room {
-  s!: Salon; private der = 0; maxClients = 24; private vide = 0;
+  s!: Salon; private der = 0; /** Pas de jeu plantés. Au-delà de deux secondes, tout le monde revient au salon. */ private rates = 0; maxClients = 24; private vide = 0;
   /** Par adresse : quelqu'un ne peut ni ouvrir des salons à la chaîne, ni essayer tous les codes. */
   static async onAuth(_t: string, o: any, x: AuthContext) {
     const ip = String((Array.isArray(x?.ip) ? x.ip[0] : x?.ip) ?? ''), k = (entrees.get(ip) ?? 0) + 1; entrees.set(ip, k); if (k > ENTREES) throw new Error('doucement'); void o; return true;
@@ -34,7 +34,7 @@ export class SalonRoom extends Room {
   private maintenant() { return this.s.temps + Math.min(200, performance.now() - this.der); }
   private pas() {
     const n = performance.now(), dt = Math.min(250, n - this.der); this.der = n;
-    try { this.s.tick(dt); } catch (e) { console.error(`[${this.s.code}] ${this.s.phase} ${this.s.jeuId}`, e); if (this.s.jeu) this.s.jeu.fin(); }
+    try { this.s.tick(dt); this.rates = 0; } catch (e) { console.error(`[${this.s.code}] ${this.s.phase} ${this.s.jeuId}`, e); if (this.s.jeu) this.s.jeu.fin(); this.rates += 1; if (this.rates > 40) { this.rates = 0; this.s.secours(); } }
     for (const c of this.clients) { const p = this.s.paquet(c.sessionId); if (p) c.send('s', p); }
     this.vide = this.clients.length ? 0 : this.vide + dt; if (this.vide > 180000 || (this.s.solo && this.vide > 20000)) this.disconnect();
   }

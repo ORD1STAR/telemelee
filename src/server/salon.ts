@@ -11,7 +11,7 @@ import { cree } from './registre.ts';
 import { groupeVide, type Groupe, type Soiree, type Store } from './store.ts';
 import { REPLIQUES, replique, type Hote } from './repliques.ts';
 
-export type Phase = 'salon' | 'vote' | 'pose' | 'mission' | 'regle' | 'jeu' | 'podium' | 'entracte' | 'repos' | 'proces' | 'declaration' | 'revelation' | 'fin' | 'solofin';
+export type Phase = 'salon' | 'attente' | 'vote' | 'pose' | 'mission' | 'regle' | 'jeu' | 'podium' | 'entracte' | 'repos' | 'proces' | 'declaration' | 'revelation' | 'fin' | 'solofin';
 export interface P extends Joueur { jeton: string; pts: number; joker: boolean; vole: number; passe: boolean; absent: number; virt?: boolean; batterie?: number; petit?: boolean; dernierGeste: number; permis?: boolean; langue?: string }
 export interface Opts { ecran: 'avec' | 'sans'; lent: boolean; rapides: boolean; ecart: Ecart; manches: number; traitre: boolean; mini: boolean; difficile: boolean; famille: boolean }
 export interface SoloOpt { type: 'record' | 'robots' | 'defi' | 'un'; jeu?: string; niveau?: number; jour?: string; n?: number }
@@ -155,14 +155,15 @@ export class Salon {
     }
     this.vaVote();
   }
+  /** Les jeux possibles pour les présents. Si les réglages, la carte piment et les jeux déjà vus ne laissent rien, on les lève un par un. Vide seulement s'il manque du monde. */
   eligibles(): string[] {
-    const n = this.presents.filter(p => !p.passe).length, pi = this.piment ? PIM[this.piment.id] : null;
-    const ecranOk = this.opts.ecran === 'avec' || this.opts.mini || this.nEcrans > 0;
-    return CATALOGUE.filter(m => m.min <= n && n <= m.max && !this.joues.includes(m.id) && (this.opts.rapides || !m.rapide) && !(this.opts.famille && GRANDS.has(m.id))
-      && (m.mode !== 'ecran' || ecranOk) && !(pi && pi.exclut.includes(m.id))).map(m => m.id);
+    const n = this.presents.filter(p => !p.passe).length, pi = this.piment ? PIM[this.piment.id] : null, ecranOk = this.opts.ecran === 'avec' || this.opts.mini || this.nEcrans > 0;
+    const tous = CATALOGUE.filter(m => m.min <= n && n <= m.max), F: ((m: (typeof CATALOGUE)[number]) => boolean)[] = [m => m.mode !== 'ecran' || ecranOk, m => !(this.opts.famille && GRANDS.has(m.id)), m => this.opts.rapides || !m.rapide, m => !(pi && pi.exclut.includes(m.id)), m => !this.joues.includes(m.id)];
+    const garde = (k: number) => tous.filter(m => F.slice(0, k).every(f => f(m))).map(m => m.id); let L = garde(F.length); if (L.length >= 3) return L;
+    for (let k = F.length - 1; k >= 0; k--) { L = garde(k); if (L.length) return L; } return [];
   }
   propose() {
-    let el = this.eligibles(); if (el.length < 3) { const g = this.joues; this.joues = []; el = this.eligibles(); this.joues = g; }
+    let el = this.eligibles();
     // variété : on préfère les modes et les genres pas encore vus, et la Table d'abord
     const vus = this.joues.map(id => META[id]), w = (id: string) => {
       const m = META[id]; let s = 1; if (!vus.some(v => v.genre === m.genre)) s *= 2; if (vus.at(-1)?.mode === m.mode && m.mode !== 'table') s *= 0.5;
@@ -174,19 +175,27 @@ export class Salon {
   }
   vaVote() {
     if (this.depuisRepos >= 6) { this.depuisRepos = 0; this.dit('repos'); return this.phaseA('repos', D.repos / this.f); }
-    this.joueurs.forEach(p => { p.passe = false; }); this.props = this.propose(); this.votes = {}; this.etoile = '';
+    this.joueurs.forEach(p => { p.passe = false; }); this.props = this.propose(); this.votes = {}; this.etoile = ''; if (!this.props.length) return this.vaAttente();
     this.phaseA('vote', D.vote); this.dit(this.manche === this.opts.manches - 1 ? 'finale' : 'vote', { a: this.meneur()?.nom ?? '' });
   }
   meneur() { const s = this.joueurs.slice().sort((a, b) => b.pts - a.pts); return s.length > 1 && s[0].pts > s[1].pts ? s[0] : null; }
   dernier() { const s = this.joueurs.filter(p => p.co).sort((a, b) => a.pts - b.pts); return s.length > 1 && s[0].pts < s[1].pts ? s[0] : s.length ? s[0] : null; }
+  /** Trop peu de monde pour continuer : on attend, et la soirée reprend dès que quelqu'un revient. */
+  private vaAttente() { this.jeu = null; this.phaseA('attente'); }
+  /** Un jeu choisi ne peut plus se jouer, parce que des joueurs sont partis entre-temps. */
+  private annule() { this.posee = ''; if (this.echauffement || this.solo) { this.echauffement = false; this.phaseA('salon'); return; } this.vaVote(); }
+  /** Dernier recours, si une phase plante en boucle : le salon reste ouvert et tout le monde y revient. */
+  secours() { this.jeu = null; this.pause = null; this.echauffement = false; this.chute = 0; this.piment = null; if (this.humains.length) { this.joueurs = this.joueurs.filter(p => p.co); this.renum(); } this.phaseA('salon'); }
   private depouille() {
+    let n = this.presents.filter(p => !p.passe).length; if (n < 2) { this.joueurs.forEach(p => { p.passe = false; }); n = this.presents.length; }
+    const jouable = (id: string) => META[id].min <= n && n <= META[id].max; if (!this.props.some(jouable)) this.props = this.propose(); else this.props = this.props.filter(jouable); if (!this.props.length) return this.vaAttente();
     const c: Record<string, number> = {}; for (const v of Object.values(this.votes)) c[v] = (c[v] ?? 0) + 1;
     const max = Math.max(0, ...this.props.map(p => c[p] ?? 0)); const id = this.rng.pick(this.props.filter(p => (c[p] ?? 0) === max));
     if (this.etoile && this.etoile === id) this.suivi.voteReussi = true;
     this.choisit(id);
   }
   choisit(id: string) {
-    this.jeuId = id; const m = META[id];
+    const m = META[id]; if (!m || (!this.solo && this.presents.filter(p => !p.passe).length < m.min)) return this.annule(); this.jeuId = id;
     let part = this.presents.filter(p => !p.passe); if (part.length > m.max) part = part.slice(0, m.max);
     this.sieges = part;
     if (m.mode === 'table' && !this.solo) {
@@ -203,6 +212,7 @@ export class Salon {
   vaRegle() { this.phaseA('regle', META[this.jeuId].son ? D.regle + 2500 : D.regle); this.dit(this.dejaDit('avant_' + this.jeuId) ? 'regle' : 'avant_' + this.jeuId, {}); }
   vaJeu() {
     const sg = this.sieges; let occ = sg;
+    if (!this.solo) { const mi = META[this.jeuId].min; if (sg.filter(p => this.presents.includes(p)).length < mi) return this.annule(); if (sg.filter(p => p.co).length < mi) return; }   // coupé à l'instant : la règle reste affichée vingt secondes au plus
     if (this.piment?.id === 'chaise' && !this.echauffement) occ = sg.map((_, i) => sg[(i - 1 + sg.length) % sg.length]);   // le siège i est joué par son voisin
     this.occ = occ;
     const js: Joueur[] = sg.map((p, i) => ({ i, id: p.id, nom: p.nom, c: p.c, co: p.co, robot: occ[i].robot, chapeau: p.chapeau, coque: p.coque, danse: p.danse }));
@@ -390,6 +400,7 @@ export class Salon {
       case 'ecart': if (hote && this.phase === 'pose' && ['serre', 'normal', 'large'].includes(m.v)) { this.opts.ecart = m.v; this.plan = faitPlan(this.sieges.length, m.v, this.plan?.order); } return;
       case 'passe': if (['vote', 'regle', 'pose'].includes(this.phase) && !this.solo) { p.passe = !!m.v; const reste = this.presents.filter(x => !x.passe).length; if (this.phase !== 'vote') { if (reste < META[this.jeuId].min) { p.passe = false; return; } this.sieges = this.sieges.filter(x => x !== p); if (!p.passe) this.sieges = this.joueurs.filter(x => this.sieges.includes(x) || x === p); this.posee = ''; this.choisit(this.jeuId); } } return;
       case 'pret': this.prets.add(p.id); return;
+      case 'finir': if (hote && this.phase === 'attente') { if (this.manche) this.vaFin(); else this.secours(); } return;
       case 'suite': if (hote && ['podium', 'entracte', 'regle', 'mission', 'repos', 'revelation'].includes(this.phase) && this.temps - this.pt > 1500) this.pe = this.temps; return;
       case 'joker': this.joker(p, m.sur); return;
       case 'denonce': if (this.phase === 'podium' && this.joueurs.some(x => x.id === m.id)) this.denonce[p.id] = m.id; return;
@@ -444,7 +455,7 @@ export class Salon {
     const hum = this.humains, tousPrets = hum.length > 0 && hum.every(p => this.prets.has(p.id)), fini = this.pe > 0 && this.temps >= this.pe;
     switch (this.phase) {
       case 'vote': { const v = this.presents.filter(p => !p.passe); if (fini || (v.length && v.every(p => this.votes[p.id]) && this.temps - this.pt > 2500)) this.depouille(); break; }
-      case 'pose': if (this.sieges.every(p => this.poses.has(p.id) || !p.co) || this.temps - this.pt > 60000) { this.sieges = this.sieges.filter(p => p.co || this.poses.has(p.id)); this.dit('posee'); this.apresPose(); } break;
+      case 'pose': if (this.sieges.every(p => this.poses.has(p.id) || !p.co) || this.temps - this.pt > 60000) { this.sieges = this.sieges.filter(p => p.co || this.poses.has(p.id)); if (this.sieges.length < META[this.jeuId].min) { this.annule(); break; } this.dit('posee'); this.apresPose(); } break;
       case 'mission': if (fini || (tousPrets && this.temps - this.pt > 3000)) this.vaRegle(); break;
       case 'regle': if (fini || (tousPrets && this.temps - this.pt > 1500)) this.vaJeu(); break;
       case 'jeu': if (this.jeu && this.chute) { if (this.temps - this.chute > 1700) this.finJeu(); } else if (this.jeu) {
@@ -458,6 +469,7 @@ export class Salon {
       } break;
       case 'podium': if (fini || (tousPrets && this.temps - this.pt > 2500)) this.apresPodium(); break;
       case 'entracte': if (fini || (tousPrets && this.temps - this.pt > 4000 && this.piment?.id !== 'blanche')) { if (this.piment?.id === 'blanche') { const non = Object.values(this.valid).filter(v => !v).length; if (!this.piment.txt || non > this.humains.length / 2) this.piment = null; } this.vaVote(); } break;
+      case 'attente': if (this.temps - this.pt > 1000 && this.eligibles().length) this.vaVote(); else if (this.humains.length && this.temps - this.pt > 180000) { if (this.manche) this.vaFin(); else this.secours(); } break;
       case 'repos': if (fini) { this.vaVote(); } break;
       case 'proces': { const v = this.joueurs.filter(p => p.co); if (fini || (v.every(p => this.soupcons[p.id]) && this.temps - this.pt > 4000)) this.finProces(); break; }
       case 'declaration': if (fini || (this.declare !== null && hum.filter(p => p !== this.traitre).every(p => p.id in this.objections))) this.vaRevelation(); break;

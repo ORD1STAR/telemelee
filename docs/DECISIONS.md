@@ -88,3 +88,10 @@ Demandé par l'auteur du GDD le 1er janvier 2027. Le GDD ne parlait que d'un « 
 - **Le créateur du salon** garde un droit à part : choisir l'écran. Lui-même, ou l'appareil d'un joueur. L'appareil désigné cesse de jouer. L'ancien écran se met à jouer, avec son nom et sa couleur d'avant s'il en avait. Si le créateur est parti, le maître du jeu choisit.
 - Si l'écran s'en va en pleine soirée, les jeux d'écran s'affichent en petit sur les téléphones. À huit joueurs, un écran ne peut redevenir joueur que par échange. Sous deux joueurs, on ne peut pas lancer.
 - Le choix se fait au salon, jamais pendant une soirée. `npx tsx tests/roles.ts` vérifie tous ces cas.
+
+## Un salon ne reste jamais bloqué
+
+- Moins de deux joueurs présents : la soirée attend, avec le QR code à l'écran, et reprend dès que quelqu'un revient. Le maître du jeu peut finir la soirée avec les points acquis. Après trois minutes, elle se termine seule.
+- Si les réglages, la carte piment et les jeux déjà vus ne laissent aucun jeu, on lève ces filtres un par un, en commençant par les jeux déjà vus.
+- Un jeu choisi qui n'a plus assez de joueurs est remplacé par un nouveau vote. Une coupure de moins de vingt secondes ne l'annule pas.
+- En dernier recours, si une phase plante en boucle deux secondes, tout le monde revient au salon.
