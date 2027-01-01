@@ -6,7 +6,7 @@ import { dessineur, ENCRES } from './dessin.ts';
 import { ecranCarambole } from '../games/carambole/arene.ts';
 
 const HT: Record<string, number> = { boutons: 190, manche: 200, fronde: 300, incliner: 200, dessiner: 384, secret: 130, ecrire: 110, murs: 260 };
-const hauteur = (b: Bloc, n: number) => (b.k === 'choisir' ? Math.ceil(b.opts.length / (b.cols ?? (b.opts.length > 4 ? 2 : 1))) * (b.opts.length > 4 ? 52 : 62) + 4 : b.k === 'texte' ? (b.gros ? 64 : 40) : n === 1 && b.k === 'boutons' ? 300 : HT[b.k]);
+const hauteur = (b: Bloc, n: number) => (b.k === 'choisir' ? Math.ceil(b.opts.length / (b.cols ?? (b.opts.length > 4 ? 2 : 1))) * (b.opts.length > 4 ? 52 : 62) + 4 : b.k === 'incliner' && b.axe === 'xy' ? 360 : b.k === 'texte' ? (b.gros ? 64 : 40) : n === 1 && b.k === 'boutons' ? 300 : HT[b.k]);
 export function dessinePad(a: App, pad: Pad | null, y0: number, y1: number) {
   const g = a.g, j = a.joueur(a.S.sgc ?? a.S.moi) ?? a.moi; if (!pad || !j) { g.txt(['Regarde l’écran', 'Watch the screen', 'انظر إلى الشاشة'], 180, (y0 + y1) / 2, { f: 'titre', s: 26, c: PAL.creme, o: PAL.encre }); return; }
   let y = y0; if (pad.titre) { const h = g.titre(pad.titre, 180, y + 20, 26, { m: 330, l: 2 }); y += Math.max(38, h + 12); } if (pad.sous) { const h = g.txt(pad.sous, 180, y + 8, { s: 14, c: PAL.creme, m: 320, l: 3, lh: 1.15 }); y += h + 8; }
