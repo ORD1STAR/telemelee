@@ -59,7 +59,7 @@ export class Salon {
     return { ok: true, i: p.i };
   }
   private nomLibre(n?: string) {
-    let b = (n || 'Joueur').replace(/[<>\u0000-\u001f]/g, '').trim().slice(0, 12) || 'Joueur', k = 2, r = b;
+    let b = (n || 'Joueur').replace(/[<>\u0000-\u001f]/g, '').trim().slice(0, 12) || 'Joueur', k = 2; if (b in {}) b = b.slice(0, 11) + '!'; let r = b;
     while (this.joueurs.some(x => x.nom.toLowerCase() === r.toLowerCase())) r = b.slice(0, 10) + ' ' + k++;
     return r;
   }
