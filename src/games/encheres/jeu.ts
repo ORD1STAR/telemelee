@@ -1,7 +1,7 @@
 import { Jeu, type Env } from '../../server/jeu.ts';
 import type { Pad, T3 } from '../../shared/types.ts';
 type Ph = 'mise' | 'montre'; const DMI = 17000, DMO = 7000;
-export const LOTS: Record<number, T3> = { 1: ['Une vieille pile', 'An old battery', 'بطارية قديمة'], 2: ['Un grille-pain presque neuf', 'A nearly new toaster', 'محمصة شبه جديدة'], 3: ['Le tapis de Mamie Radio', 'Granny Radio’s rug', 'سجادة الجدة راديو'], 4: ['Un vélo qui brille', 'A shiny bike', 'دراجة لامعة'], 6: ['Un trésor', 'A treasure', 'كنز'], [-4]: ['Une amende', 'A fine', 'غرامة'] };
+export const LOTS: Record<number, T3> = { 1: ['Une vieille pile', 'An old battery', 'بطارية قديمة'], 2: ['Un grille-pain presque neuf', 'A nearly new toaster', 'محمصة شبه جديدة'], 3: ['Le tapis de Mamie Cadran', 'Granny Dial’s rug', 'سجادة الجدة كادران'], 4: ['Un vélo qui brille', 'A shiny bike', 'دراجة لامعة'], 6: ['Un trésor', 'A treasure', 'كنز'], [-4]: ['Une amende', 'A fine', 'غرامة'] };
 /** Enchères aveugles : dix pièces pour six boîtes, et une amende quelque part. */
 export class EncheresJeu extends Jeu {
   ph: Ph = 'mise'; t0 = 0; k = 0; V: number[]; or: number[]; mi: number[]; pre: boolean[]; g = -1; eg: number[] = []; vu: number; his: number[] = []; pts: number[]; ro: number[];

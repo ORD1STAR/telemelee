@@ -2,6 +2,7 @@ import type { G } from '../../client/gfx.ts';
 import type { Vue } from '../../client/app.ts';
 import { COULEURS, PAL } from '../../shared/colors.ts';
 import { noms } from '../bombe/vue.ts';
+import { objection } from '../../client/table.ts';
 export function fond(g: G, v: any) { if (v.moi && v.ph === 'cherche') g.plein('#05030a'); else g.nuitEtoilee(); }
 export const sansBandeau = (v: any) => !!v.moi && v.ph === 'cherche';
 export function dessine(g: G, v: any, q: Vue) {
@@ -12,4 +13,5 @@ export function dessine(g: G, v: any, q: Vue) {
   if (v.ph === 'cherche') { if (v.moi) { g.cible('eu', 0, 0, 360, 640); g.sp('ic_cache', 180, 260, { s: 4, a: 0.35 }); g.txt(['Tu l’as trouvé ? Touche l’écran.', 'Found it? Tap the screen.', 'وجدته؟ المس الشاشة.'], 180, 380, { f: 'titre', s: 28, c: '#4a4466', m: 300 }); return; } const r = Math.max(0, 60 - e / 1000); g.titre(['Cherche !', 'Search!', 'ابحث!'], 180, 110, 64, { c: PAL.or }); const n = g.calme ? 0 : Math.sin(g.t / 300) * 40; g.sp('ic_cache', 180 + n, 270, { s: 5 }); g.logo(String(Math.ceil(r)), 180, 420, 80); g.txt(['Tends l’oreille. Le bruit revient de plus en plus vite.', 'Listen. The noise comes back faster and faster.', 'أنصت. يعود الصوت أسرع فأسرع.'], 180, 510, { s: 17, c: PAL.creme, m: 300 }); g.barre(40, 580, 280, 14, r / 60, r < 15 ? PAL.rideau : PAL.gazon); return; }
   if (v.ph === 'qui') { if (v.moi) { g.titre(['Trouvé ! Par qui ?', 'Found! By whom?', 'وُجد! من وجده؟'], 180, 110, 40, { c: PAL.or }); noms(g, v.J, 160, 420, [v.q]); } else g.titre(['Il est trouvé !', 'It’s been found!', 'تم العثور عليه!'], 180, 300, 46); return; }
   g.titre(v.tr ? [`${v.tr[0]} l’a trouvé`, `${v.tr[0]} found it`, `${v.tr[0]} وجده`] : [`Bien caché, ${v.nom}`, `Well hidden, ${v.nom}`, `إخفاء ممتاز، ${v.nom}`], 180, 130, 44, { c: v.tr ? COULEURS[v.tr[1]].light : C.light, m: 330 }); if (v.tr) g.titre([`en ${v.tr[2]} secondes`, `in ${v.tr[2]} seconds`, `في ${v.tr[2]} ثانية`], 180, 190, 30); v.s.forEach(([n, c, s]: any, i: number) => { const x = 20 + (i % 2) * 164, y = 260 + Math.floor(i / 2) * 54; g.boite(x, y, 156, 46, COULEURS[c].mid, { clair: COULEURS[c].light }); g.txt(`${n} ${s}`, x + 78, y + 23, { f: 'titre', s: 26, c: '#ffffff', o: PAL.encre, m: 146, l: 1 }); });
+  if (v.ob) objection(g, 582);
 }

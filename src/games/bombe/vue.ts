@@ -1,5 +1,6 @@
 import type { G } from '../../client/gfx.ts';
 import { COULEURS, PAL } from '../../shared/colors.ts';
+import { objection } from '../../client/table.ts';
 export const sansBandeau = (v: any) => !!v.un || v.moi;
 export function fond(g: G, v: any) { if (v.ph === 'jeu' && v.moi) g.rayons('#e5484d', '#f5843d', 0.5, 0.5); else g.rayons('#2b3a8c', '#3348a0', 0.5, 0.5); }
 /** À qui la main ? Une liste de noms, commune aux jeux qui font circuler le téléphone. */
@@ -11,4 +12,5 @@ export function dessine(g: G, v: any) {
   if (v.ph === 'jeu') { g.cible('mot', 0, 0, 360, 640); g.boite(24, 60, 312, 84, '#fffaf0', { ombre: '#e4d8c4' }); g.txt(v.th, 180, 102, { f: 'titre', s: 30, m: 290, l: 2 }); const b = g.calme ? 1 : 1 + Math.sin(t * 12) * 0.05; g.sp('ic_bombe', 180, 340, { s: 9 * b, r: g.calme ? 0 : Math.sin(t * 17) * 0.05 }); g.txt([`Mots : ${v.mots}`, `Words: ${v.mots}`, `الكلمات: ${v.mots}`], 180, 520, { f: 'titre', s: 30, c: '#ffffff', o: PAL.encre }); g.titre(['Un mot, et passe !', 'One word, pass it!', 'كلمة ومرر!'], 180, 580, 36); return; }
   if (v.ph === 'qui') { g.titre(['BOUM ! Dans quelles mains ?', 'BOOM! Whose hands?', 'بوم! في يد من؟'], 180, 90, 36, { m: 320 }); noms(g, v.s, 150, 470); return; }
   if (v.p) { g.perso(v.p[1], 180, 330, { s: 4.4, face: 'ko' }); g.titre(v.p[0], 180, 380, 46, { c: COULEURS[v.p[1]].light }); g.titre(['Un point pour tous les autres', 'A point for everyone else', 'نقطة لكل الآخرين'], 180, 440, 28, { m: 310 }); } else g.titre(['Personne n’avoue. Manche nulle.', 'Nobody owns up. No points.', 'لا أحد يعترف. جولة ملغاة.'], 180, 320, 36, { m: 300 });
+  if (v.ob) objection(g, 540);
 }

@@ -11,3 +11,6 @@ export function cotes(q: Vue, ok: (d: number) => boolean = () => true): Cote[] {
 export function flecheVoisin(g: G, c: Cote, o: { r?: number; on?: boolean; a?: number } = {}) { const C = COULEURS[c.j.c], r = o.r ?? 26; g.alpha(o.a ?? 1, () => { g.fleche(c.x, c.y, c.a, r + (o.on ? 5 : 0), C.mid, o.on ? '#ffffff' : PAL.encre); g.motif(c.x, c.y, r * 0.32, c.j.c); }); }
 /** Le même texte, lisible des deux côtés de la table. */
 export function grosMot(g: G, t: any, y = 330, s = 40, c: string = PAL.creme) { g.titre(t, FW / 2, y, s, { c, m: 320 }); }
+
+/** « Ce n'était pas lui ! » : la question est reposée devant tout le monde. */
+export function objection(g: G, y: number) { const on = g.cible('obj', 90, y - 8, 180, 62); g.boite(104, y + 5, 152, 42, PAL.encre, { trait: null }); g.boite(104, y + (on ? 4 : 0), 152, 42, PAL.moutarde, { clair: '#ffe89a' }); g.titre(['Objection !', 'Objection!', 'اعتراض!'], 180, y + 21 + (on ? 4 : 0), 24, { c: '#ffffff', m: 140, l: 1 }); }

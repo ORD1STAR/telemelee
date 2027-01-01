@@ -15,9 +15,9 @@ cup|Une tasse de thé|A cup of tea|فنجان شاي
 run_roux|Un chat qui court|A running cat|قط يركض
 cat_kahla|Un chat noir|A black cat|قط أسود
 pn_miel|Un pion de miel|A honey pawn|قرص عسل
-h_mamie|Mamie Radio|Granny Radio|الجدة راديو
-h_fax|Le Fax|The Fax|الفاكس
-h_bip|Bip|Beep|بيب
+h_mamie|Mamie Cadran|Granny Dial|الجدة كادران
+h_fax|L’Inspecteur Fax|Inspector Fax|المفتش فاكس
+h_bip|Cousin Bip|Cousin Beep|ابن العم بيب
 h_tonton|Tonton Télé|Uncle Telly|العم تلفاز
 ic_moutons|Un mouton|A sheep|خروف
 ic_reveil|Un réveil|An alarm clock|منبّه

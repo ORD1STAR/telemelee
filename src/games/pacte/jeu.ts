@@ -21,7 +21,7 @@ export class PacteJeu extends Jeu {
     const k = this.m === 2 ? 2 : 1; for (const g of this.gr) {
       if (g.length < 2) { this.gains[g[0]] = 2; this.score[g[0]] += 2; continue; } const v = g.filter(i => this.choix[i] === 'v');
       for (const i of g) { let p = 0; if (!v.length) p = this.choix[i] ? 3 : 0; else if (v.length === 1) p = i === v[0] ? 5 : 0; this.gains[i] = p * k; this.score[i] += p * k; }
-      if (v.length === 1) { this.stat(v[0], 'trahis'); g.filter(i => i !== v[0]).forEach(i => this.fx(i, { s: 'huees', flash: '#e5484d', vib: 200 })); this.fx(v[0], { s: 'or' }); } else if (!v.length) g.forEach(i => this.fx(i, { s: 'bravo' })); else g.forEach(i => this.fx(i, { s: 'faux', secousse: 8 }));
+      if (v.length === 1) { this.stat(v[0], 'trahis'); this.mus = { on: false, rate: 1 }; this.fx('tous', { s: 'gong' }); this.dans(1100, () => { this.mus = { on: true, rate: 1 }; }); g.filter(i => i !== v[0]).forEach(i => this.fx(i, { s: 'huees', flash: '#e5484d', vib: 200 })); this.fx(v[0], { s: 'or' }); } else if (!v.length) g.forEach(i => this.fx(i, { s: 'bravo' })); else g.forEach(i => this.fx(i, { s: 'faux', secousse: 8 }));
     }
   }
   touche(d: number, e: Evt) { if (this.ph !== 'doigt' || (e.id !== 'zp' && e.id !== 'zv')) return; const i = this.sur.indexOf(d); if (i < 0) return; this.choix[i] = e.e === 'd' ? (e.id === 'zv' ? 'v' : 'p') : null; }
