@@ -175,7 +175,7 @@ export const CATALOGUE: Meta[] = [
     tordu: ['On a le droit de faire rire le serveur, pas de le toucher.', 'You may make the waiter laugh, not touch them.', 'يجوز إضحاك النادل، لا لمسه.'] },
   { n: 44, id: 'cache', mode: 'main', genre: 'attention', lot: 4, min: 2, max: 8, secs: 150, geste: 'cacher', son: true, debout: true,
     nom: ['Cache-tél', 'Hide the Phone', 'الهاتف المخبأ'],
-    regle: ['Un joueur cache son téléphone. Il fait un petit bruit, de plus en plus souvent.', 'One player hides their phone. It makes a little noise, more and more often.', 'لاعب يخبئ هاتفه. يصدر صوتا خافتا، أكثر فأكثر.'],
+    regle: ['Un joueur cache son téléphone. Il fait un petit bruit, de plus en plus souvent.', 'One player hides their phone. It makes a little noise, more and more often.', 'لاعب يخبئ هاتفه. يصدر صوتا خافتا يتسارع شيئا فشيئا.'],
     tordu: ['Le téléphone peut se taire dix secondes, une fois.', 'The phone can go silent for ten seconds, once.', 'يمكن للهاتف أن يصمت عشر ثوان، مرة واحدة.'] },
   { n: 45, id: 'statues', mode: 'main', genre: 'adresse', lot: 3, min: 3, max: 8, secs: 100, geste: 'immobile', son: true, capteur: true, debout: true,
     nom: ['Statues', 'Statues', 'التماثيل'],
