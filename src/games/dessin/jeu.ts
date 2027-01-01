@@ -5,7 +5,7 @@ type Ph = 'dessine' | 'galerie' | 'vote' | 'devine' | 'bilan'; const D: Record<P
 /** Dessin menteur : l'intrus a reçu un mot presque pareil, et ne le sait pas. */
 export class DessinJeu extends Jeu {
   ph: Ph = 'dessine'; t0 = 0; mot: T3; faux: T3; intrus: number; tr: any[][]; votes: (number | null)[]; opts: T3[]; rep = -1; lu: boolean[]; top = -1; pris = false;
-  constructor(e: Env) { super('dessin', e); const [a, b] = this.rng.pick(PAIRES); [this.mot, this.faux] = this.rng.b() ? [a, b] : [b, a]; this.intrus = this.rng.i(this.n); this.tr = Array.from({ length: this.n }, () => []); this.votes = Array(this.n).fill(null); this.lu = Array(this.n).fill(false); const L: T3[] = [this.mot]; while (L.length < 4) { const m = this.rng.pick(this.rng.pick(PAIRES)); if (!L.some(x => x[0] === m[0]) && m[0] !== this.faux[0]) L.push(m); } this.opts = this.rng.shuffle(L); this.secs = (D.dessine + this.n * 2600 + D.vote + D.devine + D.bilan) / 1000; }
+  constructor(e: Env) { super('dessin', e); const [a, b] = this.neufs('dessin', PAIRES, 1, x => x[0][0] + x[1][0])[0]; [this.mot, this.faux] = this.rng.b() ? [a, b] : [b, a]; this.intrus = this.rng.i(this.n); this.tr = Array.from({ length: this.n }, () => []); this.votes = Array(this.n).fill(null); this.lu = Array(this.n).fill(false); const L: T3[] = [this.mot]; while (L.length < 4) { const m = this.rng.pick(this.rng.pick(PAIRES)); if (!L.some(x => x[0] === m[0]) && m[0] !== this.faux[0]) L.push(m); } this.opts = this.rng.shuffle(L); this.secs = (D.dessine + this.n * 2600 + D.vote + D.devine + D.bilan) / 1000; }
   debut() {}
   get du() { return this.ph === 'galerie' ? this.n * 2600 + 800 : D[this.ph]; }
   va(p: Ph) { this.ph = p; this.t0 = this.gt; this.fx('tous', { s: p === 'galerie' ? 'rideau' : 'carte' }); }

@@ -5,7 +5,7 @@ import { dirname } from 'node:path';
 import pg from 'pg';
 
 export interface Soiree { date: string; vainqueur: string; c: number; scores: { nom: string; c: number; pts: number }[]; jeux: string[]; traitre?: { nom: string; mission: number; reussie: boolean; demasque: boolean } | null; trahison?: string; dessin?: any; titres?: { nom: string; t: number }[] }
-export interface Groupe { code: string; cree: string; vu: string; soirees: Soiree[]; stats: Record<string, Record<string, number>>; titres: Record<string, number[]>; dessins: Record<string, string>; tonton: { antenne: number; moustache: number }; the: number }
+export interface Groupe { code: string; cree: string; vu: string; soirees: Soiree[]; stats: Record<string, Record<string, number>>; titres: Record<string, number[]>; dessins: Record<string, string>; tonton: { antenne: number; moustache: number }; the: number; deja?: Record<string, string[]> }
 export interface Defi { jour: string; nom: string; pts: number }
 export const groupeVide = (code: string): Groupe => ({ code, cree: new Date().toISOString(), vu: new Date().toISOString(), soirees: [], stats: {}, titres: {}, dessins: {}, tonton: { antenne: 0, moustache: 0 }, the: 0 });
 

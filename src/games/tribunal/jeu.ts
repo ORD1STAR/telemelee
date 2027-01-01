@@ -5,7 +5,7 @@ type Ph = 'question' | 'compte' | 'vote' | 'defense' | 'revote' | 'verdict'; con
 /** Le tribunal : un doigt sur le téléphone du coupable, une défense, et on revote. */
 export class TribunalJeu extends Jeu {
   ph: Ph = 'question'; t0 = 0; k = 0; qs: T3[]; doigts: Map<string, number> = new Map(); max: number[]; acc = -1; coup = false; n1 = 0; n2 = 0;
-  constructor(e: Env) { super('tribunal', e); this.qs = this.rng.sample(ACCUSATIONS, 3); this.max = Array(this.n).fill(0); this.secs = 105; }
+  constructor(e: Env) { super('tribunal', e); this.qs = this.neufs('tribunal', ACCUSATIONS, 3, x => x[0]); this.max = Array(this.n).fill(0); this.secs = 105; }
   debut() {}
   va(p: Ph) { this.ph = p; this.t0 = this.gt; if (p === 'vote' || p === 'revote') { this.doigts.clear(); this.max = Array(this.n).fill(0); this.fx('tous', { s: 'gong' }); } if (p === 'compte') this.fx('tous', { s: 'bip' }); }
   tick() {

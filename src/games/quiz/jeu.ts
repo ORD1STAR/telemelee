@@ -5,7 +5,7 @@ type Ph = 'mise' | 'question' | 'reponse'; const D: Record<Ph, number> = { mise:
 /** Quiz éclair : on mise en ne voyant que le thème. Une erreur, et la mise part au plus rapide. */
 export class QuizJeu extends Jeu {
   ph: Ph = 'mise'; t0 = 0; k = 0; Q: Question[]; mise: number[]; rep: { r: number; t: number }[]; ordre: number[][]; gains: number[];
-  constructor(e: Env) { super('quiz', e); const th = this.rng.shuffle([...Array(THEMES.length).keys()]).slice(0, 6); this.Q = th.map(t => this.rng.pick(QUESTIONS.filter(q => q.th === t))); this.ordre = this.Q.map(() => this.rng.shuffle([0, 1, 2, 3])); this.score = Array(this.n).fill(10); this.mise = Array(this.n).fill(0); this.rep = []; this.gains = []; this.secs = 129; this.raz(); }
+  constructor(e: Env) { super('quiz', e); const th = this.rng.shuffle([...Array(THEMES.length).keys()]).slice(0, 6); this.Q = th.map(t => this.neufs('quiz', QUESTIONS.filter(q => q.th === t), 1, x => x.q[0])[0]); this.ordre = this.Q.map(() => this.rng.shuffle([0, 1, 2, 3])); this.score = Array(this.n).fill(10); this.mise = Array(this.n).fill(0); this.rep = []; this.gains = []; this.secs = 129; this.raz(); }
   raz() { this.mise = Array(this.n).fill(0); this.rep = Array.from({ length: this.n }, () => ({ r: -1, t: 0 })); this.gains = Array(this.n).fill(0); }
   debut() {}
   tick() {

@@ -4,7 +4,7 @@ import { NOMBRES } from '../../content/combien.ts';
 const NB = 5, D = { ecrit: 17000, montre: 7500 };
 /** Combien ? Le plus proche gagne, à condition de ne pas dépasser. */
 export class CombienJeu extends Jeu {
-  ph: 'ecrit' | 'montre' = 'ecrit'; t0 = 0; k = 0; Q = this.rng.sample(NOMBRES, NB); rep: (number | null)[]; g: number[];
+  ph: 'ecrit' | 'montre' = 'ecrit'; t0 = 0; k = 0; Q = this.neufs('combien', NOMBRES, NB, x => x.q[0]); rep: (number | null)[]; g: number[];
   constructor(e: Env) { super('combien', e); this.secs = NB * 24.5; this.rep = Array(this.n).fill(null); this.g = Array(this.n).fill(0); }
   debut() {}
   tick() {

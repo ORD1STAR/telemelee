@@ -1,6 +1,40 @@
 import type { T3 } from '../shared/types.ts';
 const N = `
-30|Combien de dents a un requin-marteau adulte par rangée, environ ?|How many teeth per row does a hammerhead have, roughly?|كم سنا تقريبا في الصف الواحد عند القرش المطرقة؟
+1962|En quelle année l’Algérie est-elle devenue indépendante ?|In which year did Algeria become independent?|في أي سنة استقلت الجزائر؟
+1969|En quelle année a-t-on marché sur la Lune pour la première fois ?|In which year did people first walk on the Moon?|في أي سنة مشى الإنسان على القمر لأول مرة؟
+1903|En quelle année les frères Wright ont-ils volé pour la première fois ?|In which year did the Wright brothers first fly?|في أي سنة طار الأخوان رايت لأول مرة؟
+1789|En quelle année a-t-on pris la Bastille ?|In which year was the Bastille stormed?|في أي سنة سقط سجن الباستيل؟
+1985|En quelle année est sorti le premier Super Mario Bros. ?|In which year did the first Super Mario Bros. come out?|في أي سنة صدرت أول لعبة سوبر ماريو بروس؟
+2005|En quelle année YouTube a-t-il été lancé ?|In which year was YouTube launched?|في أي سنة انطلق يوتيوب؟
+1930|En quelle année a eu lieu la première Coupe du monde de foot ?|In which year was the first football World Cup?|في أي سنة أقيمت أول كأس عالم لكرة القدم؟
+1896|En quelle année ont eu lieu les premiers Jeux olympiques modernes ?|In which year were the first modern Olympic Games?|في أي سنة أقيمت أول ألعاب أولمبية حديثة؟
+10080|Combien de minutes dans une semaine ?|How many minutes are in a week?|كم دقيقة في الأسبوع؟
+86400|Combien de secondes dans une journée ?|How many seconds are in a day?|كم ثانية في اليوم؟
+8760|Combien d’heures dans une année de 365 jours ?|How many hours are in a 365-day year?|كم ساعة في سنة من 365 يوما؟
+1001|Combien de nuits dans le titre du recueil de Shéhérazade ?|How many nights are in the title of Scheherazade’s tales?|كم ليلة في عنوان حكايات شهرزاد؟
+225|Combien de cases sur un plateau de Scrabble ?|How many squares are on a Scrabble board?|كم خانة في لوحة السكرابل؟
+40|Combien de cases autour du plateau de Monopoly ?|How many spaces are around a Monopoly board?|كم خانة حول لوحة المونوبولي؟
+28|Combien de dominos dans un jeu classique ?|How many dominoes are in a classic set?|كم قطعة في طقم دومينو كلاسيكي؟
+1024|Combien font 2 multiplié par lui-même dix fois, 2 puissance 10 ?|What is 2 to the power of 10?|كم 2 أس 10؟
+5050|Quelle est la somme de tous les nombres de 1 à 100 ?|What do all the numbers from 1 to 100 add up to?|ما مجموع الأعداد من 1 إلى 100؟
+78|Quelle est la somme des nombres écrits sur une horloge ?|What do the numbers on a clock face add up to?|ما مجموع الأرقام على وجه الساعة؟
+144|Combien font douze douzaines ?|How many is twelve dozen?|كم تساوي اثنتا عشرة دزينة؟
+118|Combien d’éléments dans le tableau périodique ?|How many elements are in the periodic table?|كم عنصرا في الجدول الدوري؟
+384|Combien de pages dans 4 cahiers de 96 pages ?|How many pages are in 4 notebooks of 96 pages?|كم صفحة في 4 دفاتر من 96 صفحة؟
+4808|Quelle est la hauteur du mont Blanc, en mètres, à peu près ?|How high is Mont Blanc, in metres, roughly?|كم ارتفاع جبل مون بلان بالأمتار تقريبا؟
+93|Quelle est la hauteur de la statue de la Liberté avec son socle, en mètres ?|How tall is the Statue of Liberty with its base, in metres?|كم ارتفاع تمثال الحرية مع قاعدته بالأمتار؟
+265|Quelle est la hauteur du minaret de la Grande mosquée d’Alger, en mètres ?|How tall is the minaret of the Great Mosque of Algiers, in metres?|كم مترا يبلغ ارتفاع منارة جامع الجزائر؟
+12742|Quel est le diamètre moyen de la Terre, en km ?|What is Earth’s average diameter, in km?|كم قطر الأرض المتوسط بالكيلومتر؟
+687|Combien de jours dure une année sur Mars ?|How many days does a year on Mars last?|كم يوما تدوم السنة على المريخ؟
+27|Combien de jours met la Lune pour faire le tour de la Terre, arrondi vers le bas ?|How many days does the Moon take to go around Earth, rounded down?|كم يوما يستغرق القمر ليدور حول الأرض، بعد إسقاط الكسور؟
+300000|Quelle distance fait la lumière en une seconde, en km, arrondie ?|How far does light travel in one second, in km, rounded?|كم كيلومترا يقطع الضوء في ثانية واحدة تقريبا؟
+32|Combien de dents a un adulte avec ses dents de sagesse ?|How many teeth does an adult have, wisdom teeth included?|كم سنا للبالغ مع أضراس العقل؟
+33|Combien de tours par minute fait un grand disque vinyle, arrondi ?|How many turns a minute does an LP make, rounded?|كم دورة في الدقيقة يدور أسطوانة الفينيل الكبيرة تقريبا؟
+2016|En quelle année Pokémon Go est-il sorti ?|In which year did Pokémon Go come out?|في أي سنة صدرت لعبة بوكيمون غو؟
+999|Quel est le plus grand nombre à trois chiffres ?|What is the largest three-digit number?|ما أكبر عدد من ثلاثة أرقام؟
+480|Combien de minutes dans une nuit de huit heures ?|How many minutes are in an eight-hour night?|كم دقيقة في ليلة من ثماني ساعات؟
+17|Combien de syllabes dans un haïku ?|How many syllables are in a haiku?|كم مقطعا في قصيدة الهايكو؟
+120|Combien de doigts et d’orteils ont six personnes en tout ?|How many fingers and toes do six people have in all?|كم عدد أصابع ستة أشخاص في الأيدي والأقدام؟
 1665|Combien de marches jusqu’au sommet de la tour Eiffel ?|How many steps to the top of the Eiffel Tower?|كم درجة إلى قمة برج إيفل؟
 384400|Quelle est la distance moyenne de la Terre à la Lune, en km ?|Average distance from Earth to the Moon, in km?|كم المسافة المتوسطة إلى القمر بالكيلومتر؟
 195|Combien de pays sont membres ou observateurs de l’ONU ?|How many UN member and observer states are there?|كم دولة عضو أو مراقب في الأمم المتحدة؟
@@ -35,7 +69,6 @@ const N = `
 225|Combien font 15 fois 15 ?|What is 15 times 15?|كم 15 ضرب 15؟
 3600|Combien de secondes dans une heure ?|How many seconds in an hour?|كم ثانية في الساعة؟
 1492|En quelle année Colomb est-il arrivé en Amérique ?|In what year did Columbus reach America?|في أي سنة وصل كولومبوس إلى أمريكا؟
-79|Combien de km/h fait un cheval au galop de pointe, environ 70 et plus ?|Top speed of a racehorse, in km/h?|كم أقصى سرعة لحصان السباق بالكيلومتر في الساعة؟
 12|Combien d’étoiles sur le drapeau européen ?|How many stars on the European flag?|كم نجمة في العلم الأوروبي؟
 50|Combien d’étoiles sur le drapeau américain ?|How many stars on the US flag?|كم نجمة في العلم الأمريكي؟
 300|Combien de pièces dans un puzzle de 20 sur 15 ?|How many pieces in a 20 by 15 jigsaw?|كم قطعة في أحجية 20 على 15؟

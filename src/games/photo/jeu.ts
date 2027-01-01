@@ -5,7 +5,7 @@ type Ph = 'flou' | 'rep' | 'montre'; const DF = 11000, DR = 5000, DM = 3000;
 /** Photo floue : elle devient nette, le premier qui appuie répond. */
 export class PhotoJeu extends Jeu {
   ph: Ph = 'flou'; t0 = 0; k = 0; N: number; P: [string, T3][]; ch: number[][] = []; net = 0; qui = -1; bl: number[]; sel = -1; bon = -1; an: number[] = [];
-  constructor(e: Env) { super('photo', e); this.N = 7; this.P = this.rng.sample(PHOTOS, this.N) as any; this.bl = Array(this.n).fill(0); for (const p of this.P) { const o = this.rng.sample(PHOTOS.map((_, i) => i).filter(i => PHOTOS[i] !== p), 3); o.splice(this.rng.i(4), 0, PHOTOS.indexOf(p)); this.ch.push(o); this.an.push(this.rng.i(4)); } this.secs = this.N * 13; }
+  constructor(e: Env) { super('photo', e); this.N = 7; this.P = this.neufs('photo', PHOTOS as [string, T3][], this.N, x => x[0]); this.bl = Array(this.n).fill(0); for (const p of this.P) { const o = this.rng.sample(PHOTOS.map((_, i) => i).filter(i => PHOTOS[i] !== p), 3); o.splice(this.rng.i(4), 0, PHOTOS.indexOf(p)); this.ch.push(o); this.an.push(this.rng.i(4)); } this.secs = this.N * 13; }
   debut() {}
   tick(dt: number) { const e = this.gt - this.t0; if (this.ph === 'flou') { this.net += dt; if (this.net > DF) { this.qui = -1; this.montre(); } } else if (this.ph === 'rep') { if (e > DR) this.rate(); } else if (e > DM) { if (++this.k >= this.N) return this.fin(); this.ph = 'flou'; this.t0 = this.gt; this.net = 0; this.qui = -1; this.sel = -1; this.bl.fill(0); } }
   montre() { this.ph = 'montre'; this.t0 = this.gt; this.fx('tous', { s: this.qui >= 0 ? 'bravo' : 'rate' }); }

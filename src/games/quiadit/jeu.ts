@@ -5,7 +5,7 @@ type Ph = 'ecrit' | 'devine' | 'montre'; const D: Record<Ph, number> = { ecrit: 
 /** Qui a dit ça ? On écrit, puis on cherche qui a écrit quoi. */
 export class QuiaditJeu extends Jeu {
   ph: Ph = 'ecrit'; t0 = 0; q: T3; rep: string[]; ordre: number[] = []; k = 0; vo: number[]; g: number[]; nb: number;
-  constructor(e: Env) { super('quiadit', e); this.q = this.rng.pick(DROLES); this.rep = Array(this.n).fill(''); this.vo = Array(this.n).fill(-1); this.g = Array(this.n).fill(0); this.nb = Math.min(6, this.n); this.secs = 45 + this.nb * 18.5; }
+  constructor(e: Env) { super('quiadit', e); this.q = this.neufs('quiadit', DROLES, 1, x => x[0])[0]; this.rep = Array(this.n).fill(''); this.vo = Array(this.n).fill(-1); this.g = Array(this.n).fill(0); this.nb = Math.min(6, this.n); this.secs = 45 + this.nb * 18.5; }
   debut() {}
   tick() {
     const e = this.gt - this.t0, V = this.actifs(); if (this.ph === 'ecrit') { if (e > D.ecrit || (e > 3000 && V.every(i => this.rep[i]))) { this.ordre = this.rng.shuffle(this.rep.map((r, i) => (r ? i : -1)).filter(i => i >= 0)).slice(0, this.nb); if (!this.ordre.length) return this.fin(); this.va('devine'); } }

@@ -9,6 +9,8 @@ import { Rng } from '../shared/rng.ts';
 export interface Env {
   joueurs: Joueur[]; plan?: Plan; rng?: Rng; traitre?: number; solo?: boolean;
   difficile?: boolean; pouvoirs?: boolean; secs?: number;
+  /** Ce que le groupe a déjà vu : questions, mots, images. Le jeu pioche ailleurs tant qu'il peut. */
+  deja?: Record<string, string[]>;
 }
 export type Dest = 'tous' | 'ecran' | number;
 export interface Envoi { to: Dest; fx: Fx }
@@ -55,6 +57,13 @@ export abstract class Jeu {
   }
   dans(ms: number, f: () => void) { this.timers.push({ at: this.gt + ms, f }); }
   fin() { this.fini = true; }
+  /** Pioche k éléments en évitant ceux que le groupe a déjà eus. La mémoire garde les 120 derniers. */
+  neufs<T>(cle: string, L: readonly T[], k: number, nom: (x: T) => string): T[] {
+    const D = this.env.deja; if (!D) return this.rng.sample(L as T[], k); const vu = (D[cle] ??= []), h = (x: T) => marque(nom(x)), o = this.rng.shuffle(L.slice());
+    const p = [...o.filter(x => !vu.includes(h(x))), ...o.filter(x => vu.includes(h(x))).sort((a, b) => vu.indexOf(h(a)) - vu.indexOf(h(b)))].slice(0, k);
+    const neuf = p.map(h); D[cle] = [...vu.filter(x => !neuf.includes(x)), ...neuf].slice(-120);
+    return p;
+  }
   get reste() { return Math.max(0, this.secs * 1000 - this.gt); }
   fx(to: Dest, fx: Fx) { this.envois.push({ to, fx }); }
   stat(i: number, k: string, v = 1) { if (i >= 0) this.stats.push({ i, k, v }); }
@@ -77,4 +86,6 @@ export function bareme(score: number[], final = false): number[] {
   const P = [5, 3, 2], s = score.slice().sort((a, b) => b - a);
   return score.map(v => { const r = s.indexOf(v); return (P[r] ?? 1) * (final ? 2 : 1); });
 }
+/** Un texte réduit à six lettres, pour que la mémoire du groupe reste petite. */
+const marque = (s: string) => { let h = 2166136261; for (const c of s) { h ^= c.codePointAt(0)!; h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
 export const t3 = (fr: string, en: string, ar: string): T3 => [fr, en, ar];

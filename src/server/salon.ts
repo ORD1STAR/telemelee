@@ -165,7 +165,7 @@ export class Salon {
     const tr = this.traitre ? sg.indexOf(this.traitre) : -1;
     this.jeu = cree(this.jeuId, {
       joueurs: js, plan: this.plan && this.plan.n === sg.length ? this.plan : faitPlan(sg.length, this.opts.ecart), traitre: tr >= 0 ? tr : undefined, solo: !!this.solo,
-      rng: new Rng(this.solo?.type === 'defi' ? `${this.solo.jour}-${this.solo.etape}` : this.rng.i(2 ** 30)), difficile: this.opts.difficile, pouvoirs: this.groupe.the > 0, un: this.solo?.type === 'un', dessins: this.groupe.dessins, niveau: this.solo?.niveau,
+      rng: new Rng(this.solo?.type === 'defi' ? `${this.solo.jour}-${this.solo.etape}` : this.rng.i(2 ** 30)), difficile: this.opts.difficile, pouvoirs: this.groupe.the > 0, un: this.solo?.type === 'un', dessins: this.groupe.dessins, niveau: this.solo?.niveau, deja: this.solo?.type === 'defi' ? undefined : (this.groupe.deja ??= {}),
     } as any);
     this.phaseA('jeu'); this.joueurs.forEach(p => { p.dernierGeste = this.temps; }); this.jeu.debut();
     sg.forEach((p, i) => { if (!p.co) this.jeu!.parti(i); });
