@@ -21,12 +21,15 @@ export abstract class Jeu {
   /** Musique : tempo relatif, arrêt, ou une seule partie par téléphone. */
   mus: { on: boolean; rate: number } = { on: true, rate: 1 };
   album: { k: string; d: any } | null = null;       // souvenir à garder dans l'album
+  /** Caractère d'un robot (0 à 2), tiré à chaque partie pour qu'aucun siège ne soit avantagé. */
+  carac: number[] = [];
   private timers: { at: number; f: () => void }[] = [];
 
   constructor(id: string, env: Env) {
     this.meta = META[id]; this.env = env; this.j = env.joueurs; this.n = env.joueurs.length;
     this.rng = env.rng ?? new Rng(); this.plan = env.plan ?? faitPlan(this.n);
     this.secs = env.secs ?? this.meta.secs; this.score = Array(this.n).fill(0); this.hors = Array(this.n).fill(false);
+    this.carac = this.rng.shuffle([...Array(Math.max(3, this.n)).keys()]).map(k => k % 3);
   }
   abstract debut(): void;
   tick(_dt: number): void {}

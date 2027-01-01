@@ -8,6 +8,7 @@
     "dev": "node scripts/dev.mjs",
     "build": "vite build && node scripts/build-server.mjs",
     "start": "node dist/server.mjs",
+    "capteurs": "node dist/server.mjs --https",
     "check": "tsc --noEmit",
     "test": "npm run check && tsx tests/sim.ts && tsx tests/secrets.ts && tsx tests/robustesse.ts",
     "test:jeux": "tsx tests/sim.ts",
@@ -16,7 +17,9 @@
     "test:son": "tsx tests/son.ts tout",
     "test:phaser": "npm run build && tsx tests/phaser.ts",
     "test:secrets": "tsx tests/secrets.ts",
-    "test:ecrans": "tsx tests/ecrans.ts"
+    "test:ecrans": "tsx tests/ecrans.ts",
+    "test:doigts": "tsx tests/doigts.ts",
+    "test:vitesse": "tsx tests/vitesse.ts"
   },
   "engines": {
     "node": ">=20"

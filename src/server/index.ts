@@ -1,10 +1,12 @@
 import { createServer } from 'node:http';
+import { createServer as createSecure } from 'node:https';
 import { existsSync } from 'node:fs';
 import { networkInterfaces } from 'node:os';
 import { resolve } from 'node:path';
 import express from 'express';
 import { Server } from '@colyseus/core';
 import { WebSocketTransport } from '@colyseus/ws-transport';
+import { certificat } from './certificat.ts';
 import { ouverts, SalonRoom, store } from './room.ts';
 
 const port = Number(process.env.PORT ?? 2567), app = express();
@@ -30,10 +32,12 @@ if (existsSync(pub)) {
   app.use(express.static(pub, { maxAge: '1h', setHeaders: (r, f) => { if (f.includes('/assets/')) r.setHeader('Cache-Control', 'public, max-age=31536000, immutable'); if (f.endsWith('.html')) r.setHeader('Cache-Control', 'no-cache'); } }));
   app.get(/^\/(?!matchmake|api).*/, (_q, r) => { r.sendFile(pub + '/index.html'); });
 }
-const http = createServer(app);
+/** « npm run capteurs » : HTTPS maison, pour l'inclinaison et les secousses sans nom de domaine. */
+const sur = process.argv.includes('--https') || process.env.HTTPS_MAISON === '1';
+const http = sur ? createSecure(certificat('data', ipLocale()), app) : createServer(app), prot = sur ? 'https' : 'http';
 const jeu = new Server({ transport: new WebSocketTransport({ server: http, pingInterval: 4000, pingMaxRetries: 3 }), greet: false } as any);
 jeu.define('salon', SalonRoom);
 await jeu.listen(port);
-console.log(`Télémêlée est ouvert : http://localhost:${port}${ipLocale() ? `\nSur les téléphones du même Wi-Fi : http://${ipLocale()}:${port}` : ''}`);
+console.log(`Télémêlée est ouvert : ${prot}://localhost:${port}${ipLocale() ? `\nSur les téléphones du même Wi-Fi : ${prot}://${ipLocale()}:${port}` : ''}`);
 const fin = async () => { await store.fin().catch(() => {}); process.exit(0); };
 process.on('SIGTERM', fin); process.on('SIGINT', fin);

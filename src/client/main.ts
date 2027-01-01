@@ -12,7 +12,18 @@ import '@fontsource/rubik/arabic-600.css';
 import '@fontsource/handjet/arabic-700.css';
 import { App } from './app.ts';
 
-const a = new App(location.origin), dpr = () => Math.min(3, window.devicePixelRatio || 1);
+const a = new App(location.origin), dpr = () => Math.min(nets[net], window.devicePixelRatio || 1);
+/** Un téléphone qui peine dessine moins fin : on perd des détails, jamais la fluidité. */
+const nets = [3, 2, 1.5, 1]; let net = 0, avant = 0; const ecarts: number[] = []; try { net = Math.min(3, Math.max(0, +(sessionStorage.getItem('tm-net') ?? 0) || 0)); } catch { /* privé */ }
+let dernier = 0, fige = false;
+const mesure = (t: number) => {
+  const e = t - avant; avant = t; if (fige || e > 250 || e <= 0) return false; ecarts.push(e); if (ecarts.length < 120) return false;
+  const m = ecarts.sort((a, b) => a - b)[72], d = dpr(), n0 = net; ecarts.length = 0;
+  // Économie d'énergie : le navigateur bride à 30 images, dessiner moins fin n'y change rien. On remonte d'un cran et on n'y touche plus.
+  if (dernier && m > dernier * 0.92) { net = Math.max(0, net - 1); fige = true; }
+  else if (m >= 27 && net < 3) { while (net < 3 && dpr() >= d) net++; dernier = m; } else return false;
+  try { sessionStorage.setItem('tm-net', String(net)); } catch { /* privé */ } return net !== n0;
+};
 const taille = () => ({ w: Math.max(1, Math.round(window.innerWidth * dpr())), h: Math.max(1, Math.round(window.innerHeight * dpr())) });
 document.documentElement.lang = a.prefs.lang; document.documentElement.dir = a.prefs.lang === 'ar' ? 'rtl' : 'ltr';
 
@@ -23,7 +34,7 @@ class Scene extends Phaser.Scene {
   create() {
     a.g.atlas = this.textures.get('atlas').getSourceImage() as any; a.g.pos = this.cache.json.get('atlas');
     const r = this.game.renderer as Phaser.Renderer.Canvas.CanvasRenderer, ctx = (this.game.canvas.getContext('2d') ?? r.gameContext) as CanvasRenderingContext2D;
-    this.game.events.on('postrender', () => { try { a.image(ctx, this.game.canvas.width, this.game.canvas.height, performance.now(), dpr()); } catch (e) { if (!(window as any).__err) { (window as any).__err = e; console.error(e); } } });
+    this.game.events.on('postrender', () => { try { a.image(ctx, this.game.canvas.width, this.game.canvas.height, performance.now(), dpr()); if (mesure(performance.now())) this.ajuste(); } catch (e) { if (!(window as any).__err) { (window as any).__err = e; console.error(e); } } });
     this.branche(this.game.canvas); this.reprise();
   }
   /** Multi-touch sans intermédiaire : l'heure du contact compte. */

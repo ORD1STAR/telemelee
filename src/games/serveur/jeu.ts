@@ -13,5 +13,5 @@ export class ServeurJeu extends Jeu {
   manette(i: number, m: any) { if (typeof m.x === 'number' && typeof m.y === 'number' && isFinite(m.x + m.y)) { this.x[i] = Math.max(-1, Math.min(1, m.x)); this.y[i] = Math.max(-1, Math.min(1, m.y)); this.vu[i] = this.gt; } }
   record() { return Math.round(this.eau[0] > 0 ? 60 + this.eau[0] : this.vide[0] / 1000); }
   vue(d: number) { const k = Math.min(5, Math.floor(Math.max(0, this.gt - 2500) / 9600)); return { e: Math.round(this.eau[d] * 2) / 2, o: this.o[k], k, pr: this.gt < 2500 ? 1 : 0, t: this.eau.map((e, i) => [this.j[i].c, Math.round(e)]), co: this.gt - this.tombe[d] < 300 ? 1 : 0 }; }
-  robot(i: number) { const a = this.gt / 700 + i; this.manette(i, { x: Math.sin(a) * (0.16 + (i % 3) * 0.06) + this.rng.r(-0.08, 0.08), y: Math.cos(a * 1.4) * 0.14 }); }
+  robot(i: number) { const a = this.gt / 700 + i; this.manette(i, { x: Math.sin(a) * (0.16 + this.carac[i] * 0.06) + this.rng.r(-0.08, 0.08), y: Math.cos(a * 1.4) * 0.14 }); }
 }

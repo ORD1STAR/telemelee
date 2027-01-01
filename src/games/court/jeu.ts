@@ -6,7 +6,7 @@ const T = { pari: 5000, duel: 10000, fin: 3000 };
 export class CourtJeu extends Jeu {
   q: [number, number][] = []; d!: Duel; k = 0; vict: number[];
   constructor(e: Env) { super('court', e); this.vict = Array(this.n).fill(0); this.secs = this.n === 1 ? 20 : this.nb * 18; }
-  get nb() { return this.n === 2 ? 3 : this.n <= 4 ? 4 : this.n <= 6 ? 3 : 4; }
+  get nb() { return this.n <= 3 ? 3 : this.n === 4 ? 4 : this.n <= 6 ? 3 : 4; }
   debut() { if (this.n === 1) this.q = [[0, 0]]; else if (this.n === 2) this.q = [[0, 1], [0, 1], [0, 1]]; else { const o = this.rng.shuffle([...Array(this.n).keys()]); for (let i = 0; this.q.length < this.nb; i += 2) this.q.push([o[i % this.n], o[(i + 1) % this.n]]); } this.suivant(); }
   suivant() { let p = this.q[this.k]; while (p && p.some(i => this.hors[i])) p = this.q[++this.k]; if (!p || (this.n === 2 && Math.max(...this.vict) >= 2)) return this.fin(); this.d = { a: p[0], b: p[1], x: 0, t0: this.gt, ph: 'pari', der: [0, 0], co: [0, 0], bl: [0, 0], serie: [0, 0], inv: false, g: -1, paris: {} }; }
   tick(dt: number) {
