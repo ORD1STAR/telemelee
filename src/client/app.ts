@@ -37,6 +37,9 @@ export class App {
   /** Un ordinateur, une télé ou une tablette couchée : ouvrir un salon en fait l'écran, quelle que soit la taille de la fenêtre. Un téléphone couché reste un téléphone. */
   get estEcran() { return (typeof matchMedia !== 'undefined' && !!matchMedia('(hover: hover) and (pointer: fine)')?.matches) || (this.w > this.h * 1.15 && this.h / this.dpr >= 500); }
   get hote() { return !!this.S.moi && this.S.hote === this.S.moi; } private etaitHote = false;
+  /** Le jeu a été mis à jour pendant que cette page était ouverte : ses anciens fichiers n'existent plus. On recharge, une seule fois par version. */
+  private perime(v: string) { const m = typeof document !== 'undefined' && document.querySelector?.('script[src*="/assets/"]')?.getAttribute('src'); if (!m || m === v) return; try { if (sessionStorage.getItem('tm-ver') === v) return; sessionStorage.setItem('tm-ver', v); this.recharge(); } catch { /* privé */ } }
+  recharge = () => location.reload();
   joueur(id: string): Js | undefined { return this.S.js?.find((j: Js) => j.id === id); }
   va(p: string) { this.page = p; this.pageT = this.g.t; this.defile = 0; this.menu = ''; this.local = {}; }
   dis(t: T3, c?: string) { this.toast = { t, at: this.g.t, c }; }

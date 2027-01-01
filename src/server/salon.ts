@@ -20,6 +20,8 @@ interface Client { id: string; kind: 'joueur' | 'ecran'; jeton: string; o: Arriv
 
 /** Les jeux qui demandent de bien lire, d'écrire ou de bluffer : hors du vote en Mode Famille. */
 const GRANDS = new Set(['fil', 'coffre', 'pacte', 'the', 'dessin', 'quiz', 'combien', 'quiadit', 'encheres', 'tribunal', 'bombe', 'front']);
+/** Le nom du fichier principal servi aux téléphones. Un téléphone resté ouvert pendant une mise à jour voit la différence et se recharge. */
+export const VERSION = { v: '' };
 const D = { vote: 12000, mission: 9000, regle: 7000, podium: 10000, entracte: 16000, repos: 30000, proces: 25000, declaration: 12000, revelation: 15000 };
 
 export class Salon {
@@ -499,7 +501,7 @@ export class Salon {
       code: this.code, ph, pt: this.pt, pe: this.pe, hote: this.hote, opts: this.opts, ecr: this.nEcrans, tonton: this.tonton, antenne: this.groupe.tonton,
       manche: this.manche, pause: this.pause && { par: this.pause.par, raison: this.pause.raison }, moi: p?.id ?? '', solo: this.solo && { type: this.solo.type, etape: this.solo.etape }, chauffe: this.echauffement,
       js: this.joueurs.map(x => ({ id: x.id, nom: x.nom, c: x.c, co: x.co, r: x.robot ? 1 : 0, v: x.virt ? 1 : 0, pts: x.pts, jk: x.joker ? 1 : 0, vole: x.vole, passe: x.passe, ch: x.chapeau, cq: x.coque, da: x.danse, pe: x.petit && this.opts.famille ? 1 : 0, bat: x.batterie !== undefined && x.batterie < 0.15 ? 1 : 0, saute: (x as any).saute ?? 0 })),
-      role: c.kind, choix: ph === 'salon' && this.choisitEcran(c) ? 1 : 0, ecs: [...this.clients.values()].filter(x => x.kind === 'ecran').map(x => this.coulisses.get(x.jeton)?.p.nom ?? ''), rejoue: ph === 'salon' && c.kind === 'ecran' && this.coulisses.has(c.jeton) ? 1 : 0,
+      ver: VERSION.v, role: c.kind, choix: ph === 'salon' && this.choisitEcran(c) ? 1 : 0, ecs: [...this.clients.values()].filter(x => x.kind === 'ecran').map(x => this.coulisses.get(x.jeton)?.p.nom ?? ''), rejoue: ph === 'salon' && c.kind === 'ecran' && this.coulisses.has(c.jeton) ? 1 : 0,
       cible: this.manche >= 2 && ph !== 'fin' ? this.meneur()?.id ?? '' : '', piment: this.piment && { id: this.piment.id, txt: this.piment.txt, par: this.piment.par },
     };
     if (ph === 'salon' || ph === 'fin') { o.niv = p ? this.groupe.stats[p.nom]?.soirees ?? 0 : 0; o.nsoir = this.groupe.soirees.length; o.titres = this.groupe.titres; }

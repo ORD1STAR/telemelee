@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
 import { createServer as createSecure } from 'node:https';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { networkInterfaces } from 'node:os';
 import { resolve } from 'node:path';
 import express from 'express';
@@ -8,6 +8,7 @@ import { Server } from '@colyseus/core';
 import { WebSocketTransport } from '@colyseus/ws-transport';
 import { certificat } from './certificat.ts';
 import { ouverts, SalonRoom, store } from './room.ts';
+import { VERSION } from './salon.ts';
 
 const port = Number(process.env.PORT ?? 2567), app = express();
 app.disable('x-powered-by');
@@ -36,7 +37,9 @@ const ipLocale = () => { const L = Object.entries(networkInterfaces()).flatMap((
 app.get('/api/reseau', (_q, r) => { r.json({ ip: process.env.NODE_ENV === 'production' && process.env.RESEAU !== '1' ? '' : ipLocale() }); });
 const pub = resolve(process.env.PUBLIC_DIR ?? 'dist/public');
 if (existsSync(pub)) {
-  app.use(express.static(pub, { maxAge: '1h', setHeaders: (r, f) => { if (f.includes('/assets/')) r.setHeader('Cache-Control', 'public, max-age=31536000, immutable'); if (f.endsWith('.html')) r.setHeader('Cache-Control', 'no-cache'); } }));
+  VERSION.v = readFileSync(pub + '/index.html', 'utf8').match(/src="(\/assets\/[^"]+)"/)?.[1] ?? '';
+  app.use(express.static(pub, { maxAge: '1h', setHeaders: (r, f) => { if (f.includes('/assets/')) r.setHeader('Cache-Control', 'public, max-age=31536000, immutable'); else r.setHeader('Cache-Control', 'no-cache'); } }));
+  app.get(/^\/(assets|sprites)\//, (_q, r) => { r.status(404).end(); });   // un vieux fichier manquant ne doit pas ressembler à une page
   app.get(/^\/(?!matchmake|api).*/, (_q, r) => { r.sendFile(pub + '/index.html'); });
 }
 /** « npm run capteurs » : HTTPS maison, pour l'inclinaison et les secousses sans nom de domaine. */

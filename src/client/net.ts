@@ -6,18 +6,19 @@ export class Net {
   get now() { return performance.now() + this.off; }
   /** Temps du jeu en cours, en millisecondes, avancé localement entre deux messages. */
   get gt() { const g = this.S.g; return g ? g.gt + Math.max(0, this.now - g.at) * g.rate : 0; }
-  async entre(o: { code?: string; cree?: boolean; ecran?: boolean; jeton?: string; nom?: string; c?: number; langue?: string }): Promise<boolean> {
+  async entre(o: { code?: string; cree?: boolean; ecran?: boolean; jeton?: string; nom?: string; c?: number; langue?: string; connu?: boolean }): Promise<boolean> {
     this.infos = o; this.statut = 'connexion'; this.ferme = false;
     try {
       const op = { ecran: o.ecran, jeton: o.jeton, nom: o.nom, c: o.c, langue: o.langue, code: o.code };
       let r: Room;
       if (o.cree) r = await this.c.create('salon', op);
       else {
+        // Un salon où l'on était déjà se rouvre même s'il n'a encore rien gardé, par exemple après une mise à jour du serveur.
         // Salon déjà ouvert : on entre. Sinon on le rouvre, et si quelqu'un vient de le faire, on entre chez lui.
         let q: any = null, x: Room | null = null;
         for (let k = 0; k < 5 && !x; k++) {
           try { x = await this.c.joinById(o.code!, op); break; } catch (e: any) { if (/plein/.test(e?.message ?? '')) { this.statut = 'plein'; return false; } }
-          q = await fetch(`${this.url}/api/salon/${o.code}`).then(y => y.json()).catch(() => null); if (!q?.ok) { this.statut = q ? 'absent' : 'coupe'; return false; }
+          q = await fetch(`${this.url}/api/salon/${o.code}`).then(y => y.json()).catch(() => null); if (!q?.ok && !(q && o.connu)) { this.statut = q ? 'absent' : 'coupe'; return false; }
           if (!q.ouvert) try { x = await this.c.create('salon', op); break; } catch { /* un autre a été plus rapide */ }
           await new Promise(f => setTimeout(f, 150 + k * 200));
         }
@@ -27,7 +28,7 @@ export class Net {
     } catch (e: any) { this.statut = /plein/.test(e?.message ?? '') ? 'plein' : 'coupe'; return false; }
   }
   private branche(r: Room) {
-    this.room = r; this.S = {}; this.statut = 'ok'; this.essais = 0; this.infos = { ...this.infos, code: r.roomId, cree: false }; (r as any).reconnection && ((r as any).reconnection.enabled = false);
+    this.room = r; this.S = {}; this.statut = 'ok'; this.essais = 0; this.infos = { ...this.infos, code: r.roomId, cree: false, connu: true }; (r as any).reconnection && ((r as any).reconnection.enabled = false);
     r.onMessage('s', (p: any) => this.recoit(p));
     r.onMessage('h', (m: any) => { const n = performance.now(), rtt = n - m.c; this.lat = rtt; this.echs.push({ rtt, off: m.s + rtt / 2 - n }); if (this.echs.length > 12) this.echs.shift(); const b = this.echs.slice().sort((a, c) => a.rtt - c.rtt)[0]; this.off = this.echs.length < 3 ? b.off : this.off + (b.off - this.off) * (Math.abs(b.off - this.off) > 200 ? 1 : 0.3); });
     r.onLeave(() => { if (this.room !== r) return; this.room = null; clearInterval(this.t); if (!this.ferme) { this.statut = 'coupe'; this.reprend(); } });

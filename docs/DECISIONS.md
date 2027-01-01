@@ -95,3 +95,4 @@ Demandé par l'auteur du GDD le 1er janvier 2027. Le GDD ne parlait que d'un « 
 - Si les réglages, la carte piment et les jeux déjà vus ne laissent aucun jeu, on lève ces filtres un par un, en commençant par les jeux déjà vus.
 - Un jeu choisi qui n'a plus assez de joueurs est remplacé par un nouveau vote. Une coupure de moins de vingt secondes ne l'annule pas.
 - En dernier recours, si une phase plante en boucle deux secondes, tout le monde revient au salon.
+- Après une mise à jour du serveur, les téléphones restés ouverts reviennent dans le même salon et rechargent la page une fois, pour ne pas chercher d'anciens fichiers.
