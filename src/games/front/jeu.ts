@@ -8,7 +8,7 @@ export class FrontJeu extends Jeu {
   un: boolean; ord: number[]; k = 0; NB: number; ph: Ph = 'pret'; t0 = 0; W: T3[]; w = 0; ok = 0; pas = 0; men = -1; rep = 0; choix = -1; l: [T3, number][] = []; cl = 0; cT = 0;
   constructor(e: Env) { super('front', e); this.un = !!(e as any).un; this.ord = this.rng.shuffle([...Array(this.n).keys()]); this.NB = this.un ? 3 : Math.min(this.n, 3); this.W = this.neufs('front', MOTS, 90, x => x[0]); this.secs = this.NB * 42; }
   debut() { this.neuf(); }
-  get qui() { return this.ord[this.k]; }
+  get qui() { return this.ord[Math.min(this.k, this.n - 1)]; }
   get dev() { return this.un ? 0 : this.qui; }
   neuf() { while (this.k < this.NB && this.hors[this.qui]) this.k++; if (this.k >= this.NB) return this.fin(); this.ph = 'pret'; this.t0 = this.gt; this.ok = 0; this.pas = 0; this.choix = -1; this.l = []; const o = this.actifs().filter(i => i !== this.qui); this.men = this.un || o.length < 2 ? -1 : this.env.traitre !== undefined && o.includes(this.env.traitre) && this.rng.b(0.5) ? this.env.traitre : this.rng.pick(o); this.fx(this.dev, { s: 'carte' }); }
   tick() { const e = this.gt - this.t0; if (!this.un && this.hors[this.qui]) { this.k++; return this.neuf(); } if (this.ph === 'pret') { if (e > 12000) this.go(); } else if (this.ph === 'jeu') { if (e > DJ) { this.fx('tous', { s: 'gong' }); this.ph = this.men >= 0 ? 'ment' : 'bilan'; this.t0 = this.gt; } else if (e > DJ - 5000 && this.gt > this.rep) { this.rep = this.gt + 1000; this.fx(this.dev, { s: 'tic' }); } } else if (this.ph === 'ment') { if (e > 10000) this.accuse(-1); } else if (e > 4500) { this.k++; this.neuf(); } }

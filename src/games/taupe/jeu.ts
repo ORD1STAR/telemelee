@@ -18,7 +18,7 @@ export class TaupeJeu extends Jeu {
     if (this.enPause) { this.m.forEach(m => { m.k ||= this.gt; }); return; }
     const v = this.v;
     if (v !== this.vague) { this.vague = v; this.faitEch = 0; this.fx('tous', { s: 'gong' }); }
-    if (v === 2 && this.n > 2 && !this.ech && this.faitEch < 2 && this.gt % 18000 > 3500 + this.faitEch * 6000) {
+    if (v === 2 && this.actifs().length > 2 && !this.ech && this.faitEch < 2 && this.gt % 18000 > 3500 + this.faitEch * 6000) {
       const [a, b] = this.rng.sample(this.actifs(), 2); this.ech = { a, b, fin: this.gt + 3000 }; this.faitEch++; this.fx('tous', { s: 'echange' });
     }
     if (this.ech && this.gt > this.ech.fin) this.ech = null;

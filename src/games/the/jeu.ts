@@ -24,7 +24,7 @@ export class TheJeu extends Jeu {
   joue() {
     const momie = new Set<number>(); for (let i = 0; i < this.n; i++) { const a = this.act[i]; if (!a.a) a.a = 'g'; if (a.pv && this.inv[i] === 1) momie.add(i); if (a.pv && this.inv[i] === 6) this.colle.add(100 + i); }
     for (const i of this.rng.shuffle([...Array(this.n).keys()])) {
-      const a = this.act[i], o = this.rng.shuffle([...Array(this.n).keys()].filter(x => x !== i)); if (a.c < 0 || a.c === i) a.c = o[0]; const L: any = { i, a: a.a, c: a.a === 'g' ? -1 : a.c };
+      const a = this.act[i], o = this.rng.shuffle([...Array(this.n).keys()].filter(x => x !== i)); if (!(a.c >= 0) || a.c === i) a.c = o[0]; const L: any = { i, a: a.a, c: a.a === 'g' ? -1 : a.c };
       if (a.pv) { this.pouv[i] = false; const k = this.inv[i]; L.pv = k; if (k === 0) this.voit(i, a.c); else if (k === 2) { const d = o.find(x => x !== a.c)!; if (d !== undefined) { this.change(a.c, d, i); L.d = d; L.c2 = a.c; } } else if (k === 3) { this.T[i].c = this.rng.pick<C>(['n', 'n', 's', 'p']); this.sait.forEach(s => s.delete(this.T[i].id)); this.voit(i, i); } else if (k === 4) { this.voit(i, a.c); this.voit(i, o.find(x => x !== a.c)!); } else if (k === 5) this.os.add(i); else if (k === 7) this.dbl.add(i); }
       if (a.a === 'e') { if (momie.has(a.c) || momie.has(i)) L.bloque = 1; else { this.change(i, a.c, i); if (this.colle.has(100 + a.c)) this.colle.add(i); } } else if (a.a === 'f') this.voit(i, a.c); this.log.push(L);
     } this.va('montre'); this.log.forEach((l, k) => this.dans(600 + k * 1300, () => this.fx('tous', { s: l.a === 'e' ? 'echange' : l.a === 'f' ? 'bulle' : 'pose' })));
