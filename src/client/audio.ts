@@ -37,7 +37,8 @@ export class Son {
   /** Doit être appelé dans un geste : les navigateurs l'exigent. */
   reveille() {
     if (!this.c) { const A = (globalThis as any).AudioContext ?? (globalThis as any).webkitAudioContext; if (!A) return; try { const c: AudioContext = new A({ latencyHint: 'interactive' }); this.c = c; const comp = c.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 5; this.sortie = c.createGain(); this.sortie.gain.value = this.muet ? 0 : 1; this.sortie.connect(comp); comp.connect(c.destination); this.mus = c.createGain(); this.mus.gain.value = this.volM; this.mus.connect(this.sortie); this.bruits = c.createGain(); this.bruits.gain.value = this.volS; this.bruits.connect(this.sortie); const b = c.createBuffer(1, c.sampleRate, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; this.bruit = b; this.boucle = setInterval(() => this.planifie(), 40); } catch { this.c = null; } }
-    if (this.c?.state === 'suspended') this.c.resume().catch(() => {});
+    try { const s = (navigator as any).audioSession; if (s && s.type !== 'playback') s.type = 'playback'; } catch { /* iPhone récent : le son passe même en silencieux */ }
+    if (this.c && this.c.state !== 'running') this.c.resume().catch(() => {});
   }
   get pret() { return !!this.c && this.c.state === 'running'; }
   coupe(m: boolean) { this.muet = m; try { localStorage.setItem('tm-muet', m ? '1' : '0'); } catch { /* privé */ } if (this.c) this.sortie.gain.setTargetAtTime(m ? 0 : 1, this.c.currentTime, 0.02); }

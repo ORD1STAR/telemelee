@@ -32,7 +32,12 @@ export function demo(g: G, id: string, x: number, y: number, w: number, h: numbe
     }; (B[m.geste] ?? B.toucher)!();
   });
 }
-export function etiquettes(g: G, id: string, x: number, y: number) { const m = META[id], a = g.L(MODE_T[m.mode]), b = g.L(GENRE_T[m.genre]), wa = g.mesure(a, { f: 'titre', s: 16 }) + 14, wb = g.mesure(b, { f: 'titre', s: 16 }) + 14; const x0 = x - (wa + wb + 6) / 2; g.boite(x0, y - 10, wa, 20, MODE_C[m.mode], { n: 2 }); g.txt(a, x0 + wa / 2, y, { f: 'titre', s: 16, c: '#ffffff' }); g.boite(x0 + wa + 6, y - 10, wb, 20, PAL.encre, { n: 2, trait: null }); g.txt(b, x0 + wa + 6 + wb / 2, y, { f: 'titre', s: 16, c: '#ffffff' }); }
+/** Mode, genre, et si l'on joue assis ou debout. */
+export function etiquettes(g: G, id: string, x: number, y: number) {
+  const m = META[id], T: [string, string][] = [[g.L(MODE_T[m.mode]), MODE_C[m.mode]], [g.L(GENRE_T[m.genre]), PAL.encre], [g.L(m.debout ? ['Debout', 'Standing', 'وقوفا'] : ['Assis', 'Sitting', 'جلوسا']), '#4a3a68']];
+  const l = T.map(([t]) => g.mesure(t, { f: 'titre', s: 16 }) + 14), tot = l.reduce((a, b) => a + b, 0) + 6 * (T.length - 1); let u = x - tot / 2;
+  (g.rtl ? T.slice().reverse() : T).forEach(([t, c]) => { const w = g.mesure(t, { f: 'titre', s: 16 }) + 14; g.boite(u, y - 10, w, 20, c, { n: 2, trait: c === PAL.encre ? null : undefined }); g.txt(t, u + w / 2, y, { f: 'titre', s: 16, c: '#ffffff' }); u += w + 6; });
+}
 /** Symboles de la pose : étoile contre étoile, cœur contre cœur. */
 export function symbole(g: G, s: number, x: number, y: number, r: number) {
   const c = [PAL.or, '#ff7aa8', PAL.creme, '#8ff0d4', '#c4f58a', '#ffc890', '#a6ecff', '#c49cf0', '#ffffff', '#ffb8dc'][s % 10]; switch (s % 10) { case 0: g.etoile(x, y, r, c); break; case 1: g.coeur(x, y, r / 3.2, c); break; case 2: g.rond(x, y, r * 0.85, c, PAL.encre); g.rond(x + r * 0.4, y - r * 0.2, r * 0.65, PAL.encre); break; case 3: g.poly([x, y - r, x + r, y + r * 0.75, x - r, y + r * 0.75], c, PAL.encre); break; case 4: g.rect(x - r * 0.8 - 2, y - r * 0.8 - 2, r * 1.6 + 4, r * 1.6 + 4, PAL.encre); g.rect(x - r * 0.8, y - r * 0.8, r * 1.6, r * 1.6, c); break; case 5: g.poly([x, y - r, x + r, y, x, y + r, x - r, y], c, PAL.encre); break; case 6: g.rond(x, y, r * 0.85, c, PAL.encre); break; case 7: g.rect(x - r * 0.3 - 2, y - r - 2, r * 0.6 + 4, r * 2 + 4, PAL.encre); g.rect(x - r - 2, y - r * 0.3 - 2, r * 2 + 4, r * 0.6 + 4, PAL.encre); g.rect(x - r * 0.3, y - r, r * 0.6, r * 2, c); g.rect(x - r, y - r * 0.3, r * 2, r * 0.6, c); break; case 8: g.etoile(x, y, r, c, PAL.encre, 4); break; default: g.etoile(x, y, r, c, PAL.encre, 8); }
