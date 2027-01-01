@@ -4,13 +4,16 @@ import { META } from '../shared/catalog.ts';
 import { PAL } from '../shared/colors.ts';
 import type { G } from './gfx.ts';
 import type { App, Js } from './app.ts';
+import { A_DECOR, decor } from './decors.ts';
 export const MODE_C = { table: PAL.sarcelle, ecran: PAL.plateauC, main: PAL.rideau } as const;
 export const MODE_T: Record<string, T3> = { table: ['Table', 'Table', 'الطاولة'], ecran: ['Écran', 'Screen', 'الشاشة'], main: ['De main en main', 'Hand to hand', 'من يد إلى يد'] };
 export const GENRE_T: Record<string, T3> = { rapidite: ['Rapidité', 'Speed', 'سرعة'], cooperation: ['Coopération', 'Teamwork', 'تعاون'], adresse: ['Adresse', 'Skill', 'مهارة'], intelligence: ['Intelligence', 'Brains', 'ذكاء'], trahison: ['Trahison', 'Betrayal', 'خيانة'], memoire: ['Mémoire', 'Memory', 'ذاكرة'], attention: ['Attention', 'Focus', 'انتباه'], rythme: ['Rythme', 'Rhythm', 'إيقاع'], revanche: ['Revanche', 'Rematch', 'ثأر'] };
 /** L'animation de cinq secondes : l'icône du jeu et le geste à faire. */
 export function demo(g: G, id: string, x: number, y: number, w: number, h: number) {
   const m = META[id], t = g.t / 1000, c = MODE_C[m.mode]; g.boite(x, y, w, h, c, { n: 8 }); g.clip(x, y, w, h, () => {
-    const cx = x + w / 2, cy = y + h / 2; for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2 + t * 0.15; g.poly([cx, cy, cx + Math.cos(a) * w, cy + Math.sin(a) * w, cx + Math.cos(a + 0.22) * w, cy + Math.sin(a + 0.22) * w], 'rgba(255,255,255,0.10)'); }
+    const cx = x + w / 2, cy = y + h / 2, lieu = [id, 'e_' + id, 'm_' + id].find(A_DECOR);
+    if (lieu) { const q = g.ctx, k = Math.max(w / g.XW, h / g.YH); q.save(); q.translate(cx - g.XW * k / 2, cy - g.YH * k / 2); q.scale(k, k); q.translate(-g.X0, -g.Y0); decor(g, lieu); q.restore(); g.rect(x, y, w, h, '#150c2a', 0.42); }
+    else for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2 + t * 0.15; g.poly([cx, cy, cx + Math.cos(a) * w, cy + Math.sin(a) * w, cx + Math.cos(a + 0.22) * w, cy + Math.sin(a + 0.22) * w], 'rgba(255,255,255,0.10)'); }
     const S = Math.min(w, h) / 56, u = (t % 1.6) / 1.6, main = (dx: number, dy: number, on: boolean) => { if (on) { g.anneau(cx + dx, cy + dy, 14 + u * 16, '#ffffff', 3); } g.sp('hand', cx + dx + 8 * 1.6, cy + dy + 18 * 2.2 + (on ? 0 : 10), { s: 2.2 }); };
     const B: Partial<Record<Geste, () => void>> = {
       toucher: () => { const on = u > 0.4 && u < 0.7; g.sp('ic_' + id, cx, cy - 6, { s: S * (on ? 0.9 : 1) }); main(w * 0.12, h * 0.08, on); },
